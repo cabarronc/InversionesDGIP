@@ -1,4 +1,4 @@
-import { Component,OnInit } from '@angular/core';
+import { Component,inject,OnInit } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { DialogService, WindowModule } from "@progress/kendo-angular-dialog";
 import { TooltipModule } from '@progress/kendo-angular-tooltip';
@@ -10,6 +10,8 @@ import { FabGlobalComponent } from "./views/home/fab-global/fab-global.component
 import { DisclaimerComponent } from "./views/simulador/disclaimer/disclaimer.component";
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
+import { PocketbaseService } from './services/pocketbase.service';
+
 
 
 @Component({
@@ -19,6 +21,7 @@ import { MessageService } from 'primeng/api';
     styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
+  protected  readonly pocketbase_navidad = inject(PocketbaseService);
   // public image = "https://github.com/cabarronc/RecursosMultimedia/blob/main/inversiones.png?raw=true";
    public image:string = "assets/inversiones.png";
   title = 'dgip-front';
@@ -29,6 +32,7 @@ export class AppComponent implements OnInit {
     private dialogService: DialogService,
   ) {}
     ngOnInit(): void {
+      void this.pocketbase_navidad.cargarApariencia();
     // Opcional: Configurar interceptores o inicializaciones globales
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {

@@ -21,6 +21,7 @@ import { SimuladorComponent } from './views/simulador/simulador.component';
 import { ProcesamientoComponent } from './views/archivo/procesamiento/procesamiento.component';
 import { ObraComponent } from './views/obra/obra.component';
 import { LeccionesAprendidasComponent } from './views/lecciones-aprendidas/lecciones-aprendidas.component';
+import { CorrespondenciaComponent } from './views/correspondencia/correspondencia.component';
 
 
 export const routes: Routes = [
@@ -116,6 +117,13 @@ export const routes: Routes = [
         canActivate: [PermissionGuard],
         data: { module: 'lecciones', action: 'manage' }
       },
+           {
+        path: 'correspondencia',
+        component: CorrespondenciaComponent,
+        canActivate: [PermissionGuard],
+        data: { module: 'correspondencia', action: 'manage' }
+      },
+      
       // {
       //   path: 'roles',
       //   component: UserManagementComponent,

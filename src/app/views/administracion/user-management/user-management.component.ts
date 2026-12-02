@@ -1,33 +1,26 @@
+import { TableModule } from 'primeng/table';
+import { ButtonModule } from 'primeng/button';
+import { PasswordModule } from 'primeng/password';
+import { DialogModule } from 'primeng/dialog';
+import { InputTextModule } from 'primeng/inputtext';
+import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'primeng/api';
 import { Component, Input, OnInit } from '@angular/core';
 import { User, Role, Permission } from '../../../services/auth.service'
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserService, CreateUserData, UpdateUserData } from '../../../services/user.service'
 import { CommonModule } from '@angular/common';
-import { InputsModule, KENDO_INPUTS, InputType } from '@progress/kendo-angular-inputs';
-import { KENDO_LABELS } from '@progress/kendo-angular-label';
-import { KENDO_BUTTONS } from '@progress/kendo-angular-buttons';
-import { KENDO_LAYOUT } from '@progress/kendo-angular-layout';
-import { DialogComponent, DialogTitleBarComponent } from "@progress/kendo-angular-dialog";
-import { IconsModule } from '@progress/kendo-angular-icons';
-import { eyeIcon, eyeSlashIcon } from '@progress/kendo-svg-icons';
-import { NavBarComponent } from "../../nav-bar/nav-bar.component";
-import { AutoCompleteComponent, DropDownsModule, KENDO_COMBOBOX } from "@progress/kendo-angular-dropdowns"
-import { GridDataResult, KENDO_GRID, PageChangeEvent } from '@progress/kendo-angular-grid';
-import { NotificationService } from '@progress/kendo-angular-notification';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
+import { CheckboxModule } from 'primeng/checkbox';
+
 import { AvatarUploadComponent } from "../../uploads/avatar-upload/avatar-upload.component";
 import { environment } from '../../../../environments/environment';
 
-
-
-
-
-
 @Component({
     selector: 'app-user-management',
-    imports: [CommonModule, FormsModule, ReactiveFormsModule, KENDO_INPUTS,
-        KENDO_LABELS,
-        KENDO_BUTTONS, KENDO_COMBOBOX,
-        KENDO_LAYOUT, DialogComponent, DialogTitleBarComponent, IconsModule, KENDO_GRID, AvatarUploadComponent],
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, TableModule, ButtonModule, PasswordModule, 
+      DialogModule, InputTextModule, ToastModule, AvatarUploadComponent,ToggleSwitchModule,CheckboxModule],
+    providers: [MessageService],
     templateUrl: './user-management.component.html',
     styleUrl: './user-management.component.scss'
 })
@@ -38,23 +31,15 @@ export class UserManagementComponent implements OnInit {
     { text: 'Activos', value: 'active' },
     { text: 'Inactivos', value: 'inactive' }
   ];
-  public eyeIcon = eyeSlashIcon;
-  public eyeIcon2 = eyeSlashIcon;
-  public confirmEyeIcon = eyeSlashIcon;
-  public confirmEyeIcon2 = eyeSlashIcon;
-  public correoList: Array<string> = [
-  
 
+  public correoList: Array<string> = [
 
   ];
   public url:string = environment.ApiPocketBase
-  public passInputType: InputType = 'password';
-  public passInputType2: InputType = 'password';
-  public confirmInputType: InputType = "password";
-  public confirmInputType2: InputType = "password"
+
   Math = Math;
   // users: User[] = [];
-  users: GridDataResult = { data: [], total: 0 };
+  users: { data: User[]; total: number } = { data: [], total: 0 };
   availableRoles: Role[] = [];
   loading = false;
   submitting = false;
@@ -89,24 +74,10 @@ export class UserManagementComponent implements OnInit {
 
   public currentAvatarUrl: string = '';
 
-navidadActiva = false;
-
-toggleNavidad(estado: boolean) {
-  this.navidadActiva = estado;
-
-  if (estado) {
-    document.body.classList.add('modo-navidad');
-  
-  } else {
-    document.body.classList.add('modo-navidad');
-
-  }
-}
   constructor(
     private userService: UserService,
-    private formBuilder: FormBuilder, private notificationService: NotificationService
+    private formBuilder: FormBuilder, private notificationService: MessageService
   ) {
-    
 
     this.userForm = this.formBuilder.group({
       name: ['', [Validators.required]],
@@ -114,9 +85,8 @@ toggleNavidad(estado: boolean) {
       password: ['',[Validators.required, Validators.minLength(8)]],
       passwordConfirm: ['',[Validators.required, Validators.minLength(8)]],
       active: [true]
-    }, { validator: this.passwordsMatchValidator });
+    }, { validators: this.passwordsMatchValidator });
       // ----------------------
-
 
     this.roleForm = this.formBuilder.group({
       name: ['', [Validators.required]],
@@ -130,32 +100,16 @@ toggleNavidad(estado: boolean) {
       description: ['']
     });
 
-
-
   }
     // Validador personalizado
   // ----------------------
- passwordsMatchValidator(formGroup: FormGroup) {
-  const passwordControl = formGroup.get('password');
-  const confirmControl = formGroup.get('passwordConfirm');
-
-  if (!passwordControl || !confirmControl) return null;
-
-  const password = passwordControl.value || '';
-  const confirm = confirmControl.value || '';
-
-  // Si ambos campos tienen valor
-  if (password && confirm) {
-    if (password !== confirm) {
-      confirmControl.setErrors({ passwordsMismatch: true });
-    } else {
-      // Limpia el error si ahora coinciden
-      confirmControl.setErrors(null);
-    }
+  passwordsMatchValidator(group: AbstractControl) {
+    const password = group.get('password')?.value;
+    const confirmation = group.get('passwordConfirm')?.value;
+    return password && confirmation && password !== confirmation
+      ? { passwordsMismatch: true }
+      : null;
   }
-
-  return null; // siempre retorna null porque estamos marcando el control individualmente
-}
 
   ngOnInit(): void {
     this.loadUsers();
@@ -166,9 +120,9 @@ toggleNavidad(estado: boolean) {
   loademail() {
 
   }
-  public onPageChange(event: PageChangeEvent): void {
-    this.currentPage = event.skip / event.take + 1;
-    this.itemsPerPage = event.take;
+  public onPageChange(event: { first: number; rows: number }): void {
+    this.currentPage = event.first / event.rows + 1;
+    this.itemsPerPage = event.rows;
     this.loadUsers();
   }
 
@@ -177,7 +131,8 @@ toggleNavidad(estado: boolean) {
     let filter = '';
 
     if (this.searchTerm) {
-      filter += `(name ~ "${this.searchTerm}" || email ~ "${this.searchTerm}")`;
+      const term = JSON.stringify(this.searchTerm);
+      filter += `(name ~ ${term} || email ~ ${term})`;
     }
 
     if (this.statusFilter) {
@@ -196,7 +151,7 @@ toggleNavidad(estado: boolean) {
           this.totalItems = response.totalItems;
           this.totalPages = response.totalPages;
           this.loading = false;
-          console.log(this.users)
+
         },
         error: (error) => {
           console.error('Error loading users:', error);
@@ -206,15 +161,13 @@ toggleNavidad(estado: boolean) {
       });
   }
 
-
   loadRoles(): void {
     this.loadingRoles = true;
     this.userService.getRoles().subscribe({
       next: (response) => {
         this.availableRoles = response.items.filter(role => role.active);
         this.roles = response.items;
-        console.log(this.availableRoles)
-        console.log("roles", this.roles)
+
         this.loadingRoles = false;
       },
       error: (error) => {
@@ -230,7 +183,7 @@ toggleNavidad(estado: boolean) {
     this.userService.getPermissions().subscribe({
       next: (permissions) => {
         this.permissions = permissions;
-        console.log()
+
         this.loadingPermissions = false;
       },
       error: (error) => {
@@ -256,7 +209,7 @@ toggleNavidad(estado: boolean) {
 
   openEditModal(user: User): void {
     this.editingUser = user;
-    console.log("que valor trae esta baina", this.editingUser.avatar)
+
     this.selectedRoles = user.roles?.map(role => role.id) || [];
     this.userForm.patchValue({
       name: user.name,
@@ -268,7 +221,7 @@ toggleNavidad(estado: boolean) {
     this.userForm.get('passwordConfirm')?.clearValidators();
     if (this.editingUser.avatar) {
       this.currentAvatarUrl = this.getAvatarUrl(this.editingUser.id, this.editingUser.avatar);
-      console.log("url actualizada",this.currentAvatarUrl)
+
     } else {
       this.currentAvatarUrl = '';
     }
@@ -285,14 +238,12 @@ toggleNavidad(estado: boolean) {
   onRoleChange(event: any, roleId: string): void {
     if (event.target.checked) {
       this.selectedRoles.push(roleId);
-      console.log(this.selectedRoles)
+
     } else {
       this.selectedRoles = this.selectedRoles.filter(id => id !== roleId);
-      console.log(this.selectedRoles)
+
     }
   }
-
-
 
   onSubmit(): void {
     if (this.userForm.valid) {
@@ -329,29 +280,17 @@ toggleNavidad(estado: boolean) {
           active: formData.active,
           roles: this.selectedRoles
         };
-        console.log("que enviare", createData)
+
         this.userService.createUser(createData).subscribe({
           next: () => {
             this.loadUsers();
             this.closeModal();
             this.submitting = false;
-              this.notificationService.show({
-              content: "Se a creado exitosamente el usuario "+ createData.name,
-              hideAfter: 2500,
-              animation: { type: "slide", duration: 2500 },
-              type: { style: "success", icon: true },
-              position: { horizontal: "center", vertical: "top" },
-            });
+              this.notificationService.add({ severity: 'success', detail: "Se ha creado exitosamente el usuario "+ createData.name, life: 2500 });
 
           },
           error: (error) => {
-            this.notificationService.show({
-              content: JSON.stringify(error.message),
-              hideAfter: 2500,
-              animation: { type: "slide", duration: 2500 },
-              type: { style: "warning", icon: true },
-              position: { horizontal: "center", vertical: "bottom" },
-            });
+            this.notificationService.add({ severity: 'warn', detail: JSON.stringify(error.message), life: 2500 });
             console.error('Error creating user:', error);
             console.error('Detalles:', error.message);
             this.submitting = false;
@@ -393,32 +332,6 @@ toggleNavidad(estado: boolean) {
     }
     return pages;
   }
-
-
-  public togglePassVisibility(isConfirmField?: boolean): void {
-    if (isConfirmField) {
-      const isHidden = this.confirmInputType === "password";
-      this.confirmEyeIcon = isHidden ? eyeIcon : eyeSlashIcon;
-      this.confirmInputType = isHidden ? "text" : "password";
-    } else {
-      const isHidden = this.passInputType === "password";
-      this.eyeIcon = isHidden ? eyeIcon : eyeSlashIcon;
-      this.passInputType = isHidden ? "text" : "password";
-    }
-  }
-
-  public togglePassConfirmVisibility(isConfirmField2?: boolean): void {
-    if (isConfirmField2) {
-      const isHidden = this.confirmInputType2 === "password";
-      this.confirmEyeIcon2 = eyeIcon;
-      this.confirmInputType2 = isHidden ? "text" : "password";
-    } else {
-      const isHidden = this.passInputType2 === "password";
-      this.eyeIcon2 = isHidden ? eyeIcon : eyeSlashIcon;
-      this.passInputType2 = isHidden ? "text" : "password";
-    }
-  }
-
 
   // ========== GESTIÓN DE ROLES ==========
   openRoleModal(): void {
@@ -581,7 +494,6 @@ toggleNavidad(estado: boolean) {
   }
   // Propiedad para mantener la URL actual del avatar
 
-
   // Cuando se emite un cambio de avatar desde el componente hijo
   // onAvatarChanged(newUrl: string): void {
   //   // Actualiza la URL temporal que usamos en el template
@@ -604,12 +516,11 @@ toggleNavidad(estado: boolean) {
   // }
 
   getAvatarUrl(userId: string | undefined, avatar: string | undefined): string {
-    console.log("avatar", avatar)
-    console.log("usuario", userId)
+
     if (!avatar) return '';
     // Construir URL del avatar desde PocketBase
     const url_completa = `${this.url}/api/files/users/${this.editingUser?.id}/${avatar}`;
-    console.log("urlcompleta", url_completa)
+
     return url_completa
   }
 }

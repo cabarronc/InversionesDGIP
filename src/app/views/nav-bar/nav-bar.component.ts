@@ -1,4 +1,4 @@
-import { Component, HostListener, Input, OnInit, ViewEncapsulation, AfterViewInit, ElementRef, NgZone, ViewChild } from '@angular/core';
+import { Component, HostListener, Input, OnInit, ViewEncapsulation, AfterViewInit, ElementRef, NgZone, ViewChild, inject } from '@angular/core';
 
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet, RouterModule, Router, } from '@angular/router';//agregue RouterModule y Router 
 import { CommonModule } from '@angular/common';
@@ -17,6 +17,7 @@ import { MenubarModule } from 'primeng/menubar';
 import { PopoverModule } from 'primeng/popover';
 import { AvatarService } from '../../services/avatar.service';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';  
+import { PocketbaseService } from '../../services/pocketbase.service';
 @Component({
     selector: 'app-nav-bar',
     imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive,
@@ -27,6 +28,8 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
     styleUrl: './nav-bar.component.scss'
 })
 export class NavBarComponent implements OnInit {
+  readonly pocketbase_navidad = inject(PocketbaseService);
+
   isDarkMode = false;
   currentUser: User | null = null;
   sessionInfo: { timeLeft: number; rememberMe: boolean } | null = null;
@@ -109,6 +112,11 @@ export class NavBarComponent implements OnInit {
           label: 'Lecciones Aprendidas',
           icon: 'pi pi-building-columns', 
           routerLink: '/lecciones'
+        },
+         {
+          label: 'Correspondencias SIGAP',
+          icon: 'pi pi-building-columns', 
+          routerLink: '/correspondencia'
         }
       ]
     },

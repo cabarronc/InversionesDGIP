@@ -1,435 +1,385 @@
-@if (selectedItem === "Gestion de Usuarios") {
+<p-toast></p-toast>
 
-<div class="container">
-    <div class="header-filter">
-        <h1 class="header-title">Gestión de Usuarios</h1>
-        <div class="col 9"></div>
-        <div class="col-2 d-flex justify-end">
-            <!-- @if (navidadActiva) {
-<div class="modo-navidad"></div>
-
-} -->
-            <kendo-switch
-    [(ngModel)]="navidadActiva"
-    (valueChange)="toggleNavidad($event)"
-></kendo-switch>
-            <button kendoButton themeColor="success" (click)="openCreateModal()">
-                <kendo-icon name="plus"></kendo-icon>
-                <span>Nuevo Usuario</span>
-            </button>
-        </div>
+<!-- USUARIOS -->
+@if (selectedItem === 'Gestion de Usuarios') {
+<div class="container usuarios-panel">
+    <div class="usuarios-encabezado">
+        <h1 class="usuarios-titulo">Gestión de Usuarios</h1>
+        <button pButton type="button" severity="success" class="usuarios-nuevo" (click)="openCreateModal()">
+            <i class="pi pi-plus" aria-hidden="true"></i>
+            Nuevo usuario
+        </button>
     </div>
 
+    <form class="usuarios-buscador" (ngSubmit)="onSearch()">
+        <input pInputText class="usuarios-busqueda" name="busqueda" [(ngModel)]="searchTerm"
+            placeholder="Nombre o correo" aria-label="Buscar por nombre o correo" />
+        <button pButton type="submit">Buscar</button>
+    </form>
 
-    <kendo-grid [data]="users" [selectable]="{ mode: 'multiple', drag: true }" [pageSize]="itemsPerPage"
-        [skip]="(currentPage - 1) * itemsPerPage"
-        [pageable]="{ buttonCount: 5, info: true, type: 'numeric', pageSizes: [10, 20, 50] }" [sortable]="true"
-        [loading]="loading" [filterable]="true"  size="small" (pageChange)="onPageChange($event)" [height]="600">
-        <kendo-grid-column field="name" title="Usuario" [width]="200">
-            <ng-template kendoGridCellTemplate let-user>
-                <div class="row-center">
-                    <img *ngIf="user.avatar"
-                        [src]="url + '/api/files/users/' + user.id + '/' + user.avatar" width="60"
-                        [alt]="user.name" />
-                    <img *ngIf="!user.avatar"
-                        src="https://github.com/cabarronc/RecursosMultimedia/blob/main/usuario_default.jpg?raw=true"
-                        width="60" />
-                    <span>{{ user.name }}</span>
-                </div>
-            </ng-template>
-        </kendo-grid-column>
+    <p-table size="small" [value]="users.data" [loading]="loading" [paginator]="true" [rows]="itemsPerPage"
+        [rowsPerPageOptions]="[10, 20, 50]" [totalRecords]="totalItems" [first]="(currentPage - 1) * itemsPerPage"
+        [lazy]="true" [scrollable]="true" scrollHeight="600px" selectionMode="multiple" dataKey="id"
+        (onPage)="onPageChange($event)">
+        <ng-template #header>
+            <tr>
+                <th>Usuario</th>
+                <th>Email</th>
+                <th>Roles</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </ng-template>
 
-        <kendo-grid-column field="email" title="Email" [width]="250"></kendo-grid-column>
-
-        <kendo-grid-column field="roles" title="Roles" [width]="150">
-            <ng-template kendoGridCellTemplate let-user>
-                <span *ngFor="let role of user.roles; let last = last">
-                    {{ role.name }}<span *ngIf="!last">, </span>
-                </span>
-            </ng-template>
-        </kendo-grid-column>
-
-        <kendo-grid-column field="active" title="Estado" [width]="120">
-             <ng-template kendoGridCellTemplate let-user>
-                                @if(user.active === true){
-                                <span class="badge bg-success">Activo</span>
-                                }
-                                @else{
-                                <span class="badge bg-danger">Inactivo</span>
-                                }
-
-                            </ng-template>
-            <!-- <ng-template kendoGridCellTemplate let-user>
-                <span class="px-2 py-1 text-xs font-semibold rounded-full"
-                    [ngClass]="user.active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'">
-                    {{ user.active ? 'Activo' : 'Inactivo' }}
-                </span>
-            </ng-template> -->
-        </kendo-grid-column>
-
-        <kendo-grid-column title="Acciones" [width]="150">
-            <ng-template kendoGridCellTemplate let-user>
-                <div class="flex space-x-2">
-                    <button kendoButton (click)="openEditModal(user)" themeColor="info">
-
-                        <kendo-icon name="edit-annotations"></kendo-icon>
-                    </button>&nbsp;
-                    <button kendoButton (click)="confirmDelete(user)" themeColor="error">
-
-                        <kendo-icon name="trash"></kendo-icon>
-                    </button>
-                </div>
-            </ng-template>
-        </kendo-grid-column>
-    </kendo-grid>
-
-    <kendo-dialog *ngIf="showModal" (close)="closeModal()" [minWidth]="250" [width]="450">
-        <kendo-dialog-titlebar>
-            <h3 class="text-lg font-medium text-gray-900 mb-4">
-                {{ editingUser ? 'Editar Usuario' : 'Crear Usuario' }}
-            </h3>
-        </kendo-dialog-titlebar>
-        <div class="container-fluid">
-            <div class="mt-3">
-                <form [formGroup]="userForm" (ngSubmit)="onSubmit()" (submit)="$event.preventDefault()">
-                    <div class="row">
-                        <kendo-formfield>
-                            <kendo-label for="nombre">Nombre</kendo-label>
-                            <input kendoTextBox id="nombre" formControlName="name" placeholder="tu@email.com" />
-
-                            <kendo-formerror *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
-                                El nombre es requerido
-                            </kendo-formerror>
-                        </kendo-formfield>
-                    </div>
-                    <div class="row mt-2">
-                        <kendo-formfield>
-                            <kendo-label for="email">Email</kendo-label>
-                            <kendo-textbox id="email" formControlName="email" #email placeholder="tu@email.com" />
-                            <kendo-formerror *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
-                                El email es requerido y debe ser válido
-                            </kendo-formerror>
-                        </kendo-formfield>
-                        <div class="mb-4 mt-3">
-                            <label class="selector">Foto de Perfil</label>
-                            <app-avatar-upload [userId]="editingUser?.id || ''"
-                                [userName]="userForm.get('name')?.value || 'Usuario'"
-                                [avatarUrl]="editingUser?.avatar ? getAvatarUrl(editingUser?.id, editingUser?.avatar) : ''"
-                                (avatarChanged)="onAvatarChanged($event)" (uploadError)="onAvatarUploadError($event)">
-                            </app-avatar-upload>
-                        </div>
-
-                    </div>
-                    <div *ngIf="!editingUser">
-                        <div class="row mt-2">
-
-                            <kendo-formfield>
-                                <kendo-label for="pass">Contraseña</kendo-label>
-                                <kendo-textbox id="password" [type]=passInputType formControlName="password">
-                                    <ng-template kendoTextBoxSuffixTemplate>
-                                        <button kendoButton look="flat" type="button" [svgIcon]="eyeIcon"
-                                            (click)="togglePassVisibility()">
-
-                                        </button>
-                                    </ng-template>
-                                </kendo-textbox>
-                                <kendo-formerror
-                                    *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched">
-                                    El email es requerido y debe ser válido
-                                </kendo-formerror>
-                            </kendo-formfield>
-                        </div>
-                        <div class="row mt-2">
-
-
-                            <kendo-formfield>
-                                <kendo-label for="passcon"> Confirmar Contraseña</kendo-label>
-                                <kendo-textbox id="passcon" [type]=passInputType2 formControlName="passwordConfirm">
-                                    <ng-template kendoTextBoxSuffixTemplate>
-                                        <button kendoButton look="flat" type="button" [svgIcon]="eyeIcon2"
-                                            (click)="togglePassConfirmVisibility()">
-
-                                        </button>
-                                    </ng-template>
-                                </kendo-textbox>
-                                <!-- Error de requerido -->
-                                <kendo-formerror *ngIf="userForm.get('passwordConfirm')?.hasError('required')">
-                                    La contraseña de confirmación es requerida
-                                </kendo-formerror>
-
-                                <!-- Error de longitud mínima -->
-                                <kendo-formerror *ngIf="userForm.get('passwordConfirm')?.hasError('minlength')">
-                                    La contraseña debe tener al menos 8 caracteres
-                                </kendo-formerror>
-
-                                <!-- Error de coincidencia -->
-                                <kendo-formerror *ngIf="userForm.get('passwordConfirm')?.hasError('passwordsMismatch')">
-                                    Las contraseñas no coinciden
-                                </kendo-formerror>
-                            </kendo-formfield>
-                        </div>
-                    </div>
-                    <div class="row mb-2 mt-2">
-                        <label class="selector">Roles</label>
-                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
-                            <div *ngFor="let role of availableRoles" class="flex items-center">
-                                <input type="checkbox" [value]="role.id" (change)="onRoleChange($event, role.id)"
-                                    [checked]="selectedRoles.includes(role.id)"
-                                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
-                                <label class="ml-2 text-sm text-gray-700">{{ role.name }}</label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mb-2 mt-2">
-                        <label class="selector">Activo</label>
-                        <div class="flex items-center">
-
-                            <input type="checkbox" formControlName="active">
-                            <label class="ml-2 text-sm text-gray-700">Usuario activo</label>
-                        </div>
-                    </div>
-
-                    <div class="row d-flex justify-content-center">
-                        <div class="col-3">
-                            <button kendoButton themeColor="info" type="submit"
-                                [disabled]="userForm.invalid || submitting">
-                                {{ submitting ? 'Guardando...' : (editingUser ? 'Actualizar' : 'Crear') }}
-                            </button>
-                        </div>
-                        <div class="col-3">
-                            <button kendoButton type="button" themeColor="primary" (click)="closeModal()">
-                                Cancelar
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </kendo-dialog>
-</div>
-}
-@if (selectedItem === "Gestion de Roles") {
-<div class="container">
-    <div class="header-filter">
-        <h1 class="header-title">Gestión de Roles</h1>
-        <div class="col"></div>
-        <div class="col-2 d-flex justify-end">
-            <button kendoButton themeColor="success" (click)="openRoleModal()" class="ms-2">
-                <kendo-icon name="plus"></kendo-icon>
-                <span>Nuevo Rol</span>
-            </button>
-        </div>
-    </div>
-    <div *ngIf="!loadingRoles">
-        <kendo-grid [data]="roles" [selectable]="{ mode: 'multiple', drag: true }" [pageSize]="itemsPerPage"
-            [skip]="(currentPage - 1) * itemsPerPage"
-            [pageable]="{ buttonCount: 5, info: true, type: 'numeric', pageSizes: [10, 20, 50] }" [sortable]="true"
-            [loading]="loading" [filterable]="true" (pageChange)="onPageChange($event)" [height]="600">
-            <kendo-grid-column field="name" title="Nombre" [width]="200">
-            </kendo-grid-column>
-            <kendo-grid-column field="description" title="Descripcion" [width]="200">
-            </kendo-grid-column>
-
-            <kendo-grid-column field="permissions" title="Permisos" [width]="250">
-                <ng-template kendoGridCellTemplate let-role>
-                    <ng-container *ngIf="role.permissions?.length; else noPerms">
-                        <span *ngFor="let permission of role.permissions; let last = last">
-                            {{ permission.module }}<span *ngIf="!last">, </span>
+        <ng-template #body let-user>
+            <tr [pSelectableRow]="user">
+                <td class="usuarios-celda">
+                    <div class="usuario-identidad">
+                        @if (user.avatar) {
+                        <img width="32" height="32" class="usuario-avatar"
+                            [src]="url + '/api/files/users/' + user.id + '/' + user.avatar" [alt]="user.name" />
+                        } @else {
+                        <span aria-hidden="true" class="usuario-inicial">
+                            {{ (user.name || '?').trim().charAt(0).toUpperCase() }}
                         </span>
-                    </ng-container>
-                    <ng-template #noPerms>
-                        <span>Sin permisos asignados</span>
-                    </ng-template>
-                </ng-template>
-            </kendo-grid-column>
-
-            <kendo-grid-column field="active" title="Estado" [width]="120">
-                <ng-template kendoGridCellTemplate let-role>
-                    <span>
-                        {{ role.active ? 'Activo' : 'Inactivo' }}
-                    </span>
-                </ng-template>
-            </kendo-grid-column>
-
-            <kendo-grid-column title="Acciones" [width]="150">
-                <ng-template kendoGridCellTemplate let-role>
-                    <div class="flex space-x-2">
-                        <button kendoButton (click)="editRole(role)" themeColor="info">
-
-                            <kendo-icon name="edit-annotations"></kendo-icon>
-                        </button>&nbsp;
-                        <button kendoButton (click)="confirmDeleteRole(role)" themeColor="error">
-
-                            <kendo-icon name="trash"></kendo-icon>
+                        }
+                        <span>{{ user.name }}</span>
+                    </div>
+                </td>
+                <td class="usuarios-celda">{{ user.email }}</td>
+                <td class="usuarios-celda">
+                    @for (role of user.roles; track role.id) {
+                    <span>{{ role.name }}{{ $last ? '' : ', ' }}</span>
+                    }
+                </td>
+                <td class="usuarios-celda">
+                    @if (user.active === true) {
+                    <span class="badge bg-success">Activo</span>
+                    } @else {
+                    <span class="badge bg-danger">Inactivo</span>
+                    }
+                </td>
+                <td class="usuarios-celda">
+                    <div class="usuarios-acciones">
+                        <button pButton type="button" severity="info" class="usuario-accion" aria-label="Editar usuario"
+                            (click)="openEditModal(user)">
+                            <i class="pi pi-pencil" aria-hidden="true"></i>
+                        </button>
+                        <button pButton type="button" severity="danger" class="usuario-accion"
+                            aria-label="Eliminar usuario" (click)="confirmDelete(user)">
+                            <i class="pi pi-trash" aria-hidden="true"></i>
                         </button>
                     </div>
-                </ng-template>
-            </kendo-grid-column>
-        </kendo-grid>
-    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
 
-    <kendo-dialog *ngIf="showRoleModal" (close)="showRoleModal = false" [minWidth]="250" [width]="450">
-        <kendo-dialog-titlebar>
-            <h3 class="text-lg font-medium text-gray-900 mb-4">
-                {{ editingRole ? 'Editar Rol' : 'Crear Rol' }}
-            </h3>
-        </kendo-dialog-titlebar>
-        <div class="container-fluid">
-            <div class="mt-3">
-                <form [formGroup]="roleForm" (ngSubmit)="onSubmitRole()">
-                    <div class="row">
-                        <kendo-formfield>
-                            <kendo-label for="nombre">Nombre</kendo-label>
-                            <input kendoTextBox id="nombre" formControlName="name" />
-
-                            <kendo-formerror *ngIf="roleForm.get('name')?.invalid && roleForm.get('name')?.touched">
-                                El nombre es requerido
-                            </kendo-formerror>
-                        </kendo-formfield>
-                    </div>
-                    <div class="row mt-2 mb-2">
-                        <kendo-formfield>
-                            <kendo-label for="descripcion">Descripcion</kendo-label>
-                            <kendo-textbox id="descripcion" formControlName="description" #email />
-                            <kendo-formerror
-                                *ngIf="roleForm.get('description')?.invalid && roleForm.get('description')?.touched">
-                                El email es requerido y debe ser válido
-                            </kendo-formerror>
-                        </kendo-formfield>
-                    </div>
-
-
-                    <div class="mb-2">
-                        <div class="flex items-center">
-                            <input type="checkbox" formControlName="active">
-                            <label class="ml-2 text-sm text-gray-700">Usuario activo</label>
-                        </div>
-                    </div>
-
-                    <div class="row d-flex justify-content-center mt-2">
-                        <div class="col-3">
-                            <button kendoButton themeColor="info" type="submit"
-                                [disabled]="roleForm.invalid || submitting">
-                                {{ submitting ? 'Guardando...' : (editingRole ? 'Actualizar' : 'Crear') }}
-                            </button>
-                        </div>
-                        <div class="col-3">
-                            <button kendoButton type="button" themeColor="primary" (click)="closeRoleModal()">
-                                Cancelar
-                            </button>
-                        </div>
-                    </div>
-                </form>
+    <p-dialog [(visible)]="showModal" [draggable]="true" [header]="editingUser ? 'Editar usuario' : 'Crear usuario'"
+        [modal]="false" [resizable]="true" [maximizable]="true" appendTo="body" [autoZIndex]="true" [baseZIndex]="20000"
+        [style]="{ width: 'min(600px, 95vw)'}" contentStyle]="{ height: 'calc(100% - 3rem)', overflow: 'auto' }"
+        styleClass="dialog-top-proyectos">
+        <form [formGroup]="userForm" class="usuario-form" (ngSubmit)="onSubmit()">
+            <div class="row mb-2">
+                <label for="usuario-nombre">Nombre</label>
+                <input pInputText id="usuario-nombre" formControlName="name" />
+                @if (userForm.get('name')?.invalid && userForm.get('name')?.touched) {
+                <small>El nombre es requerido.</small>
+                }
             </div>
-        </div>
-    </kendo-dialog>
+
+            <div class="row mb-2">
+                <label for="usuario-email">Email</label>
+                <input pInputText id="usuario-email" formControlName="email" />
+                @if (userForm.get('email')?.invalid && userForm.get('email')?.touched) {
+                <small>Ingresa un correo válido.</small>
+                }
+            </div>
+
+            <div class="mb-4 mt-3">
+                <span class="selector">Foto de perfil</span>
+                <app-avatar-upload [userId]="editingUser?.id || ''"
+                    [userName]="userForm.get('name')?.value || 'Usuario'"
+                    [avatarUrl]="editingUser?.avatar ? getAvatarUrl(editingUser?.id, editingUser?.avatar) : ''"
+                    (avatarChanged)="onAvatarChanged($event)"
+                    (uploadError)="onAvatarUploadError($event)"></app-avatar-upload>
+            </div>
+
+            @if (!editingUser) {
+            <div class="row mb-2">
+                <label for="usuario-password">Contraseña</label>
+                <p-password inputId="usuario-password" formControlName="password" [toggleMask]="true" [feedback]="false"
+                    [fluid]="true"></p-password>
+                @if (userForm.get('password')?.invalid && userForm.get('password')?.touched) {
+                <small>Ingresa una contraseña de al menos 8 caracteres.</small>
+                }
+            </div>
+
+            <div class="row mb-2">
+                <label for="usuario-confirmacion">Confirmar contraseña</label>
+                <p-password inputId="usuario-confirmacion" formControlName="passwordConfirm" [toggleMask]="true"
+                    [feedback]="false" [fluid]="true"></p-password>
+                @if (userForm.get('passwordConfirm')?.hasError('required')) {
+                <small>Confirma la contraseña.</small>
+                }
+                @if (userForm.get('passwordConfirm')?.hasError('minlength')) {
+                <small>La contraseña debe tener al menos 8 caracteres.</small>
+                }
+                @if (userForm.hasError('passwordsMismatch') ||
+                userForm.get('passwordConfirm')?.hasError('passwordsMismatch')) {
+                <small>Las contraseñas no coinciden.</small>
+                }
+            </div>
+            }
+
+            <div class="row mb-2 mt-2">
+                <span class="selector">Roles</span>
+                <div class="grid grid-cols-2 gap-2 md:grid-cols-3">
+                    @for (role of availableRoles; track role.id) {
+                    <div class="flex items-center gap-2">
+                        <p-checkbox [inputId]="'rol-' + role.id" [value]="role.id" [(ngModel)]="selectedRoles"
+                            [ngModelOptions]="{ standalone: true }" size="small" />
+                        <label [for]="'rol-' + role.id">{{ role.name }}</label>
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <div class="mb-2 mt-2">
+                <label class="flex items-center gap-2">
+                    <p-toggleswitch inputId="usuario-activo" formControlName="active" />
+                    Usuario activo
+                </label>
+            </div>
+
+            <div class="flex justify-center gap-2">
+                <button pButton type="submit" severity="info" [disabled]="userForm.invalid || submitting">
+                    {{ submitting ? 'Guardando...' : (editingUser ? 'Actualizar' : 'Crear') }}
+                </button>
+                <button pButton type="button" severity="secondary" (click)="closeModal()">
+                    Cancelar
+                </button>
+            </div>
+        </form>
+    </p-dialog>
 </div>
 }
-@if (selectedItem === "Gestion de Permisos") {
 
-<div class="container">
-    <div class="header-filter">
-        <h1 class="header-title">Gestión de Permisos</h1>
-        <div class="col 9"></div>
-        <div class="col-2 d-flex justify-end">
-            <button kendoButton themeColor="success" (click)="openPermissionModal()">
-                <kendo-icon name="plus"></kendo-icon>
-                <span>Nuevo Permiso</span>
-            </button>
-        </div>
+<!-- ROLES -->
+@if (selectedItem === 'Gestion de Roles') {
+<div class="container usuarios-panel">
+    <div class="usuarios-encabezado mb-3 mt-3">
+        <h1 class="usuarios-titulo">Gestión de Roles</h1>
+        <button pButton type="button" severity="success" class="usuarios-nuevo" (click)="openRoleModal()">
+            <i class="pi pi-plus" aria-hidden="true"></i>
+            Nuevo rol
+        </button>
     </div>
-    <div *ngIf="!loadingPermissions">
-        <!-- <div *ngFor="let module of getPermissionsByModule()" class="border border-gray-200 rounded-lg p-4">
-                <h3 class="text-lg font-medium text-gray-900 mb-3">{{ module.name }}</h3>
-        </div> -->
-        <kendo-grid [data]="permissions" [selectable]="{ mode: 'multiple', drag: true }" [pageSize]="itemsPerPage"
-            [skip]="(currentPage - 1) * itemsPerPage"
-            [pageable]="{ buttonCount: 5, info: true, type: 'numeric', pageSizes: [10, 20, 50] }" [sortable]="true"
-            [loading]="loading" [filterable]="true" (pageChange)="onPageChange($event)" [height]="600">
-            <kendo-grid-column field="module" title="Nombre" [width]="200">
-            </kendo-grid-column>
-            <kendo-grid-column field="action" title="Accion" [width]="200">
-            </kendo-grid-column>
-            <kendo-grid-column field="description" title="Descripcion" [width]="200">
-            </kendo-grid-column>
 
-            <kendo-grid-column title="Acciones" [width]="150">
-                <ng-template kendoGridCellTemplate let-permission>
-                    <div class="flex space-x-2">
-                        <button kendoButton (click)="editPermission(permission)" themeColor="info">
+    @if (!loadingRoles) {
+    <p-table size="small" [value]="roles" [loading]="loadingRoles" [paginator]="true" [rows]="itemsPerPage"
+        [rowsPerPageOptions]="[10, 20, 50]" [scrollable]="true" scrollHeight="600px" selectionMode="multiple"
+        dataKey="id">
+        <ng-template #header>
+            <tr>
+                <th pSortableColumn="name">
+                    Nombre <p-sortIcon field="name"></p-sortIcon>
+                    <p-columnFilter field="name" type="text" display="menu"></p-columnFilter>
+                </th>
+                <th pSortableColumn="description">
+                    Descripción <p-sortIcon field="description"></p-sortIcon>
+                    <p-columnFilter field="description" type="text" display="menu"></p-columnFilter>
+                </th>
+                <th>Permisos</th>
+                <th pSortableColumn="active">
+                    Estado <p-sortIcon field="active"></p-sortIcon>
+                    <p-columnFilter field="active" type="boolean" display="menu"></p-columnFilter>
+                </th>
+                <th>Acciones</th>
+            </tr>
+        </ng-template>
 
-                            <kendo-icon name="edit-annotations"></kendo-icon>
-                        </button>&nbsp;
-                        <button kendoButton (click)="confirmDeletePermission(permission)" themeColor="error">
-
-                            <kendo-icon name="trash"></kendo-icon>
+        <ng-template #body let-role>
+            <tr [pSelectableRow]="role">
+                <td class="usuarios-celda">{{ role.name }}</td>
+                <td class="usuarios-celda">{{ role.description }}</td>
+                <td class="usuarios-celda">
+                    @for (permission of role.permissions; track permission.id) {
+                    <span>{{ permission.module }}{{ $last ? '' : ', ' }}</span>
+                    } @empty {
+                    <span>Sin permisos asignados</span>
+                    }
+                </td>
+                <td class="usuarios-celda">{{ role.active ? 'Activo' : 'Inactivo' }}</td>
+                <td class="usuarios-celda">
+                    <div class="usuarios-acciones">
+                        <button pButton type="button" class="usuario-accion" severity="info" aria-label="Editar rol"
+                            (click)="editRole(role)">
+                            <i class="pi pi-pencil" aria-hidden="true"></i>
+                        </button>
+                        <button pButton type="button" class="usuario-accion" severity="danger" aria-label="Eliminar rol"
+                            (click)="confirmDeleteRole(role)">
+                            <i class="pi pi-trash" aria-hidden="true"></i>
                         </button>
                     </div>
-                </ng-template>
-            </kendo-grid-column>
-        </kendo-grid>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+    }
+
+    <p-dialog [(visible)]="showRoleModal" [draggable]="true" [header]="editingRole ? 'Editar rol' : 'Crear rol'" [modal]="true"
+       [modal]="false" [resizable]="true" [maximizable]="true" appendTo="body" [autoZIndex]="true" [baseZIndex]="20000"
+        [style]="{ width: 'min(600px, 95vw)'}" contentStyle]="{ height: 'calc(100% - 3rem)', overflow: 'auto' }"
+        styleClass="dialog-top-proyectos">
+        <form [formGroup]="roleForm" (ngSubmit)="onSubmitRole()">
+            <div class="row mb-2">
+                <label for="rol-nombre">Nombre</label>
+                <input pInputText id="rol-nombre" formControlName="name" />
+                @if (roleForm.get('name')?.invalid && roleForm.get('name')?.touched) {
+                <small>El nombre es requerido.</small>
+                }
+            </div>
+
+            <div class="row mb-2">
+                <label for="rol-descripcion">Descripción</label>
+                <input pInputText id="rol-descripcion" formControlName="description" />
+                @if (roleForm.get('description')?.invalid && roleForm.get('description')?.touched) {
+                <small>Revisa la descripción del rol.</small>
+                }
+            </div>
+            <div class="mb-2 mt-2">
+                <span class="selector">Permisos</span>
+
+                <div class="grid grid-cols-2 gap-2 mt-3">
+                    @for (permiso of permissions; track permiso.id) {
+                    <div class="flex items-center gap-2">
+                        <p-checkbox [inputId]="'permiso-rol-' + permiso.id" [value]="permiso.id"
+                            [(ngModel)]="selectedPermissions" [ngModelOptions]="{ standalone: true }" />
+                        <label [for]="'permiso-rol-' + permiso.id">
+                            {{ permiso.module }} · {{ permiso.action }}
+                        </label>
+                    </div>
+                    } @empty {
+                    <small>{{ loadingPermissions ? 'Cargando permisos…' : 'No hay permisos disponibles.' }}</small>
+                    }
+                </div>
+            </div>
+
+            <div class="mb-2">
+                <label class="flex items-center gap-2">
+
+                    <p-toggleswitch inputId="usuario-activo" formControlName="active" />
+
+                    Rol activo
+                </label>
+            </div>
+
+            <div class="flex justify-center gap-2">
+                <button pButton type="submit" severity="info" [disabled]="roleForm.invalid || submittingRole">
+                    {{ submittingRole ? 'Guardando...' : (editingRole ? 'Actualizar' : 'Crear') }}
+                </button>
+                <button pButton type="button" severity="secondary" (click)="closeRoleModal()">
+                    Cancelar
+                </button>
+            </div>
+        </form>
+    </p-dialog>
+</div>
+}
+
+<!-- PERMISOS -->
+@if (selectedItem === 'Gestion de Permisos') {
+<div class="container usuarios-panel">
+    <div class="usuarios-encabezado mb-3 mt-3">
+        <h1 class="usuarios-titulo">Gestión de Permisos</h1>
+        <button pButton type="button" severity="success" class="usuarios-nuevo" (click)="openPermissionModal()">
+            <i class="pi pi-plus" aria-hidden="true"></i>
+            Nuevo permiso
+        </button>
     </div>
 
-    <kendo-dialog *ngIf="showPermissionModal" (close)="showPermissionModal = false" [minWidth]="250" [width]="450">
-        <kendo-dialog-titlebar>
-            <h3>
-                {{ editingPermission ? 'Editar Permiso' : 'Crear Permiso' }}
-            </h3>
-        </kendo-dialog-titlebar>
-        <div class="container-fluid">
-            <div class="mt-3">
-                <form [formGroup]="permissionForm" (ngSubmit)="onSubmitPermission()">
-                    <div class="row">
-                        <kendo-formfield>
-                            <kendo-label for="modulo">Modulo</kendo-label>
-                            <input kendoTextBox id="modulo" formControlName="module" />
+    @if (!loadingPermissions) {
+    <p-table size="small" [value]="permissions" [loading]="loadingPermissions" [paginator]="true" [rows]="itemsPerPage"
+        [rowsPerPageOptions]="[10, 20, 50]" [scrollable]="true" scrollHeight="600px" selectionMode="multiple"
+        dataKey="id">
+        <ng-template #header>
+            <tr>
+                <th pSortableColumn="module">
+                    Módulo <p-sortIcon field="module"></p-sortIcon>
+                    <p-columnFilter field="module" type="text" display="menu"></p-columnFilter>
+                </th>
+                <th pSortableColumn="action">
+                    Acción <p-sortIcon field="action"></p-sortIcon>
+                    <p-columnFilter field="action" type="text" display="menu"></p-columnFilter>
+                </th>
+                <th pSortableColumn="description">
+                    Descripción <p-sortIcon field="description"></p-sortIcon>
+                    <p-columnFilter field="description" type="text" display="menu"></p-columnFilter>
+                </th>
+                <th>Acciones</th>
+            </tr>
+        </ng-template>
 
-                            <kendo-formerror
-                                *ngIf="permissionForm.get('module')?.invalid && permissionForm.get('module')?.touched">
-                                El nombre del modulo es requerido
-                            </kendo-formerror>
-                        </kendo-formfield>
+        <ng-template #body let-permission>
+            <tr [pSelectableRow]="permission">
+                <td class="usuarios-celda">{{ permission.module }}</td>
+                <td class="usuarios-celda">{{ permission.action }}</td>
+                <td class="usuarios-celda">{{ permission.description }}</td>
+                <td class="usuarios-celda">
+                    <div class="usuarios-acciones">
+                        <button pButton type="button" class="usuario-accion" severity="info" aria-label="Editar permiso"
+                            (click)="editPermission(permission)">
+                            <i class="pi pi-pencil" aria-hidden="true"></i>
+                        </button>
+                        <button pButton type="button" class="usuario-accion" severity="danger"
+                            aria-label="Eliminar permiso" (click)="confirmDeletePermission(permission)">
+                            <i class="pi pi-trash" aria-hidden="true"></i>
+                        </button>
                     </div>
-                    <div class="row mt-2">
-                        <kendo-formfield>
-                            <kendo-label for="accion">Accion</kendo-label>
-                            <kendo-textbox id="accion" formControlName="action" #accion />
-                            <kendo-formerror
-                                *ngIf="permissionForm.get('action')?.invalid && permissionForm.get('action')?.touched">
-                                La accion es requerido
-                            </kendo-formerror>
-                        </kendo-formfield>
-                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+    }
 
-
-                    <div class="row mt-2">
-                        <kendo-formfield>
-                            <kendo-label for="descripcion">Descripcion</kendo-label>
-                            <kendo-textbox id="descripcion" formControlName="description" #descripcion />
-                            <kendo-formerror
-                                *ngIf="permissionForm.get('description')?.invalid && permissionForm.get('description')?.touched">
-                                La descripcion no es obligatoria
-                            </kendo-formerror>
-                        </kendo-formfield>
-                    </div>
-
-                    <div class="row d-flex justify-content-center mt-3">
-                        <div class="col-3">
-                            <button kendoButton themeColor="info" type="submit"
-                                [disabled]="permissionForm.invalid || submitting">
-                                {{ submitting ? 'Guardando...' : (editingPermission ? 'Actualizar' : 'Crear') }}
-                            </button>
-                        </div>
-                        <div class="col-3">
-                            <button kendoButton type="button" themeColor="primary" (click)="closePermissionModal()">
-                                Cancelar
-                            </button>
-                        </div>
-                    </div>
-                </form>
+    <p-dialog [(visible)]="showPermissionModal" [header]="editingPermission ? 'Editar permiso' : 'Crear permiso'"
+        [modal]="true" [style]="{ width: 'min(450px, 95vw)' }" (onHide)="showPermissionModal = false">
+        <form [formGroup]="permissionForm" (ngSubmit)="onSubmitPermission()">
+            <div class="row mb-2">
+                <label for="permiso-modulo">Módulo</label>
+                <input pInputText id="permiso-modulo" formControlName="module" />
+                @if (permissionForm.get('module')?.invalid && permissionForm.get('module')?.touched) {
+                <small>El módulo es requerido.</small>
+                }
             </div>
-        </div>
-    </kendo-dialog>
+
+            <div class="row mb-2">
+                <label for="permiso-accion">Acción</label>
+                <input pInputText id="permiso-accion" formControlName="action" />
+                @if (permissionForm.get('action')?.invalid && permissionForm.get('action')?.touched) {
+                <small>La acción es requerida.</small>
+                }
+            </div>
+
+            <div class="row mb-2">
+                <label for="permiso-descripcion">Descripción</label>
+                <input pInputText id="permiso-descripcion" formControlName="description" />
+                @if (permissionForm.get('description')?.invalid && permissionForm.get('description')?.touched) {
+                <small>Revisa la descripción del permiso.</small>
+                }
+            </div>
+
+            <div class="flex justify-center gap-2">
+                <button pButton type="submit" severity="info"
+                    [disabled]="permissionForm.invalid || submittingPermission">
+                    {{ submittingPermission ? 'Guardando...' : (editingPermission ? 'Actualizar' : 'Crear') }}
+                </button>
+                <button pButton type="button" severity="secondary" (click)="closePermissionModal()">
+                    Cancelar
+                </button>
+            </div>
+        </form>
+    </p-dialog>
 </div>
 }

@@ -1,6 +1,6 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { CosaincegComponent } from "../cosainceg.component";
-import { PermissionGuard } from '../../../guards/permission.guard';
+import { AuthService } from '../../../services/auth.service';
 import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
 import { MenuItem } from 'primeng/api';
@@ -16,7 +16,7 @@ import { DrawerModule } from 'primeng/drawer';
 export class ReportesComponent {
 
      drawerVisible = true;
-    public selected = "Cosainceg";
+    public selected: string | undefined = undefined;
 
 
   items: MenuItem[] = [
@@ -63,35 +63,33 @@ export class ReportesComponent {
         },
 
   ]
-    constructor() {    
+    constructor(private permissions: AuthService) {    
+       this.configurarMenu();
     }
-  
+ private configurarMenu(): void {
+  const reportes = [
+    { label: 'Cosainceg', permiso: 'cosainceg', icon: 'pi pi-book' },
+    { label: 'Deuda', permiso: 'deuda', icon: 'pi pi-dollar' },
+    { label: 'Inversion', permiso: 'inversion', icon: 'pi pi-gauge' },
+    { label: 'PPI', permiso: 'ppi', icon: 'pi pi-file-check' },
+    { label: 'AvanceFinanciero', permiso: 'avancefinanciero', icon: 'pi pi-percentage' }
+  ];
 
+  this.items = reportes.map(reporte => {
+    const permitido = this.permissions.hasPermission(reporte.permiso, 'manage');
+
+    return {
+      label: reporte.label,
+      icon: permitido ? reporte.icon : 'pi pi-lock',
+      disabled: !permitido,
+      styleClass: permitido ? '' : 'reporte-bloqueado',
+      command: () => {
+        this.selected = reporte.label;
+      }
+    };
+  });
+
+  this.selected = this.items.find(item => !item.disabled)?.label;
 }
-// export class ReportesComponent {
-//   public selected = 'Cosainceg';
-//   public menuSvg: SVGIcon = menuIcon;
+}
 
-//   public items: Array<DrawerItem> = [];
-
-//   constructor(private permissions: PermissionGuard) {
-//     this.configurarMenu();
-//   }
-
-//   private configurarMenu(): void {
-//     // 🔐 Agrega solo los ítems permitidos
-//     if (this.permissions.hasPermission('cosainceg', 'manage')) {
-//       this.items.push({ text: 'Cosainceg', svgIcon: fileWordIcon, selected: true });
-//       this.selected = 'Cosainceg';
-//     }
-
-//     if (this.permissions.hasPermission('deuda', 'manage')) {
-//       this.items.push({ separator: true });
-//       this.items.push({ text: 'Deuda', svgIcon: chartBarClusteredIcon });
-//     }
-//   }
-
-//   public onSelect(ev: DrawerSelectEvent): void {
-//     this.selected = ev.item.text;
-//   }
-// }

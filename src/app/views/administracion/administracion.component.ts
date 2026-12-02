@@ -1,39 +1,65 @@
-import { Component, ViewEncapsulation } from '@angular/core';
-import {fileWordIcon,menuIcon, chartBarClusteredIcon, SVGIcon,fileExcelIcon,userIcon,myspaceIcon,lockIcon} from '@progress/kendo-svg-icons';
-import { KENDO_INDICATORS } from "@progress/kendo-angular-indicators";
-import { KENDO_LAYOUT } from "@progress/kendo-angular-layout";
-import { DrawerItem, DrawerSelectEvent } from "@progress/kendo-angular-layout";
-import { KENDO_BUTTONS } from "@progress/kendo-angular-buttons";
-import { NavBarComponent } from "../nav-bar/nav-bar.component";
-import { UserManagementComponent} from "../administracion/user-management/user-management.component"
+import { Component, inject, ViewEncapsulation } from '@angular/core';
+
+import { ButtonModule } from 'primeng/button';
+import { MenuModule } from 'primeng/menu';
+import { MenuItem } from 'primeng/api';
+import { DrawerModule } from 'primeng/drawer';
+import { FormsModule } from '@angular/forms';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
+
+
+import { UserManagementComponent } from './user-management/user-management.component';
+import { PocketbaseService } from '../../services/pocketbase.service';
 
 @Component({
-    selector: 'app-administracion',
-    imports: [NavBarComponent, KENDO_BUTTONS, KENDO_INDICATORS, KENDO_LAYOUT, UserManagementComponent],
-    templateUrl: './administracion.component.html',
-    encapsulation: ViewEncapsulation.None,
-    styleUrl: './administracion.component.scss'
+  selector: 'app-administracion',
+  imports: [ButtonModule, MenuModule, DrawerModule, UserManagementComponent,ToggleSwitchModule,FormsModule],
+  templateUrl: './administracion.component.html',
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './administracion.component.scss'
 })
 export class AdministracionComponent {
-  data:any;
+readonly pocketbase_navidad = inject(PocketbaseService);
+
+  drawerVisible = true;
+  public selected: string | undefined = undefined;
+  data: any;
   public isDisabled = false;
-  public selected = "Cicular";
-  public wordIcon: SVGIcon = fileWordIcon;
-  public menuSvg: SVGIcon = menuIcon;
-  public userIcon: SVGIcon = userIcon;
-  public myspaceIcon: SVGIcon = myspaceIcon;
-  public items: Array<DrawerItem> = [
-    { text: "Gestion de Usuarios", svgIcon: userIcon, selected: true },
+
+
+  items: MenuItem[] = [
+
+    {
+      label: 'Gestion de Usuarios',
+      icon: 'pi pi-user',
+      command: () => {
+        this.selected = 'Gestion de Usuarios';
+      }
+    },
     { separator: true },
-    { text: "Gestion de Roles", svgIcon: myspaceIcon},
+    {
+      label: 'Gestion de Roles',
+      icon: 'pi pi-users',
+      command: () => {
+        this.selected = 'Gestion de Roles';
+      }
+    },
     { separator: true },
-    { text: "Gestion de Permisos", svgIcon: lockIcon },
-    { separator: true },
+
+    {
+      label: 'Gestion de Permisos',
+      icon: 'pi pi-gauge',
+      command: () => {
+        this.selected = 'Gestion de Permisos';
+      }
+    },
+
+
+  ]
+
+  constructor() {
+
+  }
+
  
-  ];
-  constructor() {    
-  }
-  public onSelect(ev: DrawerSelectEvent): void {
-    this.selected = ev.item.text;
-  }
 }

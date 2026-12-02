@@ -1,139 +1,186 @@
-/* Contenedor del header */
-.header-container {
+.usuarios-panel .usuarios-encabezado {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 20px;
-  margin-top: 25px;
-  margin-bottom: 30px;
-  border-radius: 20px;
-  
-  /* Gradiente base */
-  background: linear-gradient(270deg, #d6d3dd, #858bdf, #4585fa, #d6d3dd);
-  background-size: 800% 800%; /* Hace que el gradiente sea más grande para animarlo */
-  
-  /* Sombra */
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-  
-  /* Animación */
-  animation: gradientSlide 10s ease infinite;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--p-content-background);
+  color: var(--p-text-color);
 }
 
-.header-filter {
+.usuarios-panel .usuarios-titulo {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.usuarios-panel .usuarios-nuevo {
+  margin-inline-start: auto;
+}
+
+.usuarios-panel .usuarios-buscador {
   display: flex;
   align-items: center;
-  padding: 20px;
-  margin-top: 20px;
-  margin-bottom: 20px;
-  border-radius: 20px;
-  background:#f0f9ff;
-//   background: repeating-linear-gradient(
-//     -45deg,
-//     #42a5f5,
-//     #42a5f5 10px,
-//     #478ed1 10px,
-//     #478ed1 20px
-//   );
-//   background-size: 200% 200%;
-//   animation: waveGradient 25s linear infinite;
-//   /* Sombra */
-//   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-  
- 
-}
-@keyframes waveGradient {
-  0%   { background-position: 0 0; }
-  100% { background-position: 200% 200%; }
+  gap: 8px;
+  margin: 12px 0;
 }
 
-@keyframes spinGradient {
-  0%   { background: conic-gradient(from 0deg, #ff6a00, #ee0979, #ff6a00); }
-  100% { background: conic-gradient(from 360deg, #ff6a00, #ee0979, #ff6a00); }
+.usuarios-panel .usuarios-busqueda {
+  width: min(22rem, 65%);
 }
 
-/* Keyframes para mover el gradiente */
-@keyframes gradientSlide {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+.usuarios-panel .usuarios-celda {
+  padding: 6px 12px;
+  vertical-align: middle;
 }
 
-@keyframes pulseGradient {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@media (min-width: 768px) {
-  .header-container {
-    flex-direction: row;
-  }
-}
-
-/* Título con degradado */
-.header-title {
-  font-size: 1.3rem;
-  font-weight: 400;
-  background:  #000000;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-align: center;
-  margin-bottom: 15px;
-}
-kendo-combobox {
-        width: 320px;
-      }
-
-@media (min-width: 768px) {
-  .header-title {
-    margin-bottom: 0;
-    font-size: 1.3rem;
-  }
-}
-
-/* Botón crear usuario */
-.create-btn {
+.usuarios-panel .usuario-identidad {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 25px;
-  font-size: 1rem;
+}
+
+.usuarios-panel .usuario-avatar {
+  display: block;
+  width: 32px;
+  height: 32px;
+  max-width: 32px;
+  max-height: 32px;
+  flex: 0 0 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.usuarios-panel .usuario-inicial {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 50%;
+  background: var(--p-content-hover-background);
   font-weight: 600;
-  color: #ffffff;
-  border: none;
-  border-radius: 15px;
-  background: linear-gradient(90deg, #38b2ac, #48bb78);
-  cursor: pointer;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.create-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-}
-
-/* Icono del botón */
-.btn-icon {
-  width: 24px;
-  height: 24px;
-}
-.selector {
-  display: block;            /* block */
-  font-size: 0.875rem;       /* text-sm */
-  font-weight: 500;          /* font-medium */
-  color: #374151;            /* text-gray-700 */
-  margin-bottom: 0.5rem;     /* mb-2 */
-}
-.row-center {
+.usuarios-panel .usuarios-acciones {
   display: flex;
-  align-items: center; /* centra verticalmente los elementos */
-  gap: 0.5rem;         /* espacio horizontal entre hijos (equiv. space-x-2) */
+  gap: 6px;
+}
+
+.usuarios-panel .usuario-accion {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+}
+:host ::ng-deep .capa-dialogo-usuario .mascara-usuario {
+  box-sizing: border-box;
+  padding-top: 32px;
+}
+
+.dialog-top-proyectos .p-dialog-header {
+  background: #1e61b3;
+  color: #fff;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.dialog-top-proyectos .p-dialog-header .p-dialog-title,
+.dialog-top-proyectos .p-dialog-header button {
+  color: #fff;
+}
+
+.dialog-top-proyectos .p-dialog-header button:hover {
+  background: rgb(255 255 255 / 16%);
+  color: #fff;
+}
+
+.dialog-top-proyectos .p-dialog-header button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.usuario-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+
+  // Cada sección ocupa una fila completa por defecto.
+  > div {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0 !important; // Neutraliza mb-2, mt-2 y mb-4 en este formulario.
+  }
+
+  // Nombre y correo comparten fila cuando hay espacio.
+  > div:has(> #usuario-nombre),
+  > div:has(> #usuario-email) {
+    grid-column: auto;
+  }
+
+  // Etiqueta, control y validación quedan alineados verticalmente.
+  > .row,
+  > div:has(> app-avatar-upload) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+
+    > * {
+      min-width: 0;
+      padding-inline: 0;
+    }
+
+    > input {
+      width: 100%;
+      padding-inline: 0.75rem;
+    }
+  }
+
+  small {
+    color: var(--p-form-field-invalid-color, #b91c1c);
+    line-height: 1.35;
+  }
+
+  // Los roles se distribuyen según el ancho real del diálogo.
+  .selector + .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0.625rem 1rem;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    label {
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+  }
+
+  // El switch y su texto permanecen juntos.
+  label:has(> p-toggleswitch) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    cursor: pointer;
+  }
+
+  // Acciones al pie del formulario, alineadas a la derecha.
+  > div:has(> button[type='submit']) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--p-content-border-color);
+  }
+}
+.usuario-form > .row:has(> p-password) {
+  grid-column: auto;
 }

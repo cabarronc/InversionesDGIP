@@ -83,8 +83,8 @@
     </ng-template>
 
 </p-menubar>
-
-<div class="luces-nav" aria-hidden="true">
+@if (pocketbase_navidad.modoNavideno()) {
+     <div class="luces-nav" aria-hidden="true">
     <span class="cable"></span>
      <span class="foco azul pos0"></span>
     <span class="foco rojo pos1"></span>
@@ -101,6 +101,11 @@
     <span class="foco verde pos12"></span>
     <span class="foco azul pos13"></span>
 </div>
+  
+}
+
+
+
 
 <!-- ADVERTENCIA DE SESIÓN -->
 

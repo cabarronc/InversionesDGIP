@@ -1,26 +1,56 @@
 <!-- <app-nav-bar></app-nav-bar> -->
 <div class="custom-toolbar">
-    <button
-      kendoButton
-      [svgIcon]="menuSvg"
-      fillMode="flat"
-      themeColor="info"
-      (click)="drawer.toggle()"
-    ></button>
-    <span class="mail-box">Gestion de Usuarios y Roles</span>
-  </div>
-  <kendo-drawer-container>
-    <kendo-drawer
-      #drawer
-      [items]="items"
-      mode="push"
-      [mini]="true"
-      [expanded]="true"
-      (select)="onSelect($event)"
-    >
-    </kendo-drawer>
 
-    <kendo-drawer-content>
-      <app-user-management [selectedItem]="selected"></app-user-management>
-    </kendo-drawer-content>
-  </kendo-drawer-container>
+  <p-button icon="pi pi-bars" [text]="true" severity="info" (onClick)="drawerVisible = !drawerVisible" />
+
+  <span class="drawer-title-main">
+    Gestion de Usuarios y Configuraciones
+  </span>
+
+</div>
+<div class="flex justify-center">
+  <p-drawer [(visible)]="drawerVisible" position="left" [modal]="true" [style]="{ width: '350px' }" [closable]="false">
+    <div class="drawer-header">
+      <span class="drawer-title">
+        Configuracion y Administracion
+      </span>
+
+      <p-button icon="pi pi-times" [text]="true" [rounded]="true" severity="danger" ariaLabel="Cerrar"
+        (onClick)="drawerVisible = false" />
+    </div>
+
+    <p-menu [model]="items" class="flex justify-center" styleClass="w-full md:w-60 mi-menu-personalizado">
+      <ng-template #start>
+        <span class="menu-configuracion font-bold">
+          Usuarios
+        </span>
+
+      </ng-template>
+      <ng-template #end>
+        <div class="menu-configuracion">
+          <strong>Configuración</strong>
+          <span class="menu-configuracion__subtitulo">Apariencia</span>
+
+          <div class="menu-configuracion__fila">
+            <label for="modoNavidad">Modo navideño</label>
+            <p-toggleswitch inputId="modoNavidad" [ngModel]="pocketbase_navidad.modoNavideno()"
+              [disabled]="!pocketbase_navidad.aparienciaCargada() || pocketbase_navidad.aparienciaOcupada()"
+              (ngModelChange)="pocketbase_navidad.guardarModoNavideno($event)" />
+            @if (pocketbase_navidad.errorApariencia()) {
+            <small role="alert">{{ pocketbase_navidad.errorApariencia() }}</small>
+            <button type="button" (click)="pocketbase_navidad.cargarApariencia()">
+              Volver a cargar
+            </button>
+            }
+
+          </div>
+        </div>
+      </ng-template>
+
+    </p-menu>
+
+  </p-drawer>
+
+</div>
+<app-user-management [selectedItem]="selected">
+</app-user-management>
