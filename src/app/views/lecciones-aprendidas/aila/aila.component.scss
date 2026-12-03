@@ -371,6 +371,7 @@ dd { margin: 6px 0 0; font-size: .92rem; }
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 1rem;
+    padding: 2rem;
     width: 100%;
   }
 
@@ -401,4 +402,171 @@ dd { margin: 6px 0 0; font-size: .92rem; }
   &.p-dialog-maximized {
     max-width: 100vw !important;
   }
+}
+ul.lista-coincidencias {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.lista-coincidencias > li {
+  display: block;
+  width: auto;
+  min-width: 0;
+  padding: 0.5rem 0;
+  line-height: 1.5;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+ul.lista-coincidencias > li + li {
+  border-top: 1px solid var(--p-content-border-color);
+}
+
+
+
+::ng-deep .aila-dialog-limitaciones.p-dialog {
+  .p-dialog-header {
+    background: #142e50;
+    color: #fff;
+    padding: 0.85rem 1.25rem;
+    border-radius: inherit;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: 3px solid #538bb5;
+    gap: 0.75rem;
+  }
+
+  .p-dialog-header-actions {
+    margin-inline-start: auto;
+    flex-shrink: 0;
+
+    button {
+      color: #fff;
+      background: transparent;
+      border-color: transparent;
+    }
+
+    button:hover,
+    button:focus-visible {
+      color: #fff;
+      background: #304e70;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 1px;
+    }
+  }
+
+  .p-dialog-footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--p-content-border-color);
+  }
+}
+
+.aila-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.3;
+    font-weight: 650;
+  }
+}
+
+.aila-contador {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid #68829e;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.aila-lista {
+  padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+.aila-ficha {
+  padding: 1.1rem 0;
+  color: var(--p-text-color);
+
+  & + & {
+    border-top: 1px solid var(--p-content-border-color);
+  }
+}
+
+.aila-ficha-titulo {
+  margin: 0 0 0.4rem;
+  color: var(--p-text-muted-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+
+.aila-descripcion {
+  margin: 0;
+  max-width: 76ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.aila-proyectos {
+  margin-top: 0.65rem;
+
+  summary {
+    width: fit-content;
+    padding-block: 0.15rem;
+    color: var(--p-text-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  summary:hover {
+    text-decoration: underline;
+  }
+}
+
+ul.aila-codigos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    flex: 0 0 auto;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: 5px;
+    background: var(--p-content-hover-background);
+    color: var(--p-text-color);
+    font: 0.78rem/1.45 ui-monospace, monospace;
+  }
+}
+
+.aila-vacio {
+  margin: 1.25rem 0;
+  color: var(--p-text-muted-color);
+}
+.aila-controles-voz {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem 1rem;
 }

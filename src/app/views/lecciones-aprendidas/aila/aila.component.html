@@ -1,13 +1,41 @@
 <p-dialog header="Limitaciones de los datos" [(visible)]="mostrarLimitaciones" [modal]="true" [maximizable]="true"
-    [draggable]="false" [resizable]="false" [blockScroll]="true" appendTo="body" styleClass="aila-dialogo-limitaciones"
-    [style]="{ width: '65rem', maxWidth: '95vw' }" [breakpoints]="{ '960px': '94vw', '640px': '96vw' }">
-    <div class="aila-limitaciones-lista">
+    [draggable]="true" [resizable]="true" [blockScroll]="true" [closable]="true" [closeOnEscape]="true" appendTo="body"
+    [autoZIndex]="true" [baseZIndex]="20000" styleClass="dialog-top-proyectos aila-dialog-limitaciones"
+    [style]="{ width: 'min(900px, 95vw)', height: 'min(700px, 90dvh)' }"
+    [contentStyle]="{ flex: '1 1 auto', minHeight: '0', padding: '0', overflowY: 'auto' }">
+    <ng-template #header>
+        <div class="aila-cabecera">
+            <h2>Limitaciones de los datos</h2>
+            <span class="aila-contador">{{ limitaciones.length }}</span>
+        </div>
+    </ng-template>
+
+    <div class="aila-lista">
         @for (item of limitaciones; track $index) {
-        <article class="aila-limitacion-item">
-            <h4>Limitación {{ $index + 1 }}</h4>
-            <p>{{ item }}</p>
-        </article>
-        }
+        @let separador = 'Proyectos relacionados:';
+        @let corte = item.indexOf(separador);
+        @let descripcion = (corte < 0 ? item : item.slice(0, corte)).trim(); @let referencias=corte < 0 ? '' :
+            item.slice(corte + separador.length).trim(); <article class="aila-ficha">
+            <h3 class="aila-ficha-titulo">Limitación {{ $index + 1 }}</h3>
+            <p class="aila-descripcion">{{ descripcion }}</p>
+
+            @if (referencias) {
+            <details class="aila-proyectos">
+                <summary>Proyectos relacionados</summary>
+
+                <ul class="aila-codigos">
+                    @for (codigo of referencias.split(','); track $index) {
+                    @if (codigo.trim()) {
+                    <li>{{ codigo.trim() }}</li>
+                    }
+                    }
+                </ul>
+            </details>
+            }
+            </article>
+            } @empty {
+            <p class="aila-vacio">No se reportaron limitaciones.</p>
+            }
     </div>
 
     <ng-template #footer>
@@ -282,7 +310,22 @@
         <section class="surface">
             <p class="eyebrow">Síntesis</p>
             <h3>Lectura general</h3>
+            <!-- AQUÍ VAN LOS BOTONES: antes del texto de la síntesis general -->
+            @if (vozDisponible && textoResumen) {
+            <div class="aila-controles-voz">
+                <p-button label="Escuchar síntesis" icon="pi pi-volume-up" size="small" [text]="true"
+                    (onClick)="leerSintesis(textoResumen)" />
+
+                @if (lecturaActiva) {
+                <p-button label="Detener" icon="pi pi-stop" size="small" severity="secondary" [text]="true"
+                    (onClick)="detenerLectura()" />
+                }
+            </div>
+            }
+
+            <!-- ESTE ES EL TEXTO QUE YA TENÍAS: se conserva -->
             <p class="prose">{{ textoResumen }}</p>
+
         </section>
         }
         @if (tipoResultado === 'cualitativo') {
@@ -290,6 +333,20 @@
             @for (campo of camposResultado; track campo.clave) {
             <article class="surface">
                 <h3>{{ campo.titulo }}</h3>
+                <!-- AQUÍ VAN LOS BOTONES: dentro de la tarjeta de cada campo -->
+                @if (vozDisponible && campo.texto) {
+                <div class="aila-controles-voz">
+                    <p-button label="Escuchar" icon="pi pi-volume-up" size="small" [text]="true"
+                        (onClick)="leerSintesis(campo.texto)" />
+
+                    @if (lecturaActiva) {
+                    <p-button label="Detener" icon="pi pi-stop" size="small" severity="secondary" [text]="true"
+                        (onClick)="detenerLectura()" />
+                    }
+                </div>
+                }
+
+                <!-- ESTE ES EL TEXTO QUE YA TENÍAS: se conserva -->
                 <p class="prose">{{ campo.texto }}</p>
             </article>
             }
