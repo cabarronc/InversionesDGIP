@@ -345,8 +345,13 @@
                     coincidencias.length }}</p-accordion-header><p-accordion-content>
                     <p class="muted">La repetición de texto no demuestra eficacia ni independencia entre experiencias.
                     </p>
-                    <ul>@for (item of coincidencias; track $index) { <li>{{ item }}</li> } @empty { <li>No se reportaron
-                            coincidencias.</li> }</ul>
+                    <ul class="lista-coincidencias">
+                        @for (item of coincidencias; track $index) {
+                        <li>{{ item }}</li>
+                        } @empty {
+                        <li>No se reportaron coincidencias.</li>
+                        }
+                    </ul>
                 </p-accordion-content></p-accordion-panel>
             <p-accordion-panel value="referencias"><p-accordion-header>Referencias de experiencias · {{
                     referencias.length }}</p-accordion-header><p-accordion-content>
