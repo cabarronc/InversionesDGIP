@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { KENDO_BUTTONS } from '@progress/kendo-angular-buttons';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
     selector: 'app-unauthorized',
-    imports: [KENDO_BUTTONS],
+    imports: [ButtonModule],
     templateUrl: './unauthorized.component.html',
     styleUrl: './unauthorized.component.scss'
 })

@@ -1,51 +1,19 @@
 import { Component, ElementRef, HostListener, Input, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
-import { NavBarComponent } from "../nav-bar/nav-bar.component";
-import { KENDO_LAYOUT } from "@progress/kendo-angular-layout";
-import { KENDO_BUTTONS } from '@progress/kendo-angular-buttons';
 import { CommonModule } from '@angular/common';
-import { ColumnMenuSettings, KENDO_GRID, KENDO_GRID_EXCEL_EXPORT } from '@progress/kendo-angular-grid';
-import { WindowModule, WindowThemeColor } from '@progress/kendo-angular-dialog';
 import { FileService } from '../../services/file.service';
-import { KENDO_INDICATORS } from '@progress/kendo-angular-indicators';
-import { KENDO_DIALOGS } from '@progress/kendo-angular-dialog';
-import { UploadsComponent } from "../uploads/uploads.component";
-import { KENDO_INPUTS } from "@progress/kendo-angular-inputs";
-import { KENDO_LABELS } from "@progress/kendo-angular-label";
 import { FormsModule } from '@angular/forms';
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
-import { TabsModule } from 'primeng/tabs';
-
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
-
-
-import {
-  clipboardIcon,
-  clipboardTextIcon,
-  clipboardCodeIcon,
-  clipboardMarkdownIcon,
-  SVGIcon,
-  fileWordIcon,
-  fileExcelIcon,
-  fileReportIcon,
-  downloadIcon,
-  fileZipIcon,
-  gaugeRadialIcon,
-  filePdfIcon,
-  copyIcon
-} from '@progress/kendo-svg-icons';
-import { KENDO_ICONS } from '@progress/kendo-angular-icons';
-import { CosaincegService, BackupItem } from '../../services/cosainceg.service';
-import { NotificationService } from '@progress/kendo-angular-notification';
-import { catchError, concat, firstValueFrom, forkJoin, of } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { AuthService } from '../../services/auth.service';
+import { CosaincegService, BackupItem } from '../../services/cosainceg.service';
+import { catchError, concat, firstValueFrom, forkJoin, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+// Librerias de PRIMENG
 import { MenuItem, MessageService, ConfirmationService } from 'primeng/api';
 import { CardModule } from 'primeng/card';
 import { TagModule } from 'primeng/tag';
 import { MessageModule } from 'primeng/message';
-import { environment } from '../../../environments/environment';
-import { KENDO_UPLOADS } from "@progress/kendo-angular-upload";
 import { SplitButtonModule } from 'primeng/splitbutton';
 import { ButtonModule } from 'primeng/button';
 import { ProgressSpinnerModule } from 'primeng/progressspinner';
@@ -58,6 +26,8 @@ import { PanelModule } from 'primeng/panel';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputTextModule } from 'primeng/inputtext';
+import { TabsModule } from 'primeng/tabs';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 
 
 interface ColumnaConsulta {
@@ -76,13 +46,10 @@ interface FilaFondo {
 }
 @Component({
   selector: 'app-cosainceg',
-  imports: [KENDO_LAYOUT, CommonModule, KENDO_BUTTONS, KENDO_GRID, WindowModule, KENDO_ICONS, KENDO_INDICATORS, KENDO_DIALOGS, CardModule, TagModule, MessageModule,
-    UploadsComponent, KENDO_INPUTS, KENDO_LABELS, FormsModule, KENDO_GRID_EXCEL_EXPORT, KENDO_UPLOADS, SplitButtonModule, ButtonModule, ProgressSpinnerModule, FileUploadModule,
-    TableModule, ButtonModule, ConfirmDialogModule, DialogModule, SelectModule,
-    PanelModule,
-    IconFieldModule,
-    InputIconModule,
-    InputTextModule, NgxExtendedPdfViewerModule, TabsModule, ToggleSwitchModule],
+  imports: [CommonModule,  CardModule, TagModule, MessageModule,
+    FormsModule, SplitButtonModule, ButtonModule, ProgressSpinnerModule, FileUploadModule,
+    TableModule, ButtonModule, ConfirmDialogModule, DialogModule, SelectModule,PanelModule,IconFieldModule,
+    InputIconModule,InputTextModule, NgxExtendedPdfViewerModule, TabsModule, ToggleSwitchModule],
   templateUrl: './cosainceg.component.html',
   styleUrl: './cosainceg.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -162,15 +129,6 @@ async exportarFondosExcel(filas:  FilaFondo[]): Promise<void> {
   public uploadRemoveUrl = "removeUrl"; // should represent an actual API endpoint
   public isMetas = false
   public isMetasD = false
-  public clipboardSVG: SVGIcon = clipboardIcon;
-  public fileWordIcon: SVGIcon = fileWordIcon;
-  public fileExcelIcon: SVGIcon = fileExcelIcon;
-  public fileReportIcon: SVGIcon = fileReportIcon;
-  public downloadIcon: SVGIcon = downloadIcon;
-  public fileZipIcon: SVGIcon = fileZipIcon
-  public gaugeRadialIcon: SVGIcon = gaugeRadialIcon
-  public filePdfIcon: SVGIcon = filePdfIcon
-  public copyIcon: SVGIcon = copyIcon
   @ViewChild(Dialog) pdfDialog!: Dialog;
   fileStatus = new Map<string, 'success' | 'error'>();
 
@@ -179,13 +137,6 @@ async exportarFondosExcel(filas:  FilaFondo[]): Promise<void> {
   public Metas: any[] = [];
   public Top: any[] = [];
   public cosainceg: any;
-  public menuSettings: ColumnMenuSettings = {
-    lock: true,
-    stick: true,
-    setColumnPosition: { expanded: true },
-    autoSizeColumn: true,
-    autoSizeAllColumns: true,
-  };
   selectedPdf: string | null = null;
   nombre_archivo: string | null = null;
   pdfSafeUrl: SafeResourceUrl | null = null;
@@ -249,7 +200,6 @@ async exportarFondosExcel(filas:  FilaFondo[]): Promise<void> {
   panelDeuda = true
   // Variable para controlar visibilidad del modal (boolean)
   pdfModalVisible = false;
-  public windowThemeColor: WindowThemeColor = "primary";
   ngOnInit(): void {
     this.cargarBackups();
     this.GetFiles();
@@ -1682,7 +1632,7 @@ async exportarFondosExcel(filas:  FilaFondo[]): Promise<void> {
 
 
   constructor(private fileService: FileService, private cosaincegService: CosaincegService, private messageService: MessageService, private confirmationService: ConfirmationService,
-    private notificationService: NotificationService, private authService: AuthService, private router: Router, private sanitizer: DomSanitizer) {
+     private authService: AuthService, private router: Router, private sanitizer: DomSanitizer) {
 
 
   }
@@ -1773,23 +1723,11 @@ async exportarFondosExcel(filas:  FilaFondo[]): Promise<void> {
         link.href = url;
         link.download = filename;
         link.click();
-        this.notificationService.show({
-          content: "Reporte Descargado Correctamente!",
-          hideAfter: 1500,
-          animation: { type: "slide", duration: 900 },
-          type: { style: "success", icon: true },
-          position: { horizontal: "left", vertical: "top" },
-        });
+       
       },
       (error) => {
         console.error('Error downloading file', error);
-        this.notificationService.show({
-          content: "Error en la Descarga!",
-          hideAfter: 1500,
-          animation: { type: "slide", duration: 900 },
-          type: { style: "error", icon: true },
-          position: { horizontal: "left", vertical: "top" },
-        });
+        
       }
     );
 
@@ -1803,37 +1741,16 @@ async exportarFondosExcel(filas:  FilaFondo[]): Promise<void> {
         link.href = url;
         link.download = filename;
         link.click();
-        this.notificationService.show({
-          content: "Reporte Descargado Correctamente!",
-          hideAfter: 1500,
-          animation: { type: "slide", duration: 900 },
-          type: { style: "success", icon: true },
-          position: { horizontal: "left", vertical: "top" },
-        });
+        
       },
       (error) => {
         console.error('Error downloading file', error);
-        this.notificationService.show({
-          content: "Error en la Descarga!",
-          hideAfter: 1500,
-          animation: { type: "slide", duration: 900 },
-          type: { style: "error", icon: true },
-          position: { horizontal: "left", vertical: "top" },
-        });
+       
       }
     );
 
   }
-  public GenerarPorFechaActual(): void {
-    this.notificationService.show({
-      content: "Debe Seleccionar un Trimestre 🔻",
-      hideAfter: 1500,
-      animation: { type: "fade", duration: 1900 },
-      type: { style: "warning", icon: true },
-      position: { horizontal: "center", vertical: "top" },
-    });
 
-  }
   public DescargaCatalogoRubros() {
     console.log("aqui se descargara")
     const filename = "CatalogoRubros"
@@ -1850,13 +1767,7 @@ async exportarFondosExcel(filas:  FilaFondo[]): Promise<void> {
       },
       (error) => {
         console.error('Error fetching files', error);
-        this.notificationService.show({
-          content: "Existe un Error en la Generacion del Reporte!",
-          hideAfter: 1500,
-          animation: { type: "slide", duration: 900 },
-          type: { style: "error", icon: true },
-          position: { horizontal: "left", vertical: "top" },
-        });
+        
       }
     );
   }

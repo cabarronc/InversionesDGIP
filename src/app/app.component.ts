@@ -3,11 +3,9 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { DialogService, WindowModule } from "@progress/kendo-angular-dialog";
 import { TooltipModule } from '@progress/kendo-angular-tooltip';
 import { AuthService } from './services/auth.service';
-import { DialogModule} from '@progress/kendo-angular-dialog';
 import { ClaudeComponent } from './views/claude/claude.component';
 import { KENDO_LAYOUT } from '@progress/kendo-angular-layout';
 import { FabGlobalComponent } from "./views/home/fab-global/fab-global.component";
-import { DisclaimerComponent } from "./views/simulador/disclaimer/disclaimer.component";
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { PocketbaseService } from './services/pocketbase.service';
@@ -16,7 +14,7 @@ import { PocketbaseService } from './services/pocketbase.service';
 
 @Component({
     selector: 'app-root',
-    imports: [RouterOutlet, WindowModule, TooltipModule, DialogModule, KENDO_LAYOUT, FabGlobalComponent, DisclaimerComponent, ToastModule],
+    imports: [RouterOutlet, WindowModule, TooltipModule, KENDO_LAYOUT, FabGlobalComponent, ToastModule],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss'
 })
@@ -57,8 +55,8 @@ toggleNavidad(estado: boolean) {
       this.dialogService.open({
         title: 'Centro de Datos',
         content: ClaudeComponent,   // Cargas tu componente aquí
-        width: 800,
-        height: 600
+        width: 900,
+        height: 700
       });
     }
 

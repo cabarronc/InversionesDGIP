@@ -217,59 +217,82 @@
 }
 @if (selectedItem === 'Seguimiento Actividades Vencidas') {
 <div id="Seguimiento Actividades Vencidas">
-    <div class="container-fluid">
-        <h5>EJECUTE EL SCRIPT QUE DESE GENERAR</h5>
-    </div>
-    <div class="col-6 d-flex justify-content-end mt-4">
-        <kendo-card>
-            <kendo-card-header>
-                <h5 kendoCardTitle style="text-align: center;">Generar Exceles</h5>
-            </kendo-card-header>
-            <kendo-card-body>
+   
+   
+         <p-card styleClass="circular-card">
+             <!-- ========================================= -->
+                <!-- HEADER                                    -->
+                <!-- ========================================= -->
+                <div class="circular-header">
+
+                    <div class="header-content">
+
+                        <div class="header-icon">
+                            <i class="pi pi-file-edit"></i>
+                        </div>
+
+                        <div>
+                            <h2>Actividades Vencidas</h2>
+
+                            <p>
+                                Registra los datos adicionales necesarios para generar el reporte de actividades vencidas.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <p-tag value="Actividades Vencidas" icon="pi pi-file" severity="info">
+                    </p-tag>
+
+                </div>
+                <p-divider></p-divider>
                 <h6 style="margin-top: 0.3rem;">Cumplimiento Metas Avance Ejecución</h6>
                 <div class="col-12">
                     <div class="row mb-2">
                         <div class="col-12 d-flex justify-content-center mb-2">
-                            <kendo-badge-container>
-                                <button kendoButton (click)="CumplimientoMetas()" fillMode="outline" size="large"
-                                    rounded="medium" themeColor="success" [svgIcon]="fileExcelIcon"
-                                    [disabled]="isGenerarCumplimiento">Generar</button>
-                                <span class="ps-2"> </span>
+                            <div class="d-inline-flex align-items-center gap-3">
+                                <p-overlaybadge value="1" severity="danger">
+                                    <p-button type="button" label="Generar" icon="pi pi-file-excel" severity="success" 
+                                        variant="outlined"  [disabled]="isGenerarCumplimiento"  size="small"
+                                        (onClick)="CumplimientoMetas()" />
+                                </p-overlaybadge>
+
                                 @if (isGenerarCumplimiento) {
-                                <kendo-loader type="infinite-spinner" themeColor="info" size="medium">
-                                </kendo-loader>
+                                <span role="status" class="d-inline-flex align-items-center text-info">
+                                    <i class="pi pi-spin pi-spinner fs-4" aria-hidden="true"></i>
+                                    <span class="visually-hidden">Generando reporte de cumplimiento…</span>
+                                </span>
                                 }
-                                <kendo-badge themeColor="error">1</kendo-badge>
-                            </kendo-badge-container>
+                            </div>
 
                         </div>
                     </div>
-                    <hr kendoCardSeparator color="black" style="margin-top: 0.5rem;" />
+                    <hr  color="black" style="margin-top: 0.5rem;" />
                     <h6 style="margin-top: 1rem;">Actividades Vencidas</h6>
                     <div class="row">
                         <div class="col-12 d-flex justify-content-center">
-                            <kendo-badge-container>
-                                <button kendoButton (click)="ActividadesVencidas()" fillMode="outline" size="large"
-                                    rounded="medium" themeColor="success" [svgIcon]="fileExcelIcon"
-                                    [disabled]="isGenerarVencidas">Generar</button>
-                                <span class="ps-2"> </span>
+                            <div class="d-inline-flex align-items-center gap-3">
+                                <p-overlaybadge value="2" severity="danger">
+                                    <p-button type="button" label="Generar" icon="pi pi-file-excel" severity="success"
+                                        variant="outlined" [disabled]="isGenerarVencidas" size="small"
+                                        (onClick)="ActividadesVencidas()" />
+                                </p-overlaybadge>
+
                                 @if (isGenerarVencidas) {
-                                <kendo-loader type="infinite-spinner" themeColor="info" size="medium">
-                                </kendo-loader>
+                                <span role="status" class="d-inline-flex align-items-center text-info">
+                                    <i class="pi pi-spin pi-spinner fs-4" aria-hidden="true"></i>
+                                    <span class="visually-hidden">Generando reporte de actividades vencidas…</span>
+                                </span>
                                 }
-                                <kendo-badge themeColor="error">2</kendo-badge>
-                            </kendo-badge-container>
+                            </div>
 
                         </div>
                     </div>
                 </div>
 
-            </kendo-card-body>
-            <kendo-card-footer>
-                <p kendoCardSubtitle>Tenga en cuenta que debe tener una secuencia de Ejecucion</p>
-            </kendo-card-footer>
-        </kendo-card>
-    </div>
+           
+        </p-card>
+   
 </div>
 }
 @if (selectedItem === 'Seguimiento Fuentes') {
@@ -326,13 +349,13 @@
                     <p-tag value="Sin iniciar" icon="pi pi-clock" severity="danger"></p-tag>
                     }
                     @else {
-                        @if (isDisabled) {
-                        <p-tag value="Generando al " icon="pi pi-spinner-dotted pi-spin" severity="info"></p-tag>
-                        }
-                        @else {
+                    @if (isDisabled) {
+                    <p-tag value="Generando al " icon="pi pi-spinner-dotted pi-spin" severity="info"></p-tag>
+                    }
+                    @else {
 
-                        <p-tag value="Completado al 100%" icon="pi pi-clock" severity="success"></p-tag>
-                        }
+                    <p-tag value="Completado al 100%" icon="pi pi-clock" severity="success"></p-tag>
+                    }
 
                     }
                     <strong>
@@ -378,13 +401,13 @@
                 <p-tag value="Ejecucion Pendiente" icon="pi pi-clock" severity="danger">
                 </p-tag>
                 } @else {
-                    @if (isDisabled) {
-                        <p-tag value="Generando..." icon="pi pi-spinner-dotted pi-spin" severity="info"></p-tag>
-                        }
-                    @else {
+                @if (isDisabled) {
+                <p-tag value="Generando..." icon="pi pi-spinner-dotted pi-spin" severity="info"></p-tag>
+                }
+                @else {
 
-                        <p-tag value="Completado" icon="pi pi-clock" severity="success"></p-tag>
-                        }
+                <p-tag value="Completado" icon="pi pi-clock" severity="success"></p-tag>
+                }
                 }
             </div>
         </p-card>
@@ -612,7 +635,7 @@
                     <p-table [value]="filesSEDProgramacion" [paginator]="true" [rows]="5" stripedRows
                         [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[5, 10, 20, 50]"
                         [sortMode]="'multiple'" [resizableColumns]="true" showGridlines
-                        [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true" responsiveLayout="scroll"
+                        [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="false" responsiveLayout="scroll"
                         styleClass="p-datatable-sm" size="small">
                         <ng-template pTemplate="header">
                             <tr>
@@ -693,7 +716,7 @@
                     <p-table [value]="filesSEDSeguimiento" [paginator]="true" [rows]="5" stripedRows
                         [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[5, 10, 20, 50]"
                         [sortMode]="'multiple'" [resizableColumns]="true" showGridlines
-                        [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true" responsiveLayout="scroll"
+                        [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="false" responsiveLayout="scroll"
                         styleClass="p-datatable-sm" size="small">
                         <ng-template pTemplate="header">
                             <tr>
@@ -784,7 +807,7 @@
                     <p-table [value]="filesSAP" [paginator]="true" [rows]="5" stripedRows
                         [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[5, 10, 20, 50]"
                         [sortMode]="'multiple'" [resizableColumns]="true" showGridlines
-                        [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="true" responsiveLayout="scroll"
+                        [tableStyle]="{ 'min-width': '50rem' }" [scrollable]="false" responsiveLayout="scroll"
                         styleClass="p-datatable-sm" size="small">
                         <ng-template pTemplate="header">
                             <tr>

@@ -1,391 +1,448 @@
-<!-- <app-nav-bar></app-nav-bar> -->
-<div class="profile-demo card-container">
-    <div class="k-card custom-card">
-        <div class="card-row">
-            <div class="avatar-card d-flex flex-column align-items-center">
 
-                <!-- Avatar SVG -->
-                  <img [src]="image" width="80"
-                style="cursor: pointer;"   />
-                <svg class="avatar"  width="200" height="200" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" role="img"
-                    aria-labelledby="title desc">
-                    
-                    <desc id="desc">Ilustración estilo flat: hombre mirando una pantalla con una gráfica y una lupa
-                    </desc>
+<div class="ai-workspace">
 
-                    <!-- fondo circular -->
-                    <defs>
-                        <linearGradient id="g1" x1="0" x2="1">
-                            <stop offset="0" stop-color="#e6f0ff" />
-                            <stop offset="1" stop-color="#ffffff" />
-                        </linearGradient>
-                        <clipPath id="faceClip">
-                            <circle cx="64" cy="64" r="34" />
-                        </clipPath>
-                    </defs>
-
-                    <!-- panel (pantalla) con gráfica -->
-                    <g transform="translate(100,36)">
-                        <rect x="-6" y="-6" width="96" height="72" rx="10" fill="#0f172a" opacity="0.06" />
-                        <rect x="0" y="0" width="80" height="56" rx="6" fill="#ffffff" />
-                        <rect x="8" y="10" width="1" height="36" fill="#e6eefc" />
-                        <rect x="8" y="46" width="64" height="1" fill="#e6eefc" />
-
-                        <!-- barras animadas -->
-                        <g transform="translate(14,12)">
-                            <rect class="bar delay-1" x="0" y="8" width="10" height="36" rx="2" fill="#60a5fa" />
-                            <rect class="bar delay-2" x="16" y="0" width="10" height="44" rx="2" fill="#2563eb" />
-                            <rect class="bar delay-3" x="32" y="16" width="10" height="28" rx="2" fill="#93c5fd" />
-                        </g>
-
-                        <!-- línea de tendencia -->
-                        <polyline points="10,40 24,26 40,34 56,14" fill="none" stroke="#0ea5a4" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
-                    </g>
-
-                    <!-- torso -->
-        
-
-
-                    <!-- lupa -->
-                    <g transform="translate(150,80) rotate(20)">
-                        <g class="magnify">
-                            <circle cx="8" cy="8" r="12" fill="none" stroke="#94a3b8" stroke-width="3" opacity="0.95" />
-                            <rect x="16" y="16" width="28" height="4" rx="2" transform="rotate(20 30 18)"
-                                fill="#94a3b8" />
-                            <circle cx="8" cy="8" r="4" fill="#ffffff" />
-                        </g>
-                    </g>
-                </svg>
-
+    <!-- Encabezado del centro de inteligencia -->
+    <div class="workspace-header">
+        <div class="workspace-brand">
+            <div class="brand-icon">
+                <i class="pi pi-sparkles"></i>
             </div>
-            <div class="card-column">
-                <div class="avatar-title-container">
-                    <div class="k-skeleton skeleton-avatar"></div>
-                    <h4 class="k-h5">Hola mi nombre es Claude</h4>
-                </div>
-                <form [formGroup]="queryForm" (ngSubmit)="onSubmit()">
-                    <div class="form-group">
-                        <label for="naturalLanguage">Tu consulta *</label>
-                        <textarea id="naturalLanguage" formControlName="naturalLanguage" class="form-control"
-                            [class.is-invalid]="naturalLanguageControl?.invalid && naturalLanguageControl?.touched"
-                            placeholder="Ej: Cuantos Programas tiene Senco..." rows="4">
-          </textarea>
-                        @if (naturalLanguageControl?.invalid && naturalLanguageControl?.touched) {
-                        <div class="invalid-feedback">
-
-                            @if (naturalLanguageControl?.errors?.['required']) {
-                            <div>
-                                La consulta es obligatoria
-                            </div>
-                            }
-                            @if (naturalLanguageControl?.errors?.['minlength']) {
-                            <div>
-                                La consulta debe tener al menos 10 caracteres
-                            </div>
-                            }
-                            @if (naturalLanguageControl?.errors?.['maxlength']) {
-                            <div>
-                                La consulta no puede exceder 500 caracteres
-                            </div>
-                            }
-
-                        </div>
-                        }
-                    </div>
-
-
-
-
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn-primary mt-3 btn-sm" [disabled]="loading || !isFormValid">
-                            @if (loading) {
-                            <i class="fas fa-spinner fa-spin"></i>
-                            }
-
-                            @else () {
-                            <i class="fas fa-search"></i>
-                            }
-
-                            {{ loading ? 'Procesando...' : 'Consultar' }}
-                        </button>
-                        &nbsp;
-                        <button type="button" class="btn btn-secondary mt-3 ml-3 btn-sm" (click)="clearForm()">
-                            <i class="fas fa-eraser"></i>
-                            Limpiar
-                        </button>
-                    </div>
-                </form>
-                <!-- Resultados -->
-                @if(hasResults || hasError){
-                <div class="results-card mt-4">
-                    <div class="card">
-                        <div class="card-header" [ngClass]="{
-        'bg-success text-white': hasResults,
-        'bg-danger text-white': hasError}">
-                            <h5>
-                                <i class="fas" [ngClass]="{
-            'fa-check-circle': hasResults,
-            'fa-exclamation-triangle': hasError}"></i>
-                                {{ hasResults ? 'Resultados' : 'Error' }}
-                            </h5>
-                        </div>
-
-                        <div class="card-body">
-                            <div class="result-message">
-                                {{resultMessage}}
-                            </div>
-
-                            <!-- Datos tabulares -->
-                            @if (result?.data && result?.data.length > 0) {
-                            <div class="mt-3">
-                                <div class="table-responsive">
-                                    <table class="table table-striped table-sm">
-                                        <thead>
-                                            <tr>
-                                                @for (key of result?.data[0] | keyvalue; track key) {
-                                                <th>
-                                                    {{ key.key }}
-                                                </th>
-                                                }
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @for (row of result?.data; track $index) {
-                                            <tr>
-                                                @for (cell of row | keyvalue; track $index) {
-                                                <td>
-                                                    {{ cell.value }}
-                                                </td>
-                                                }
-                                            </tr>
-                                            }
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            }
-
-                            <!-- Botón de descarga Excel -->
-                            @if (result?.excelFile) {
-                            <div class="mt-3">
-                                <button class="btn btn-success" (click)="downloadExcel()">
-                                    <i class="fas fa-file-excel"></i>
-                                    Descargar Excel ({{ result?.recordCount }} registros)
-                                </button>
-                            </div>
-                            }
-                            @if (result?.recordCount !== undefined) {
-                            <div class="mt-2">
-                                <small class="text-muted">
-                                    Total de registros: {{ result?.recordCount }}
-                                </small>
-                            </div>
-                            }
-                        </div>
-                    </div>
-                </div>
-                }
-
+            <div>
+                <h2>DGIP Intelligence</h2>
+                <span>Centro inteligente de datos</span>
             </div>
         </div>
 
+        <p-tag severity="success" value="Agentes disponibles"
+            icon="pi pi-check-circle">
+        </p-tag>
     </div>
-</div>
-<!-- Modelo -->
-<div class="profile-demo card-container mt-6">
-    <div class="k-card custom-card">
-        <div class="card-row">
-            <div class="card-column no-flex">
-               <div class="avatar-card d-flex flex-column align-items-center">
 
-                <!-- Avatar SVG -->
-                  <img [src]="image" width="80"
-                style="cursor: pointer;"   />
-                <svg class="avatar"  width="200" height="200" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" role="img"
-                    aria-labelledby="title desc">
-                    
-                    <desc id="desc">Ilustración estilo flat: hombre mirando una pantalla con una gráfica y una lupa
-                    </desc>
+    <!-- Panel de agentes -->
+    <div class="agents-grid">
 
-                    <!-- fondo circular -->
-                    <defs>
-                        <linearGradient id="g1" x1="0" x2="1">
-                            <stop offset="0" stop-color="#e6f0ff" />
-                            <stop offset="1" stop-color="#ffffff" />
-                        </linearGradient>
-                        <clipPath id="faceClip">
-                            <circle cx="64" cy="64" r="34" />
-                        </clipPath>
-                    </defs>
+        <!-- ================= CLAUDE ================= -->
+        <section class="agent-panel claude-agent">
 
-                    <!-- panel (pantalla) con gráfica -->
-                    <g transform="translate(100,36)">
-                        <rect x="-6" y="-6" width="96" height="72" rx="10" fill="#0f172a" opacity="0.06" />
-                        <rect x="0" y="0" width="80" height="56" rx="6" fill="#ffffff" />
-                        <rect x="8" y="10" width="1" height="36" fill="#e6eefc" />
-                        <rect x="8" y="46" width="64" height="1" fill="#e6eefc" />
+            <div class="agent-header">
+                <div class="agent-identity">
+                    <p-avatar
+                        [image]="image"
+                        shape="circle"
+                        size="xlarge">
+                    </p-avatar>
 
-                        <!-- barras animadas -->
-                        <g transform="translate(14,12)">
-                            <rect class="bar delay-1" x="0" y="8" width="10" height="36" rx="2" fill="#60a5fa" />
-                            <rect class="bar delay-2" x="16" y="0" width="10" height="44" rx="2" fill="#2563eb" />
-                            <rect class="bar delay-3" x="32" y="16" width="10" height="28" rx="2" fill="#93c5fd" />
-                        </g>
-
-                        <!-- línea de tendencia -->
-                        <polyline points="10,40 24,26 40,34 56,14" fill="none" stroke="#0ea5a4" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
-                    </g>
-
-                    <!-- torso -->
-        
-
-
-                    <!-- lupa -->
-                    <g transform="translate(150,80) rotate(20)">
-                        <g class="magnify">
-                            <circle cx="8" cy="8" r="12" fill="none" stroke="#94a3b8" stroke-width="3" opacity="0.95" />
-                            <rect x="16" y="16" width="28" height="4" rx="2" transform="rotate(20 30 18)"
-                                fill="#94a3b8" />
-                            <circle cx="8" cy="8" r="4" fill="#ffffff" />
-                        </g>
-                    </g>
-                </svg>
-
-            </div>
-            </div>
-            <div class="card-column">
-                <div class="avatar-title-container">
-                    <div class="k-skeleton skeleton-avatar"></div>
-                    <h4 class="k-h5">Hola mi nombre es Presupuestalito</h4>
-                </div>
-                <form [formGroup]="queryForm_ml" (ngSubmit)="onSubmit_ml()">
-                    <div class="form-group">
-                        <label for="naturalLanguage_ml">Tu consulta *</label>
-                        <textarea id="naturalLanguage_ml" formControlName="naturalLanguage_ml" class="form-control"
-                            [class.is-invalid]="naturalLanguageControl_ml?.invalid && naturalLanguageControl_ml?.touched"
-                            placeholder="Ej: Cuantos Programas tiene Senco..." rows="4">
-          </textarea>
-                        @if (naturalLanguageControl_ml?.invalid && naturalLanguageControl_ml?.touched) {
-                        <div class="invalid-feedback">
-
-                            @if (naturalLanguageControl_ml?.errors?.['required']) {
-                            <div>
-                                La consulta es obligatoria
-                            </div>
-                            }
-                            @if (naturalLanguageControl_ml?.errors?.['minlength']) {
-                            <div>
-                                La consulta debe tener al menos 10 caracteres
-                            </div>
-                            }
-                            @if (naturalLanguageControl_ml?.errors?.['maxlength']) {
-                            <div>
-                                La consulta no puede exceder 500 caracteres
-                            </div>
-                            }
-
+                    <div>
+                        <h3>Claude</h3>
+                        <span>Asistente inteligente de datos</span>
+                        <div class="agent-status">
+                            <span class="status-dot"></span>
+                            Disponible
                         </div>
-                        }
+                    </div>
+                </div>
+
+                <i class="pi pi-ellipsis-h agent-menu"></i>
+            </div>
+
+            <!-- Bienvenida -->
+            <div class="conversation-area">
+
+                <div class="welcome-message">
+                    <div class="message-avatar">
+                        <i class="pi pi-sparkles"></i>
                     </div>
 
-
-
-
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn-primary mt-3 btn-sm"
-                            [disabled]="loading_ml || !isFormValid_ml">
-                            @if (loading_ml) {
-                            <i class="fas fa-spinner fa-spin"></i>
-                            }
-
-                            @else () {
-                            <i class="fas fa-search"></i>
-                            }
-
-                            {{ loading_ml ? 'Procesando...' : 'Consultar' }}
-                        </button>
-                        &nbsp;
-                        <button type="button" class="btn btn-secondary mt-3 ml-3 btn-sm" (click)="clearForm_ml()">
-                            <i class="fas fa-eraser"></i>
-                            Limpiar
-                        </button>
+                    <div class="message-content">
+                        <p>¡Hola! Soy Claude</p>
+                        <p>
+                            Puedo ayudarte a consultar y analizar
+                            la información disponible en el sistema DGIP.
+                            Escribe tu pregunta en lenguaje natural.
+                        </p>
                     </div>
-                </form>
+                </div>
+
+                <!-- Procesamiento -->
+                @if (loading) {
+                    <div class="assistant-loading">
+                        <i class="pi pi-spin pi-spinner"></i>
+                        Claude está analizando tu consulta...
+                    </div>
+                }
+
                 <!-- Resultados -->
-                @if(hasResults_ml || hasError_ml){
-                <div class="results-card mt-4">
-                    <div class="card">
-                        <div class="card-header" [ngClass]="{
-        'bg-success text-white': hasResults_ml,
-        'bg-danger text-white': hasError_ml}">
-                            <h5>
-                                <i class="fas" [ngClass]="{
-            'fa-check-circle': hasResults_ml,
-            'fa-exclamation-triangle': hasError_ml}"></i>
-                                {{ hasResults_ml ? 'Resultados' : 'Error' }}
-                            </h5>
-                        </div>
+                @if (hasResults || hasError) {
 
-                        <div class="card-body">
-                            <div class="result-message">
-                                {{resultMessage_ml}}
-                            </div>
-
-                            <!-- Datos tabulares -->
-                            @if (result_ml?.data && result_ml?.data.length > 0) {
-                            <div class="mt-3">
-                                <div class="table-responsive">
-                                    <table class="table table-striped table-sm">
-                                        <thead>
-                                            <tr>
-                                                @for (key of result_ml?.data[0] | keyvalue; track key) {
-                                                <th>
-                                                    {{ key.key }}
-                                                </th>
-                                                }
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @for (row of result_ml?.data; track $index) {
-                                            <tr>
-                                                @for (cell of row | keyvalue; track $index) {
-                                                <td>
-                                                    {{ cell.value }}
-                                                </td>
-                                                }
-                                            </tr>
-                                            }
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            }
-
-                            <!-- Botón de descarga Excel -->
-                            @if (result_ml?.excelFile) {
-                            <div class="mt-3">
-                                <button class="btn btn-success" (click)="downloadExcel_ml()">
-                                    <i class="fas fa-file-excel"></i>
-                                    Descargar Excel ({{ result_ml?.recordCount }} registros)
-                                </button>
-                            </div>
-                            }
-                            @if (result_ml?.recordCount !== undefined) {
-                            <div class="mt-2">
-                                <small class="text-muted">
-                                    Total de registros: {{ result_ml?.recordCount }}
-                                </small>
-                            </div>
-                            }
-                        </div>
+                    <div class="user-message">
+                        {{ queryForm.get('naturalLanguage')?.value }}
                     </div>
-                </div>
+
+                    <div class="response-message">
+
+                        <div class="response-heading">
+                            <i class="pi pi-sparkles"></i>
+                            <strong>
+                                {{ hasResults ? 'Respuesta de Claude' : 'No se pudo completar la consulta' }}
+                            </strong>
+
+                            <p-tag
+                                [severity]="hasResults ? 'success' : 'danger'"
+                                [value]="hasResults ? 'Completado' : 'Error'">
+                            </p-tag>
+                        </div>
+
+                        <div class="result-message">
+                            {{ resultMessage }}
+                        </div>
+
+                        <!-- Tabla dinámica -->
+                        @if (result?.data?.length) {
+
+                            <div class="table-container">
+
+                                <div class="table-heading">
+                                    <span>
+                                        <i class="pi pi-table"></i>
+                                        Datos obtenidos
+                                    </span>
+
+                                    <span class="record-count">
+                                        {{ result?.recordCount }} registros
+                                    </span>
+                                </div>
+
+                                <p-table
+                                    [value]="result!.data!"
+                                    [scrollable]="true"
+                                    scrollHeight="230px"
+                                    stripedRows
+                                    size="small">
+
+                                    <ng-template pTemplate="header">
+                                        <tr>
+                                            @for (column of resultColumns; track column) {
+                                                <th>{{ column }}</th>
+                                            }
+                                        </tr>
+                                    </ng-template>
+
+                                    <ng-template pTemplate="body" let-row>
+                                        <tr>
+                                            @for (column of resultColumns; track column) {
+                                                <td>{{ row[column] }}</td>
+                                            }
+                                        </tr>
+                                    </ng-template>
+
+                                </p-table>
+                            </div>
+                        }
+
+                        <!-- Exportación -->
+                        @if (result?.excelFile) {
+                            <div class="export-area">
+                                <p-button
+                                    label="Descargar Excel"
+                                    icon="pi pi-file-excel"
+                                    severity="success"
+                                    [outlined]="true"
+                                    (onClick)="downloadExcel()">
+                                </p-button>
+                            </div>
+                        }
+
+                    </div>
                 }
 
             </div>
-        </div>
+
+            <!-- Formulario de conversación -->
+            <form [formGroup]="queryForm" (ngSubmit)="onSubmit()">
+
+                <div class="composer">
+
+                    <textarea
+                        pInputTextarea
+                        formControlName="naturalLanguage"
+                        placeholder="Pregúntale algo a Claude..."
+                        rows="2"
+                        maxlength="500"
+                        [autoResize]="true"
+                        [class.ng-invalid]="naturalLanguageControl?.invalid && naturalLanguageControl?.touched"
+                        [class.ng-dirty]="naturalLanguageControl?.touched">
+                    </textarea>
+
+                    <div class="composer-footer">
+
+                        <div class="composer-info">
+                            @if (naturalLanguageControl?.invalid &&
+                                naturalLanguageControl?.touched) {
+
+                                <small class="validation-message">
+                                    @if (naturalLanguageControl?.errors?.['required']) {
+                                        La consulta es obligatoria.
+                                    }
+
+                                    @if (naturalLanguageControl?.errors?.['minlength']) {
+                                        Mínimo 10 caracteres.
+                                    }
+
+                                    @if (naturalLanguageControl?.errors?.['maxlength']) {
+                                        Máximo 500 caracteres.
+                                    }
+                                </small>
+                            }
+                            @else {
+                                <small>Presiona Enter o utiliza el botón para consultar.</small>
+                            }
+                        </div>
+
+                        <div class="composer-actions">
+
+                            <p-button
+                                icon="pi pi-trash"
+                                severity="secondary"
+                                [text]="true"
+                                [rounded]="true"
+                                pTooltip="Limpiar conversación"
+                                (onClick)="clearForm()">
+                            </p-button>
+
+                            <p-button
+                                type="submit"
+                                icon="pi pi-send"
+                                label="Consultar"
+                                size="small"
+                                [loading]="loading"
+                                [disabled]="loading || !isFormValid">
+                            </p-button>
+
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= PRESUPUESTATITO ================= -->
+        <section class="agent-panel budget-agent">
+
+            <div class="agent-header">
+
+                <div class="agent-identity">
+
+                    <p-avatar
+                        [image]="image"
+                        shape="circle"
+                        size="xlarge">
+                    </p-avatar>
+
+                    <div>
+                        <h3>Presupuestalito</h3>
+                        <span>Especialista en análisis presupuestario</span>
+
+                        <div class="agent-status">
+                            <span class="status-dot"></span>
+                            Disponible
+                        </div>
+                    </div>
+
+                </div>
+
+                <i class="pi pi-ellipsis-h agent-menu"></i>
+
+            </div>
+
+            <div class="conversation-area">
+
+                <div class="welcome-message">
+                    <div class="message-avatar budget-icon">
+                        <i class="pi pi-chart-bar"></i>
+                    </div>
+
+                    <div class="message-content">
+                        <p> ¡Hola! Soy Presupuestalito</p>
+                        <p>
+                            Puedo ayudarte a explorar y analizar
+                            información presupuestaria mediante consultas
+                            en lenguaje natural.
+                        </p>
+                    </div>
+                </div>
+
+                @if (loading_ml) {
+                    <div class="assistant-loading">
+                        <i class="pi pi-spin pi-spinner"></i>
+                        Presupuestalito está procesando tu consulta...
+                    </div>
+                }
+
+                @if (hasResults_ml || hasError_ml) {
+
+                    <div class="user-message">
+                        {{ queryForm_ml.get('naturalLanguage_ml')?.value }}
+                    </div>
+
+                    <div class="response-message">
+
+                        <div class="response-heading">
+                            <i class="pi pi-chart-line"></i>
+
+                            <strong>
+                                {{ hasResults_ml ? 'Respuesta de Presupuestalito' : 'No se pudo completar la consulta' }}
+                            </strong>
+
+                            <p-tag
+                                [severity]="hasResults_ml ? 'success' : 'danger'"
+                                [value]="hasResults_ml ? 'Completado' : 'Error'">
+                            </p-tag>
+                        </div>
+
+                        <div class="result-message">
+                            {{ resultMessage_ml }}
+                        </div>
+
+                        @if (result_ml?.data?.length) {
+
+                            <div class="table-container">
+
+                                <div class="table-heading">
+                                    <span>
+                                        <i class="pi pi-table"></i>
+                                        Datos obtenidos
+                                    </span>
+
+                                    <span class="record-count">
+                                        {{ result_ml?.recordCount }} registros
+                                    </span>
+                                </div>
+
+                                <p-table
+                                    [value]="result_ml!.data!"
+                                    [scrollable]="true"
+                                    scrollHeight="230px"
+                                    stripedRows
+                                    size="small">
+
+                                    <ng-template pTemplate="header">
+                                        <tr>
+                                            @for (column of resultMlColumns; track column) {
+                                                <th>{{ column }}</th>
+                                            }
+                                        </tr>
+                                    </ng-template>
+
+                                    <ng-template pTemplate="body" let-row>
+                                        <tr>
+                                            @for (column of resultMlColumns; track column) {
+                                                <td>{{ row[column] }}</td>
+                                            }
+                                        </tr>
+                                    </ng-template>
+
+                                </p-table>
+                            </div>
+                        }
+
+                        @if (result_ml?.excelFile) {
+
+                            <div class="export-area">
+                                <p-button
+                                    label="Descargar Excel"
+                                    icon="pi pi-file-excel"
+                                    severity="success"
+                                    [outlined]="true"
+                                    (onClick)="downloadExcel_ml()">
+                                </p-button>
+                            </div>
+                        }
+
+                    </div>
+                }
+
+            </div>
+
+            <form [formGroup]="queryForm_ml" (ngSubmit)="onSubmit_ml()">
+
+                <div class="composer">
+
+                    <textarea
+                        pInputTextarea
+                        formControlName="naturalLanguage_ml"
+                        placeholder="Pregúntale algo a Presupuestalito..."
+                        rows="2"
+                        maxlength="500"
+                        [autoResize]="true"
+                        [class.ng-invalid]="naturalLanguageControl_ml?.invalid && naturalLanguageControl_ml?.touched"
+                        [class.ng-dirty]="naturalLanguageControl_ml?.touched">
+                    </textarea>
+
+                    <div class="composer-footer">
+
+                        <div class="composer-info">
+
+                            @if (naturalLanguageControl_ml?.invalid &&
+                                naturalLanguageControl_ml?.touched) {
+
+                                <small class="validation-message">
+
+                                    @if (naturalLanguageControl_ml?.errors?.['required']) {
+                                        La consulta es obligatoria.
+                                    }
+
+                                    @if (naturalLanguageControl_ml?.errors?.['minlength']) {
+                                        Mínimo 10 caracteres.
+                                    }
+
+                                    @if (naturalLanguageControl_ml?.errors?.['maxlength']) {
+                                        Máximo 500 caracteres.
+                                    }
+
+                                </small>
+                            }
+                            @else {
+                                <small>Realiza tu consulta presupuestaria.</small>
+                            }
+
+                        </div>
+
+                        <div class="composer-actions">
+
+                            <p-button
+                                icon="pi pi-trash"
+                                severity="secondary"
+                                [text]="true"
+                                [rounded]="true"
+                                pTooltip="Limpiar conversación"
+                                (onClick)="clearForm_ml()">
+                            </p-button>
+
+                            <p-button
+                                type="submit"
+                                icon="pi pi-send"
+                                label="Consultar"
+                                size="small"
+                                [loading]="loading_ml"
+                                [disabled]="loading_ml || !isFormValid_ml">
+                            </p-button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </form>
+
+        </section>
 
     </div>
+
+    <div class="workspace-footer">
+        <i class="pi pi-shield"></i>
+        DGIP · Centro de inteligencia y análisis de información
+    </div>
+
 </div>

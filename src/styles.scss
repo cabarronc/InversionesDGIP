@@ -1,19 +1,3 @@
-/* You can add global styles to this file, and also import other style files */
-
-// @import "@progress/kendo-theme-bootstrap/dist/bootstrap-urban.scss";
-// @use '@progress/kendo-theme-bootstrap/scss/all.scss' as *;
-
-@use "@progress/kendo-theme-bootstrap/scss/all.scss" as * with (
-$kendo-font-size: 0.75rem,
-// $kendo-grid-header-bg: #e3eef4,
-// $kendo-grid-bg:#2280b3,
-// $kendo-table-text: #e3eef4,
-//   $kendo-grid-header-text: #000000,
-//   $kendo-grid-hover-bg: #b6bfc0,
-//   $kendo-grid-selected-bg: #cfe2ff,
-//   $kendo-grid-border: #a0a0a3,
-//   $kendo-grid-footer-bg:#e3eef4
-);
 @import "primeicons/primeicons.css";
 @import '@primeui/chart-style/style.css';
 @import '@primeui/chart-style/themes/primeone.css'; /* or themes/default.css */
@@ -129,23 +113,7 @@ body {
     margin: 0;
     min-height: 100%;
 }
-// @import "@progress/kendo-theme-bootstrap/scss/all.scss";
-// @use "@progress/kendo-theme-material/scss/all.scss" as *with (
-//   $kendo-font-size: 0.75rem,
-// );
-// @use "@progress/kendo-theme-classic/scss/all.scss" as *;
-/* Fuerza layout vertical en ComboBox de Kendo */
-.k-list,
-.k-list-content,
-.k-list-ul {
-  display: block !important;
-}
 
-.k-list-item {
-  display: block !important;
-  width: 100% !important;
-  float: none !important;
-}
 
 * { box-sizing: border-box; } html,
 
@@ -156,38 +124,9 @@ a {
     text-decoration: none !important;
   }
 
-.fab-global {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 99999;
-}
 
-.fab-img {
-  width: 28px;
-  height: 28px;
-}
-.k-fab {
-  background: #2563eb !important;
-  width: 68px !important;
-  height: 68px !important;
-  border-radius: 50% !important;
-  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.45) !important;
-  transition: transform .25s ease, box-shadow .25s ease !important;
-}
 
-.fab-img {
-  width: 26px !important;
-  height: 26px !important;
-  object-fit: contain !important;
-  display: block !important;
-  border-radius: 50%;
-  
-}
-.k-fab:hover {
-  transform: scale(1.1) !important;
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.6) !important;
-}
+
 
 /* icono dentro del FAB */
 .k-fab-icon {
@@ -200,73 +139,6 @@ a {
   z-index: 99999;
 }
 
-
-/* ================================
-   KENDO GRID CUSTOM LOOK (AZUL CLARO)
-   ================================ */
-
-/* HEADER ------------------------------------------------------*/
-.k-grid .k-table-thead > tr > th,
-.k-grid .k-grouping-header {
-  background-color: #e3eef4 !important;  /* azul claro */
-  border-bottom: 1px solid #d0dde5 !important;
-}
-
-/* FILA DE FILTROS --------------------------------------------*/
-.k-grid .k-filter-row th {
-  background-color: #e3eef4 !important;
-}
-
-/* COLOR DEL ICONO DE FILTRO */
-.k-grid .k-filter-menu .k-icon,
-.k-grid .k-filter-row .k-button {
-  background-color: #4f8bbd !important;
-  color: white !important;
-}
-
-/* BOTONES DE FILTRO HOVER */
-.k-grid .k-filter-row .k-button:hover {
-  background-color: #3c6f96 !important;
-}
-
-/* GRUPOS (Estado: Procedente / Improcedente) ------------------*/
-.k-grid .k-grouping-row {
-  background-color: #d4e4ed !important;
-  font-weight: bold;
-  color: #2e4b62;
-}
-
-/* PAGINADOR ---------------------------------------------------*/
-.k-grid .k-pager,
-.k-grid .k-pager-wrap {
-  background-color: #e3eef4 !important;
-  border-top: 1px solid #d0dde5 !important;
-}
-
-/* BOTONES DEL PAGINADOR */
-.k-grid .k-pager .k-button {
-  background-color: white !important;
-  border: 1px solid #c9d7e2 !important;
-}
-
-.k-grid .k-pager .k-button:hover {
-  background-color: #dce7ed !important;
-}
-
-.k-grid .k-pager .k-button.k-selected {
-  background-color: #4f8bbd !important;
-  color: white !important;
-}
-
-/* FILAS -------------------------------------------------------*/
-.k-grid .k-table-tbody > tr:hover {
-  background-color: #f2f7fa !important;
-}
-
-/* Ajuste general */
-.k-grid {
-  border: 1px solid #d0dde5 !important;
-}
 
 .btn-exportar {
   background-color: #4f8bbd !important;   /* azul principal */
@@ -293,71 +165,794 @@ a {
   font-size: 13px !important;
   font-weight: 500 !important;
 }
-.k-expander-content {
-  padding: 0 1rem 0 1rem !important;
-  background-color: #e7f0ff;
+
+/* =====================================================
+   GLOBAL GLASSMORPHISM - ANGULAR + PRIMENG 20
+   Aplicación global: modo claro y oscuro
+===================================================== */
+
+/* Fondo global */
+html,
+body {
+    min-height: 100%;
+    background:
+        radial-gradient(
+            ellipse at 10% 10%,
+            color-mix(in srgb, var(--p-primary-color) 13%, transparent),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 90% 85%,
+            color-mix(in srgb, var(--p-primary-color) 10%, transparent),
+            transparent 45%
+        ),
+        var(--bg-primary);
+
+    background-attachment: fixed;
 }
-.k-expander-content-wrapper {
-  background-color: #e7f0ff;
+
+/* Superficies principales */
+.p-card,
+.p-panel,
+.p-dialog,
+.p-overlaypanel,
+.p-popover,
+.p-menu,
+.p-tieredmenu,
+.p-megamenu,
+.p-drawer,
+.p-sidebar,
+.p-accordion,
+.p-fieldset,
+.p-tabs,
+.p-tabview {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-card) 78%,
+        transparent
+    ) !important;
+
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--p-surface-border) 75%,
+        transparent
+    ) !important;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Encabezados de superficies */
+.p-card .p-card-header,
+.p-panel .p-panel-header,
+.p-dialog .p-dialog-header,
+.p-drawer .p-drawer-header {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-section) 65%,
+        transparent
+    ) !important;
+
+    border-bottom: 1px solid var(--p-surface-border);
+}
+
+/* Contenido transparente */
+.p-card .p-card-body,
+.p-tabs .p-tabpanels,
+.p-panel .p-panel-content,
+.p-dialog .p-dialog-content,
+.p-drawer .p-drawer-content {
+    background: transparent !important;
+}
+
+/* Formularios */
+.p-inputtext,
+.p-textarea,
+.p-select,
+.p-multiselect,
+.p-datepicker,
+.p-fileupload,
+.p-chip,
+.p-multiselect,
+.p-inputnumber-input,
+.p-autocomplete-input,
+.p-password-input {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-card) 75%,
+        transparent
+    ) !important;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-color: var(--p-surface-border) !important;
 }
 
 
 
+/* Menús */
+.p-menu .p-menu-list,
+.p-tieredmenu .p-tieredmenu-root-list,
+.p-contextmenu .p-menu-list {
+    background: transparent !important;
+}
 
-/* Contenedor de nieve */
-// .snow {
-//     pointer-events: none;
-//     position: fixed;
-//     top: 0;
-//     left: 0;
-//     width: 100%;
-//     height: 100%;
-//     overflow: hidden;
-//     z-index: 5000;
-// }
+/* Tooltips */
+.p-tooltip .p-tooltip-text {
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
 
-// /* Capa de copos grandes */
-// .snow::before,
-// .snow::after {
-//     content: "";
-//     position: absolute;
-//     top: -100px;
-//     left: 0;
-//     width: 100%;
-//     height: 200%;
-//     background-repeat: repeat;
-//     background-size: 300px 300px; /* ❄ tamaño más grande */
-//     animation: snowfall 10s linear infinite;
-//     opacity: 0.7;
-// }
+/* Toasts */
+.p-toast .p-toast-message {
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    background: color-mix(
+        in srgb,
+        var(--p-surface-card) 85%,
+        transparent
+    );
+}
 
-// /* Copos grandes */
-// .snow::before {
-//     background-image:
-//         radial-gradient(8px 8px at 20px 20px, white 70%, transparent 70%),
-//         radial-gradient(6px 6px at 120px 80px, white 70%, transparent 70%),
-//         radial-gradient(10px 10px at 200px 150px, white 70%, transparent 70%),
-//         radial-gradient(8px 8px at 20px 320px, white 70%, transparent 70%),
-//         radial-gradient(6px 6px at 120px 380px, white 70%, transparent 70%),
-//         radial-gradient(10px 10px at 200px 450px, white 70%, transparent 70%);
-//     animation-duration: 16s; /* más lento */
-// }
+/* Overlay y máscara de diálogos */
+.p-dialog-mask,
+.p-drawer-mask {
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
 
-// /* Copos medianos */
-// .snow::after {
-//     background-image:
-//         radial-gradient(4px 4px at 50px 50px, white 70%, transparent 70%),
-//         radial-gradient(5px 5px at 150px 120px, white 70%, transparent 70%),
-//         radial-gradient(3px 3px at 250px 200px, white 70%, transparent 70%),
+/* Transición */
+.p-card,
+.p-panel,
+.p-dialog,
+.p-overlaypanel,
+.p-menu,
+.p-drawer {
+    transition:
+        background-color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
 
-//         radial-gradient(4px 4px at 50px 350px, white 70%, transparent 70%),
-//         radial-gradient(5px 5px at 150px 420px, white 70%, transparent 70%),
-//         radial-gradient(3px 3px at 250px 500px, white 70%, transparent 70%);
-//     animation-duration: 10s; /* más rápido */
-// }
+/* =========================================
+   AUTOCOMPLETE - GLOBAL GLASSMORPHISM
+   PrimeNG 20
+========================================= */
 
-// /* Animación suave */
-// @keyframes snowfall {
-//     0% { transform: translateY(-100%); }
-//     100% { transform: translateY(0%); }
-// }
+/* Panel desplegable */
+.p-autocomplete-overlay {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-card) 78%,
+        transparent
+    ) !important;
+
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+
+    border: 1px solid var(--p-surface-border) !important;
+    border-radius: 14px !important;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .14);
+    overflow: hidden;
+}
+
+/* Lista */
+.p-autocomplete-overlay .p-autocomplete-list {
+    background: transparent !important;
+    padding: 6px;
+}
+
+/* Cada opción */
+.p-autocomplete-overlay .p-autocomplete-option {
+    background: transparent !important;
+    color: var(--p-text-color) !important;
+
+    border-radius: 9px;
+    padding: 10px 12px;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease;
+}
+
+/* Hover */
+.p-autocomplete-overlay .p-autocomplete-option:not(.p-disabled):hover {
+    background: color-mix(
+        in srgb,
+        var(--p-primary-color) 12%,
+        transparent
+    ) !important;
+}
+
+/* Opción seleccionada */
+.p-autocomplete-overlay .p-autocomplete-option.p-focus {
+    background: color-mix(
+        in srgb,
+        var(--p-primary-color) 16%,
+        transparent
+    ) !important;
+
+    color: var(--p-text-color) !important;
+}
+
+/* Mensaje sin resultados */
+.p-autocomplete-overlay .p-autocomplete-empty-message {
+    color: var(--p-text-muted-color);
+    padding: 12px;
+}
+
+/* =========================================
+   MULTISELECT - GLOBAL GLASSMORPHISM
+   PrimeNG 20
+========================================= */
+
+/* Contenedor principal */
+.p-multiselect {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-card) 75%,
+        transparent
+    ) !important;
+
+    border: 1px solid var(--p-surface-border) !important;
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+/* Texto seleccionado */
+.p-multiselect .p-multiselect-label {
+    color: var(--p-text-color);
+}
+
+/* Placeholder */
+.p-multiselect .p-multiselect-label.p-placeholder {
+    color: var(--p-form-field-placeholder-color);
+}
+
+/* Panel desplegable */
+.p-multiselect-overlay {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-card) 80%,
+        transparent
+    ) !important;
+
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+    border: 1px solid var(--p-surface-border) !important;
+    border-radius: 15px !important;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .14);
+    overflow: hidden;
+}
+
+/* Cabecera del panel */
+.p-multiselect-overlay .p-multiselect-header {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-section) 75%,
+        transparent
+    ) !important;
+
+    border-bottom: 1px solid var(--p-surface-border);
+}
+
+/* Filtro de búsqueda */
+.p-multiselect-overlay .p-multiselect-filter {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-card) 75%,
+        transparent
+    ) !important;
+
+    color: var(--p-text-color);
+    border-color: var(--p-surface-border);
+}
+
+/* Lista de opciones */
+.p-multiselect-overlay .p-multiselect-list {
+    background: transparent !important;
+    padding: 6px;
+}
+
+/* Elementos individuales */
+.p-multiselect-overlay .p-multiselect-option {
+    background: transparent !important;
+    color: var(--p-text-color) !important;
+
+    border-radius: 9px;
+    padding: 10px 12px;
+
+    transition: background-color .2s ease;
+}
+
+/* Hover */
+.p-multiselect-overlay
+.p-multiselect-option:not(.p-disabled):hover {
+    background: color-mix(
+        in srgb,
+        var(--p-primary-color) 12%,
+        transparent
+    ) !important;
+}
+
+/* Opción seleccionada */
+.p-multiselect-overlay
+.p-multiselect-option.p-selected {
+    background: color-mix(
+        in srgb,
+        var(--p-primary-color) 15%,
+        transparent
+    ) !important;
+
+    color: var(--p-text-color) !important;
+}
+
+/* Checkboxes */
+.p-multiselect-overlay .p-checkbox-box {
+    backdrop-filter: blur(8px);
+}
+
+/* Pie del panel */
+.p-multiselect-overlay .p-multiselect-footer {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-section) 75%,
+        transparent
+    ) !important;
+
+    border-top: 1px solid var(--p-surface-border);
+}
+
+/* Chips de elementos seleccionados */
+.p-multiselect-chip {
+    background: color-mix(
+        in srgb,
+        var(--p-primary-color) 15%,
+        transparent
+    ) !important;
+
+    color: var(--p-text-color) !important;
+    border: 1px solid var(--p-surface-border);
+}
+
+
+/* =========================================
+   SELECT - GLOBAL GLASSMORPHISM
+   PrimeNG 20
+========================================= */
+
+/* Selector principal */
+.p-select {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-card) 75%,
+        transparent
+    ) !important;
+
+    border: 1px solid var(--p-surface-border) !important;
+    border-radius: 12px !important;
+
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+
+    transition: border-color .2s, box-shadow .2s;
+}
+
+/* Texto */
+.p-select .p-select-label {
+    color: var(--p-text-color);
+}
+
+/* Placeholder */
+.p-select .p-select-label.p-placeholder {
+    color: var(--p-form-field-placeholder-color);
+}
+
+/* Hover */
+.p-select:not(.p-disabled):hover {
+    border-color: var(--p-primary-color) !important;
+}
+
+/* Panel desplegable */
+.p-select-overlay {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-card) 80%,
+        transparent
+    ) !important;
+
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+    border: 1px solid var(--p-surface-border) !important;
+    border-radius: 15px !important;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .14);
+    overflow: hidden;
+}
+
+/* Lista */
+.p-select-overlay .p-select-list {
+    background: transparent !important;
+    padding: 6px;
+}
+
+/* Opciones */
+.p-select-overlay .p-select-option {
+    background: transparent !important;
+    color: var(--p-text-color) !important;
+
+    border-radius: 9px;
+    padding: 10px 12px;
+
+    transition: background-color .2s ease;
+}
+
+/* Hover */
+.p-select-overlay
+.p-select-option:not(.p-disabled):hover {
+    background: color-mix(
+        in srgb,
+        var(--p-primary-color) 12%,
+        transparent
+    ) !important;
+}
+
+/* Opción seleccionada */
+.p-select-overlay
+.p-select-option.p-select-option-selected {
+    background: color-mix(
+        in srgb,
+        var(--p-primary-color) 16%,
+        transparent
+    ) !important;
+
+    color: var(--p-text-color) !important;
+}
+
+/* Filtro de búsqueda */
+.p-select-overlay .p-select-filter {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-card) 75%,
+        transparent
+    ) !important;
+
+    color: var(--p-text-color);
+    border-color: var(--p-surface-border);
+}
+
+/* Cabecera del panel */
+.p-select-overlay .p-select-header {
+    background: color-mix(
+        in srgb,
+        var(--p-surface-section) 75%,
+        transparent
+    ) !important;
+
+    border-bottom: 1px solid var(--p-surface-border);
+}
+
+/* Mensaje sin resultados */
+.p-select-overlay .p-select-empty-message {
+    color: var(--p-text-muted-color);
+    padding: 12px;
+}
+/* =========================================
+   SELECT - CONTORNO GLASS
+   Modo claro y oscuro
+========================================= */
+
+/* MODO CLARO */
+html:not(.dark) .p-select {
+    border: 1.5px solid #94a3b8 !important;
+
+    box-shadow:
+        0 2px 8px rgba(15, 23, 42, 0.07),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+
+html:not(.dark) .p-select:hover {
+    border-color: #475569 !important;
+}
+
+html:not(.dark) .p-select.p-focus {
+    border-color: var(--p-primary-color) !important;
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb,
+        var(--p-primary-color) 18%,
+        transparent
+    ) !important;
+}
+
+/* MODO OSCURO */
+html.dark .p-select {
+    border: 1.5px solid rgba(255, 255, 255, 0.48) !important;
+
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.20),
+        inset 0 1px 2px rgba(255, 255, 255, 0.10);
+}
+
+html.dark .p-select:hover {
+    border-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+html.dark .p-select.p-focus {
+    border-color: var(--p-primary-color) !important;
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb,
+        var(--p-primary-color) 25%,
+        transparent
+    ) !important;
+}
+/* =========================================
+   MULTISELECT - CONTORNO GLASS
+   Modo claro y oscuro
+========================================= */
+
+/* MODO CLARO  */
+html:not(.dark) .p-multiselect {
+    border: 1.5px solid #94a3b8 !important;
+
+    box-shadow:
+        0 2px 8px rgba(15, 23, 42, 0.07),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+
+html:not(.dark) .p-multiselect:hover {
+    border-color: #475569 !important;
+}
+
+html:not(.dark) .p-multiselect.p-focus {
+    border-color: var(--p-primary-color) !important;
+
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb,
+        var(--p-primary-color) 18%,
+        transparent
+    ) !important;
+}
+
+/* MODO OSCURO  MULTISELECT*/
+html.dark .p-multiselect {
+    border: 1.5px solid rgba(255, 255, 255, 0.48) !important;
+
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.20),
+        inset 0 1px 2px rgba(255, 255, 255, 0.10);
+}
+
+html.dark .p-multiselect:hover {
+    border-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+html.dark .p-multiselect.p-focus {
+    border-color: var(--p-primary-color) !important;
+
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb,
+        var(--p-primary-color) 25%,
+        transparent
+    ) !important;
+}
+
+
+/* =====================================
+   TABLA PRIME NG - GLASSMORPHISM
+===================================== */
+
+/* Contenedor de la tabla */
+.p-datatable {
+  background: color-mix(in srgb, var(--p-surface-card) 75%, transparent) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Encabezado */
+.p-datatable-thead > tr > th {
+  background: color-mix(in srgb, var(--p-surface-card) 85%, transparent) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--p-surface-border) !important;
+}
+
+/* Celdas */
+.p-datatable-tbody > tr > td {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border-color: var(--p-surface-border) !important;
+}
+
+/* Filas al pasar el mouse */
+.p-datatable-tbody > tr:hover > td {
+  background: color-mix(in srgb, var(--p-primary-color) 10%, transparent) !important;
+}
+
+/* Paginador */
+.p-paginator {
+  background: color-mix(in srgb, var(--p-surface-card) 75%, transparent) !important;
+  border-color: var(--p-surface-border) !important;
+}
+
+/* =====================================
+   MODO CLARO - CONTORNO
+===================================== */
+
+html:not(.dark) .p-datatable {
+  border: 1.5px solid #94a3b8 !important;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, .07),
+    inset 0 1px 2px rgba(255, 255, 255, .65);
+}
+
+html:not(.dark) .p-datatable-thead > tr > th,
+html:not(.dark) .p-datatable-tbody > tr > td {
+  border-color: rgba(100, 116, 139, .30) !important;
+}
+
+/* =====================================
+   MODO OSCURO - CONTORNO
+===================================== */
+
+html.dark .p-datatable {
+  border: 1.5px solid rgba(255, 255, 255, .48) !important;
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, .20),
+    inset 0 1px 2px rgba(255, 255, 255, .10);
+}
+
+html.dark .p-datatable-thead > tr > th,
+html.dark .p-datatable-tbody > tr > td {
+  border-color: rgba(255, 255, 255, .15) !important;
+}
+
+/* =====================================
+   PRIME NG TABLE - GLASS INTERIOR
+===================================== */
+
+/* Contenedor */
+.p-datatable,
+.p-datatable-table-container {
+  background: transparent !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Tabla */
+.p-datatable-table {
+  background: transparent !important;
+  border-collapse: separate !important;
+  border-spacing: 0;
+}
+
+/* Encabezados */
+.p-datatable .p-datatable-thead > tr > th {
+  background: rgba(255, 255, 255, 0.35) !important;
+  color: var(--text-primary) !important;
+  backdrop-filter: blur(12px);
+  border-color: rgba(100, 116, 139, 0.30) !important;
+}
+
+/* Celdas del cuerpo */
+.p-datatable .p-datatable-tbody > tr > td {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: var(--text-primary) !important;
+  backdrop-filter: blur(10px);
+  border-color: rgba(100, 116, 139, 0.25) !important;
+}
+
+/* Hover de filas */
+.p-datatable .p-datatable-tbody > tr:hover > td {
+  background: rgba(59, 130, 246, 0.12) !important;
+}
+
+/* Filas seleccionadas */
+.p-datatable .p-datatable-tbody > tr.p-datatable-row-selected > td {
+  background: rgba(59, 130, 246, 0.20) !important;
+}
+
+/* =========================================
+   PRIME NG 20 - GLASS EN DATOS DE LA TABLA
+========================================= */
+
+/* MODO CLARO */
+html:not(.dark) .p-datatable-tbody > tr > td {
+  background: rgba(223, 223, 212, 0.30) !important;
+  background-color: rgba(223, 223, 212, 0.30) !important;
+  color: #1f2937 !important;
+}
+
+/* MODO OSCURO */
+html.dark .p-datatable-tbody > tr > td {
+  background: rgba(11, 22, 40, 0.45) !important;
+  background-color: rgba(11, 22, 40, 0.45) !important;
+  color: #e5eefc !important;
+}
+
+/* EFECTO HOVER */
+html:not(.dark) .p-datatable-tbody > tr:hover > td {
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+
+html.dark .p-datatable-tbody > tr:hover > td {
+  background: rgba(96, 165, 250, 0.20) !important;
+}
+
+/* DESENFOQUE */
+.p-datatable-tbody > tr > td {
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+/* GLASSMORPHISM EXCLUSIVO PARA TABLA DE BACKUPS */
+
+html:not(.dark) .backups-table {
+    --p-datatable-row-background: rgba(255, 255, 255, 0.18);
+    --p-datatable-row-color: #1f2937;
+    --p-datatable-row-striped-background: rgba(223, 223, 212, 0.30);
+    --p-datatable-header-cell-background: rgba(255, 255, 255, 0.35);
+}
+
+html.dark .backups-table {
+    --p-datatable-row-background: rgba(30, 50, 78, 0.35);
+    --p-datatable-row-color: #e5eefc;
+    --p-datatable-row-striped-background: rgba(11, 22, 40, 0.45);
+    --p-datatable-header-cell-background: rgba(30, 50, 78, 0.65);
+}
+
+.backups-table .p-datatable-tbody > tr > td {
+    background: var(--p-datatable-row-background) !important;
+    color: var(--p-datatable-row-color) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.backups-table .p-datatable-tbody > tr:nth-child(even) > td {
+    background: var(--p-datatable-row-striped-background) !important;
+}
+
+.backups-table .p-datatable-thead > tr > th {
+    background: var(--p-datatable-header-cell-background) !important;
+    color: var(--p-text-color) !important;
+}
+/* GLASSMORPHISM PARA CAPTION DE LA TABLA */
+
+.backups-table .p-datatable-header {
+    background: rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+   
+}
+
+/* Botón Exportar */
+.backups-table .p-datatable-header .p-button {
+    background: rgba(62, 129, 65, 0.22) !important;
+    color: #1f2937 !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* MODO OSCURO */
+html.dark .backups-table .p-datatable-header {
+    background: rgba(30, 50, 78, 0.45) !important;
+}
+
+html.dark .backups-table .p-datatable-header .p-button {
+    background: rgba(30, 50, 78, 0.55) !important;
+    color: #e5eefc !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}

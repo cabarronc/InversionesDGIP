@@ -14,9 +14,7 @@ html.dark body {
   margin: 0;
 }
 
-kendo-badge-container {
-  margin-right: 8px;
-}
+
 
 ul {
   font-size: 16px;
@@ -259,12 +257,7 @@ li:hover {
     display: none;
   }
 
-  .appbar-items,
-  .user-actions kendo-badge-container,
-  kendo-avatar.k-avatar,
-  .k-appbar-separator {
-    display: none;
-  }
+  
 
   .overflow-button,
   .search {
@@ -275,13 +268,7 @@ li:hover {
 /* Small devices (portrait tablets and large phones, 600px and up) */
 @media only screen and (min-width: 600px) {
 
-  .appbar-items,
-  .search,
-  kendo-avatar.k-avatar,
-  .user-actions kendo-badge-container,
-  .k-appbar-separator {
-    display: none;
-  }
+  
 
   .overflow-button {
     display: block;
@@ -299,12 +286,7 @@ li:hover {
 /* Medium devices (landscape tablets, 768px and up) */
 @media only screen and (min-width: 768px) {
 
-  .appbar-items,
-  .user-actions kendo-badge-container,
-  .k-appbar-separator,
-  kendo-avatar.k-avatar {
-    display: block;
-  }
+ 
 
   .overflow-button {
     display: none;
@@ -333,9 +315,6 @@ li:hover {
   margin: 0 8px;
 }
 
-::ng-deep kendo-avatar {
-  cursor: pointer;
-}
 
 .alert-icon {
   margin-top: 10px;

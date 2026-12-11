@@ -1,30 +1,45 @@
 import { Component } from '@angular/core';
 import { CommonModule } from "@angular/common";
-import { FloatingActionButtonModule,} from '@progress/kendo-angular-buttons';
-import { DialogModule, DialogService } from '@progress/kendo-angular-dialog';
+
+import { ButtonModule } from 'primeng/button';
+import { DialogService, DynamicDialogModule } from 'primeng/dynamicdialog';
 import { ClaudeComponent } from '../../claude/claude.component';
 import { KENDO_LAYOUT } from "@progress/kendo-angular-layout";
-import { KENDO_BUTTONS, DialItem } from "@progress/kendo-angular-buttons";
-import { fileExcelIcon, SVGIcon, xIcon } from "@progress/kendo-svg-icons"
+
 
 
 @Component({
     selector: 'app-fab-global',
-    imports: [CommonModule, FloatingActionButtonModule, KENDO_LAYOUT, KENDO_BUTTONS],
+    imports: [CommonModule, ButtonModule, DynamicDialogModule, KENDO_LAYOUT],
+     providers: [DialogService],
     templateUrl: './fab-global.component.html',
     styleUrl: './fab-global.component.scss'
 })
 export class FabGlobalComponent {
 public image = "https://github.com/cabarronc/RecursosMultimedia/blob/main/inversiones.png?raw=true";
   //  public image = "assets/inversiones.png";
-public fileExcelIcon: SVGIcon = fileExcelIcon;
-  constructor(private dialogService: DialogService) {}
-    abrirInterfaz() {
-      this.dialogService.open({
-        title: 'Centro de Datos',
-        content: ClaudeComponent,   // Cargas tu componente aquí
-        width: 800,
-        height: 600
-      });
-    }
+ constructor(
+    private dialogService: DialogService
+  ) {}
+
+  abrirInterfaz(): void {
+
+    this.dialogService.open(ClaudeComponent, {
+      header: 'Centro de Datos',
+      width: '900px',
+      height: '700px',
+      modal: true,
+      closable: true,
+      maximizable: true,
+      dismissableMask: false,
+       autoZIndex: true,
+      baseZIndex: 100000,
+      styleClass: 'dialogo-centro-datos',
+      contentStyle: {
+    background: 'transparent',
+    padding: '1.5rem'
+  }
+    });
+
+  }
 }

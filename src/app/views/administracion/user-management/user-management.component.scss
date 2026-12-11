@@ -6,8 +6,11 @@
   gap: 12px;
   padding: 12px 16px;
   border-radius: 10px;
-  background: var(--p-content-background);
+  
   color: var(--p-text-color);
+   background: transparent !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .usuarios-panel .usuarios-titulo {

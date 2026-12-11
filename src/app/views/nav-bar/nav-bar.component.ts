@@ -3,7 +3,6 @@ import { Component, HostListener, Input, OnInit, ViewEncapsulation, AfterViewIni
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet, RouterModule, Router, } from '@angular/router';//agregue RouterModule y Router 
 import { CommonModule } from '@angular/common';
 import { AuthService, User } from '../../services/auth.service';
-import { PopupModule } from '@progress/kendo-angular-popup';
 import { interval, Subscription } from 'rxjs';
 import { NavbarAvatarComponent } from "../navbar-avatar/navbar-avatar.component";
 import { environment } from '../../../environments/environment';
@@ -21,7 +20,7 @@ import { PocketbaseService } from '../../services/pocketbase.service';
 @Component({
     selector: 'app-nav-bar',
     imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive,
-        RouterModule, PopupModule, NavbarAvatarComponent, ButtonModule, MenubarModule, PopoverModule,
+        RouterModule,  NavbarAvatarComponent, ButtonModule, MenubarModule, PopoverModule,
         TooltipModule, ProgressSpinnerModule],
     templateUrl: './nav-bar.component.html',
     encapsulation: ViewEncapsulation.None,
@@ -110,12 +109,12 @@ export class NavBarComponent implements OnInit {
         },
         {
           label: 'Lecciones Aprendidas',
-          icon: 'pi pi-building-columns', 
+          icon: 'pi pi-book', 
           routerLink: '/lecciones'
         },
          {
           label: 'Correspondencias SIGAP',
-          icon: 'pi pi-building-columns', 
+          icon: 'pi pi-address-book', 
           routerLink: '/correspondencia'
         }
       ]

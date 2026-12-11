@@ -19,7 +19,7 @@
 
     <p-table size="small" [value]="users.data" [loading]="loading" [paginator]="true" [rows]="itemsPerPage"
         [rowsPerPageOptions]="[10, 20, 50]" [totalRecords]="totalItems" [first]="(currentPage - 1) * itemsPerPage"
-        [lazy]="true" [scrollable]="true" scrollHeight="600px" selectionMode="multiple" dataKey="id"
+        [lazy]="true" [scrollable]="false" scrollHeight="600px" selectionMode="multiple" dataKey="id"
         (onPage)="onPageChange($event)">
         <ng-template #header>
             <tr>
@@ -169,16 +169,16 @@
 @if (selectedItem === 'Gestion de Roles') {
 <div class="container usuarios-panel">
     <div class="usuarios-encabezado mb-3 mt-3">
-        <h1 class="usuarios-titulo">Gestión de Roles</h1>
-        <button pButton type="button" severity="success" class="usuarios-nuevo" (click)="openRoleModal()">
-            <i class="pi pi-plus" aria-hidden="true"></i>
-            Nuevo rol
-        </button>
+            <h1 class="usuarios-titulo">Gestión de Roles</h1>
+            <button pButton type="button" severity="success" class="usuarios-nuevo" (click)="openRoleModal()">
+                <i class="pi pi-plus" aria-hidden="true"></i>
+                Nuevo rol
+            </button>
     </div>
 
     @if (!loadingRoles) {
     <p-table size="small" [value]="roles" [loading]="loadingRoles" [paginator]="true" [rows]="itemsPerPage"
-        [rowsPerPageOptions]="[10, 20, 50]" [scrollable]="true" scrollHeight="600px" selectionMode="multiple"
+        [rowsPerPageOptions]="[10, 20, 50]" [scrollable]="false" scrollHeight="600px" selectionMode="multiple"
         dataKey="id">
         <ng-template #header>
             <tr>
@@ -228,10 +228,10 @@
     </p-table>
     }
 
-    <p-dialog [(visible)]="showRoleModal" [draggable]="true" [header]="editingRole ? 'Editar rol' : 'Crear rol'" [modal]="true"
-       [modal]="false" [resizable]="true" [maximizable]="true" appendTo="body" [autoZIndex]="true" [baseZIndex]="20000"
-        [style]="{ width: 'min(600px, 95vw)'}" contentStyle]="{ height: 'calc(100% - 3rem)', overflow: 'auto' }"
-        styleClass="dialog-top-proyectos">
+    <p-dialog [(visible)]="showRoleModal" [draggable]="true" [header]="editingRole ? 'Editar rol' : 'Crear rol'"
+        [modal]="true" [modal]="false" [resizable]="true" [maximizable]="true" appendTo="body" [autoZIndex]="true"
+        [baseZIndex]="20000" [style]="{ width: 'min(600px, 95vw)'}"
+        contentStyle]="{ height: 'calc(100% - 3rem)', overflow: 'auto' }" styleClass="dialog-top-proyectos">
         <form [formGroup]="roleForm" (ngSubmit)="onSubmitRole()">
             <div class="row mb-2">
                 <label for="rol-nombre">Nombre</label>
@@ -301,7 +301,7 @@
 
     @if (!loadingPermissions) {
     <p-table size="small" [value]="permissions" [loading]="loadingPermissions" [paginator]="true" [rows]="itemsPerPage"
-        [rowsPerPageOptions]="[10, 20, 50]" [scrollable]="true" scrollHeight="600px" selectionMode="multiple"
+        [rowsPerPageOptions]="[10, 20, 50]" [scrollable]="false" scrollHeight="600px" selectionMode="multiple"
         dataKey="id">
         <ng-template #header>
             <tr>

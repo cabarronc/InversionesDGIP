@@ -1,82 +1,66 @@
-import { Component, Input, OnInit, QueryList, ViewChild, ViewChildren, ViewEncapsulation } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NgClass } from '@angular/common';
-import { fileWordIcon, imageIcon, menuIcon, SVGIcon, copyIcon, trashIcon, fileExcelIcon, chartDoughnutIcon, plusCircleIcon, plusIcon, minusIcon, minusCircleIcon, dollarIcon, questionCircleIcon, checkIcon } from '@progress/kendo-svg-icons';
-import { KENDO_BUTTONS } from '@progress/kendo-angular-buttons';
-import { KENDO_INDICATORS } from '@progress/kendo-angular-indicators';
-import { KENDO_FLOATINGLABEL } from "@progress/kendo-angular-label";
-import { KENDO_LABEL } from '@progress/kendo-angular-label';
-import { KENDO_INPUTS, MaskedTextBoxComponent } from "@progress/kendo-angular-inputs";
-import { FormControl, FormGroup, Validators, ReactiveFormsModule, FormArray, ValidatorFn, AbstractControl, ValidationErrors } from '@angular/forms';
-import { KENDO_DATEINPUTS } from "@progress/kendo-angular-dateinputs";
-import { DateInputsModule } from "@progress/kendo-angular-dateinputs"
-import { IntlModule } from "@progress/kendo-angular-intl";
-import { LabelModule } from "@progress/kendo-angular-label";
-import { FormFieldModule } from "@progress/kendo-angular-inputs";
-import { ButtonsModule } from "@progress/kendo-angular-buttons";
-import { IconsModule } from "@progress/kendo-angular-icons";
-import { ExpansionPanelComponent, LayoutModule } from "@progress/kendo-angular-layout";
-import { WindowModule } from "@progress/kendo-angular-dialog";
-import { FormsModule } from '@angular/forms';
-import {
-  KENDO_NOTIFICATION,
-  NotificationService,
-} from "@progress/kendo-angular-notification";
-import { KENDO_PROGRESSBARS } from '@progress/kendo-angular-progressbar';
-import { KENDO_TOOLTIPS } from "@progress/kendo-angular-tooltip"
-import { AutoCompleteComponent, DropDownsModule } from "@progress/kendo-angular-dropdowns"
+import { FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Menu, MenuModule } from 'primeng/menu';
+import { MenuItem, MessageService } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
+import { InputMaskModule } from 'primeng/inputmask';
+import { DatePickerModule } from 'primeng/datepicker';
+import { SelectModule } from 'primeng/select';
+import { AutoCompleteModule } from 'primeng/autocomplete';
+import { PanelModule } from 'primeng/panel';
+import { TextareaModule } from 'primeng/textarea';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
+import { ChipModule } from 'primeng/chip';
+import { TableModule } from 'primeng/table';
+import { TooltipModule } from 'primeng/tooltip';
+import { DialogModule } from 'primeng/dialog';
+import { ToastModule } from 'primeng/toast';
+import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
 import { PocketbaseService } from '../../../services/pocketbase.service';
 import { ApiService } from '../../../services/api.service';
 import { NumberFormatService } from '../../../helpers/number-format.service';
 import { AdecuacionesService } from '../../../services/adecuaciones.service';
 import { FileService } from '../../../services/file.service';
-import { KENDO_GRID, ExcelModule, GridDataResult, DataStateChangeEvent } from "@progress/kendo-angular-grid";
 import * as moment from 'moment-timezone';
-import { ColumnMenuSettings } from "@progress/kendo-angular-grid";
-import { LocalizationService } from '@progress/kendo-angular-l10n';
-interface DataDep {
-  nombre: string;
-  siglas: string;
+import { CardModule } from 'primeng/card';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
+import { FloatLabelModule } from 'primeng/floatlabel';
+
+interface ColumnaTabla {
+  field: string;
+  title: string;
+  width: number;
+  center: boolean;
+  frozen: boolean;
 }
-import { process } from "@progress/kendo-data-query";
-import { ExcelExportData } from "@progress/kendo-angular-excel-export";
-import { Observable } from 'rxjs';
 
 @Component({
-    selector: 'app-adecuaciones-content',
-    imports: [KENDO_BUTTONS, KENDO_INDICATORS, ButtonsModule, DateInputsModule, IntlModule, LabelModule, FormFieldModule, IconsModule,
-        KENDO_FLOATINGLABEL, KENDO_LABEL, KENDO_INPUTS, ReactiveFormsModule, KENDO_DATEINPUTS, KENDO_NOTIFICATION, LayoutModule, KENDO_PROGRESSBARS,
-        WindowModule, FormsModule, DropDownsModule, KENDO_TOOLTIPS, WindowModule, KENDO_GRID, ExcelModule, NgClass],
-    templateUrl: './adecuaciones-content.component.html',
-    styleUrl: './adecuaciones-content.component.scss'
+  selector: 'app-adecuaciones-content',
+  standalone: true,
+  imports: [
+    FormsModule, ReactiveFormsModule, NgClass, ButtonModule, InputTextModule, InputMaskModule,
+    DatePickerModule, SelectModule, AutoCompleteModule, PanelModule, MenuModule, TextareaModule,
+    ToggleSwitchModule, ChipModule, TableModule, TooltipModule, DialogModule, ToastModule,
+    CardModule, NgxExtendedPdfViewerModule,ProgressSpinnerModule, IconFieldModule, InputIconModule, FloatLabelModule  
+  ],
+  providers: [MessageService],
+  templateUrl: './adecuaciones-content.component.html',
+  styleUrl: './adecuaciones-content.component.scss'
 })
 export class AdecuacionesContentComponent implements OnInit {
-  @ViewChild("deplist") public list?: AutoCompleteComponent;
   @Input() selectedItem: string | undefined;
-  @ViewChildren('group1') group1Panels!: QueryList<ExpansionPanelComponent>;
-  @ViewChildren('group1_r') group1Panels_r!: QueryList<ExpansionPanelComponent>;
-  @ViewChild('maskedInput') maskedInput!: MaskedTextBoxComponent;
-  @ViewChild('maskedInput_R') maskedInput_r!: MaskedTextBoxComponent;
-  panels!: QueryList<ExpansionPanelComponent>;
-  panels_r!: QueryList<ExpansionPanelComponent>;
+  proyectoAbierto: number | null = null;
+  proyectoAbiertoR: number | null = null;
   isExpandedGroup1: boolean = true
   public form: FormGroup;
   public form_r: FormGroup;
   public cheked = true
   public cheked2 = true
   public cheked3 = false
-  public wordIcon: SVGIcon = fileWordIcon;
-  public menuSvg: SVGIcon = menuIcon;
-  public copyIcon: SVGIcon = copyIcon
-  public fileExcelIcon: SVGIcon = fileExcelIcon
-  public plusCircleIcon: SVGIcon = plusCircleIcon;
-  public chartDoughnutIcon: SVGIcon = chartDoughnutIcon;
-  public minusIcon: SVGIcon = minusIcon;
-  public minusCircleIcon: SVGIcon = minusCircleIcon;
-  public trashIcon: SVGIcon = trashIcon;
-  public dollarIcon: SVGIcon = dollarIcon
-  public questionCircleIcon: SVGIcon = questionCircleIcon;
-  public plusIcon: SVGIcon = plusIcon;
-  public checkIcon: SVGIcon = checkIcon
   public asunto: string = ""
   public oficio_atencion: string = ""
   public dep: string = "" //Valor de la Dependencia(Necesario Form)
@@ -91,9 +75,11 @@ export class AdecuacionesContentComponent implements OnInit {
   public resultadoFinal: string = ''; //Valor de Monto Global(Necesario Form)
   public resultadoFinal_input: string = '';
   public resultadoFinal2: string = ''; //Valor de Monto de cada Proyecto(Necesario Form)
+  public resultadoFinal_input_proyectos: string[] = [];
+  public resultadoFinal_proyectos: string[] = []; 
   public mascara: string = '';
-  public mask = "999,000,000.00";
-  public mask_reducciones = "999,000,000.00";
+  public mask = "999,999,999.99";
+  public mask_reducciones = "999,999,999.99";
   public isGenered: boolean = true
   public expanded: boolean = true
   public dependencias: Array<{ nombre: string, siglas: string }> = [];
@@ -111,13 +97,6 @@ export class AdecuacionesContentComponent implements OnInit {
   public idRegistroSeleccionado_r: string = '';
   public getAmpliaciones: any[] = [];
   public getReducciones: any[] = [];
-  public menuSettings: ColumnMenuSettings = {
-    lock: true,
-    stick: true,
-    setColumnPosition: { expanded: true },
-    autoSizeColumn: true,
-    autoSizeAllColumns: true,
-  };
   public gridData?: unknown[];
   public group: { field: string }[] = [
     {
@@ -173,7 +152,14 @@ export class AdecuacionesContentComponent implements OnInit {
   }
   limpiarMascaraProy(i: number) {
     this.resultadoFinal2 = '';
+     this.resultadoFinal_input_proyectos[i] = '';
     this.proyectos.at(i).get("monto")?.setValue('');
+  }
+  limpiarMascaraProyecto(index: number) {
+  this.resultadoFinal_input_proyectos[index] = '';
+  this.resultadoFinal_proyectos[index] = '';
+
+  this.proyectos.at(index).get('monto')?.setValue('');
   }
   limpiarMascaraProy_R(i: number) {
     this.resultadoFinal2_r = '';
@@ -186,6 +172,9 @@ export class AdecuacionesContentComponent implements OnInit {
     this.form_r.get("justificacion_r")?.setValue('');
     this.counter = ""
   }
+  limpiarNumeroCircular(): void {
+    this.form.get('numero_circular')?.reset('');
+}
   //OBTENER ARCHIVOS
   GetFiles() {
     this.fileService.getFilesAmpliaciones().subscribe(
@@ -208,20 +197,12 @@ export class AdecuacionesContentComponent implements OnInit {
     );
   }
   //FUNCION PARA INTERCALAR EL ESTADO DE LOS EXPANSION PANEL DE LOS PROYECTOS(AMPLIACIONES)
-  public onAction(index: number, panels: QueryList<ExpansionPanelComponent>): void {
-    panels.forEach((panel, idx) => {
-      if (idx !== index && panel.expanded) {
-        panel.toggle();
-      }
-    });
+  public onAction(index: number, collapsed: boolean): void {
+    this.proyectoAbierto = collapsed ? null : index;
   }
   //FUNCION PARA INTERCALAR EL ESTADO DE LOS EXPANSION PANEL DE LOS PROYECTOS(REDUCCIONES)
-  public onAction_R(index: number, panels_r: QueryList<ExpansionPanelComponent>): void {
-    panels_r.forEach((panel, idx) => {
-      if (idx !== index && panel.expanded) {
-        panel.toggle();
-      }
-    });
+  public onAction_R(index: number, collapsed: boolean): void {
+    this.proyectoAbiertoR = collapsed ? null : index;
   }
   //DESCARGAR ARCHIVOS
   downloadFile(filename: string): void {
@@ -258,11 +239,11 @@ export class AdecuacionesContentComponent implements OnInit {
   selectedPdf_r: string | null = null;
   nombre_archivo_r: string | null = null;
   openPdfModal(pdfBase64: string, name: string) {
-    this.selectedPdf = pdfBase64;
+    this.selectedPdf = pdfBase64.replace(/^data:application\/pdf;base64,/i, '');
     this.nombre_archivo = name;
   }
   openPdfModal_R(pdfBase64: string, name: string) {
-    this.selectedPdf_r = pdfBase64;
+    this.selectedPdf_r = pdfBase64.replace(/^data:application\/pdf;base64,/i, '');
     this.nombre_archivo_r = name;
   }
   closePdfModal() {
@@ -274,7 +255,7 @@ export class AdecuacionesContentComponent implements OnInit {
 
   constructor(private pocketBaseService: PocketbaseService,
     private apiService: ApiService, private numberFormatService: NumberFormatService, private adecuacionesService: AdecuacionesService,
-    private notificationService: NotificationService, private fileService: FileService, private localizationService: LocalizationService) {
+    private notificationService: MessageService, private fileService: FileService) {
     this.form = new FormGroup({
       numero_circular: new FormControl("", [Validators.required, Validators.pattern(/^\d{4}$/)]),
       fecha: new FormControl(this.fecha, [Validators.required,]),
@@ -303,7 +284,6 @@ export class AdecuacionesContentComponent implements OnInit {
       destinatario_r: new FormControl(""),
 
     });
-    this.localizationService.notifyChanges();
     this.charachtersCount = this.form.value.justificacion ? this.form.value.justificacionlength : 0;
     this.counter = `${this.charachtersCount}/${this.maxlength}`;
     this.allData = this.allData.bind(this);
@@ -334,6 +314,7 @@ export class AdecuacionesContentComponent implements OnInit {
     });
     this.proyectos.push(proyectoForm);
     this.resultadoFinal2 = ''
+    this.resultadoFinal_input_proyectos.push('');
   }
   agregarProyecto_R() {
     const proyectoForm = new FormGroup({
@@ -349,6 +330,7 @@ export class AdecuacionesContentComponent implements OnInit {
   eliminarProyecto(index: number, event: Event) {
     this.proyectos.removeAt(index);
     this.resultadoFinal2 = ''
+    this.resultadoFinal_input_proyectos.splice(index, 1);
     event.stopPropagation(); // Evita que el clic afecte el panel
   }
   eliminarProyecto_R(index: number, event: Event) {
@@ -358,8 +340,8 @@ export class AdecuacionesContentComponent implements OnInit {
   }
 
   //METODO DE LOS MONTOS PRINCIPALES
-  onInput(event: any) {
-    let valor = event.target.value.replace(/[^0-9.]/g, ''); // 🔵 Permitir números y punto decimal
+  onInput(valorMascara: string) {
+    const valor = valorMascara.replace(/[^0-9.]/g, ''); // 🔵 Permitir números y punto decimal
     if (!valor || isNaN(parseFloat(valor))) {
       this.resultadoFinal = '';
       return;
@@ -371,9 +353,10 @@ export class AdecuacionesContentComponent implements OnInit {
 
     this.resultadoFinal = `${cantidadFormateada} (${cantidadEnTexto})`; // 🔵 Genera la salida final
   }
-  onInput_R(event: any) {
-    let valor = event.target.value.replace(/[^0-9.]/g, ''); // 🔵 Permitir números y punto decimal
+  onInput_R(valorMascara: string) {
+    const valor = valorMascara.replace(/[^0-9.]/g, ''); // 🔵 Permitir números y punto decimal
     if (!valor || isNaN(parseFloat(valor))) {
+      this.resultadoFinal_r = '';
       this.form_r.get('monto_r')?.setValue('');
       return;
     }
@@ -385,7 +368,30 @@ export class AdecuacionesContentComponent implements OnInit {
 
   }
   //METODO DE LOS MONTOS  DE LOS PROYECTOS
-  onInput2(event: any) {
+  actualizarMontoProyecto(valor: string, index: number) {
+  this.resultadoFinal_input_proyectos[index] = valor ?? '';
+
+  // Guardar el monto en el FormControl que ya tienes.
+  this.proyectos.at(index).get('monto')?.setValue(valor ?? '');
+
+  if (!valor || isNaN(parseFloat(valor.replace(/[^0-9.]/g, '')))) {
+    this.resultadoFinal_proyectos[index] = '';
+    return;
+  }
+
+  const numero = parseFloat(valor.replace(/[^0-9.]/g, ''));
+
+  const cantidadFormateada =
+    this.numberFormatService.formatAsCurrency(numero);
+
+  const cantidadEnTexto =
+    this.numberFormatService.numberToWords(numero);
+
+  this.resultadoFinal_proyectos[index] =
+    `${cantidadFormateada} (${cantidadEnTexto})`;
+  }
+
+  onInput2(event: any,index: number) {
     let valor = event.target.value.replace(/[^0-9.]/g, ''); // 🔵 Permitir números y punto decimal
     if (!valor || isNaN(parseFloat(valor))) {
       this.resultadoFinal2 = '';
@@ -396,7 +402,9 @@ export class AdecuacionesContentComponent implements OnInit {
     let cantidadFormateada = this.numberFormatService.formatAsCurrency(numero); // 🔵 Formatea número
     let cantidadEnTexto = this.numberFormatService.numberToWords(numero); // 🔵 Convierte a texto
 
-    this.resultadoFinal2 = `${cantidadFormateada} (${cantidadEnTexto})`; // 🔵 Genera la salida final
+    this.resultadoFinal2 = `${cantidadFormateada} (${cantidadEnTexto})`; 
+    this.resultadoFinal_input_proyectos[index] =
+    `${cantidadFormateada} (${cantidadEnTexto})`;
   }
   onInput2_R(event: any) {
     let valor = event.target.value.replace(/[^0-9.]/g, ''); // 🔵 Permitir números y punto decimal
@@ -673,37 +681,106 @@ export class AdecuacionesContentComponent implements OnInit {
     }
   }
   // EXPORTAR TODOS LOS DATOS DE AMPLIACIONES
-  public allData(): ExcelExportData {
-    if (!this.getAmpliaciones) {
-      console.error("getAmpliaciones es undefined");
-      return { data: [], group: [] };
-    }
+  columnasAmpliaciones: ColumnaTabla[] = [
+    { field: "acciones", title: "Accion", width: 150, center: false, frozen: false },
+    { field: "aprobado", title: "Estado", width: 120, center: true, frozen: false },
+    { field: "num_circular", title: "Circular", width: 130, center: true, frozen: false },
+    { field: "proyecto", title: "Proyecto", width: 250, center: false, frozen: false },
+    { field: "created", title: "Creacion", width: 170, center: true, frozen: false },
+    { field: "updated", title: "Modificacion", width: 170, center: true, frozen: false },
+    { field: "asunto", title: "Asunto", width: 200, center: false, frozen: false },
+    { field: "aten_circular", title: "Circular Atencion", width: 190, center: true, frozen: false },
+    { field: "dep", title: "Dependencia", width: 190, center: false, frozen: false },
+    { field: "justificacion", title: "Justificación", width: 300, center: false, frozen: false },
+  ];
+  columnasOficiosAmpliacion: ColumnaTabla[] = [
+    { field: "name", title: "Nombre de Archivo", width: 230, center: false, frozen: false },
+    { field: "size", title: "Tamaño", width: 130, center: true, frozen: false },
+    { field: "creation_time", title: "Creación", width: 160, center: false, frozen: false },
+    { field: "modification_time", title: "Modificación", width: 160, center: false, frozen: false },
+    { field: "acciones", title: "Acciones", width: 210, center: false, frozen: false },
+  ];
+  columnasReducciones = this.columnasAmpliaciones.map(col => ({ ...col }));
+  columnasOficiosReduccion = this.columnasOficiosAmpliacion.map(col => ({ ...col }));
 
-    const result: ExcelExportData = {
-      data: process(this.getAmpliaciones, {
-        group: this.group,
-        sort: [{ field: "id", dir: "asc" }],
-      }).data,
-      group: this.group,
+  accionesColumna: MenuItem[] = [];
+
+  abrirMenuColumna(evento: MouseEvent, menu: Menu, columnas: ColumnaTabla[], col: ColumnaTabla, filas: any[]): void {
+    const indice = columnas.indexOf(col);
+    const mover = (destino: number) => {
+      columnas.splice(indice, 1);
+      columnas.splice(destino, 0, col);
     };
-
-    return result;
+    const ajustar = (columna: ColumnaTabla) => {
+      const contexto = document.createElement('canvas').getContext('2d');
+      if (!contexto) return;
+      contexto.font = getComputedStyle(evento.target as Element).font || '14px sans-serif';
+      let ancho = contexto.measureText(columna.title).width + 100;
+      for (const fila of filas) {
+        const valor = fila[columna.field];
+        const texto = columna.field === 'acciones' ? 'Descargar  Ver PDF' :
+          columna.field === 'aprobado' ? (valor ? 'Autorizado' : 'Improcedencia') :
+          ['created', 'updated'].includes(columna.field) && valor ? this.formatDate(valor) : String(valor ?? '');
+        ancho = Math.max(ancho, contexto.measureText(texto).width + 32);
+      }
+      columna.width = Math.ceil(ancho);
+    };
+    this.accionesColumna = [
+      { label: col.frozen ? 'Desfijar columna' : 'Fijar columna', command: () => { col.frozen = !col.frozen; } },
+      { label: 'Mover a la izquierda', disabled: indice === 0, command: () => mover(indice - 1) },
+      { label: 'Mover a la derecha', disabled: indice === columnas.length - 1, command: () => mover(indice + 1) },
+      { label: 'Ajustar ancho', command: () => ajustar(col) },
+      { label: 'Ajustar todos los anchos', command: () => columnas.forEach(ajustar) }
+    ];
+    menu.show(evento);
   }
-  // EXPORTAR TODOS LOS DATOS DE REDUCCIONES
-  public allData_R(): ExcelExportData {
-    if (!this.getReducciones) {
-      console.error("getReducciones es undefined");
-      return { data: [], group: [] };
-    }
 
-    const result: ExcelExportData = {
-      data: process(this.getReducciones, {
-        group: this.group,
-        sort: [{ field: "id", dir: "asc" }],
-      }).data,
-      group: this.group,
-    };
-    return result;
+  readonly ordenTablero = [{ field: 'Estado', order: 1 }];
+  readonly sugerencias = new WeakMap<object, string[]>();
+
+  filtrarOpciones<T, K extends keyof T>(control: object, opciones: readonly T[], campo: K, consulta: string): void {
+    const texto = consulta.toLocaleLowerCase();
+    const valores = opciones.map(opcion => String(opcion[campo] ?? ''));
+    this.sugerencias.set(control, valores.filter(valor => valor.toLocaleLowerCase().includes(texto)));
+  }
+
+  private agruparParaExcel(filas: any[]) {
+    const grupo = this.group[0].field;
+    const grupos = new Map<string, any[]>();
+    for (const fila of [...filas].sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
+      const valor = String(fila[grupo] ?? '');
+      if (!grupos.has(valor)) grupos.set(valor, []);
+      grupos.get(valor)!.push(fila);
+    }
+    const data = Array.from(grupos.keys()).sort().map(value => ({
+      field: grupo, value, items: grupos.get(value)!, aggregates: {}
+    }));
+    return { data, group: this.group };
+  }
+
+  public allData() {
+    return this.agruparParaExcel(this.getAmpliaciones);
+  }
+
+  public allData_R() {
+    return this.agruparParaExcel(this.getReducciones);
+  }
+
+  async exportarExcel(resultado: ReturnType<AdecuacionesContentComponent['allData']>, nombre: string): Promise<void> {
+    const XLSX = await import('xlsx');
+    const filas: (string | number | boolean | null)[][] = [
+      ['Estado', 'Circular', 'Proyecto', 'Creacion', 'Modificacion', 'Asunto', 'Circular Atencion', 'Dependencia', 'Justificación']
+    ];
+    for (const grupo of resultado.data) {
+      filas.push([grupo.value]);
+      for (const fila of grupo.items) {
+        filas.push([fila.aprobado, fila.num_circular, fila.proyecto, fila.created, fila.updated,
+          fila.asunto, fila.aten_circular, fila.dep, fila.justificacion]);
+      }
+    }
+    const libro = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(libro, XLSX.utils.aoa_to_sheet(filas), 'Registros');
+    XLSX.writeFile(libro, nombre);
   }
   //EDITAR REGISTROS DE AMPLIACIONES(GRID)
   public editarRegistro(dataItem: any): void {
@@ -854,24 +931,12 @@ export class AdecuacionesContentComponent implements OnInit {
           if (response.success != true) {
             this.isDisabled = false;
             this.idRegistroSeleccionado = ""
-            this.notificationService.show({
-              content: "Algo Salio mal",
-              hideAfter: 2500,
-              animation: { type: "slide", duration: 2500 },
-              type: { style: "warning", icon: true },
-              position: { horizontal: "center", vertical: "top" },
-            });
+            this.notificationService.add({ key: 'center', severity: 'warn', detail: "Algo Salio mal", life: 2500 });
           }
           else {
             this.idRegistroSeleccionado = ""
             this.isDisabled = false;
-            this.notificationService.show({
-              content: "La Circular se Genero con Exito",
-              hideAfter: 2500,
-              animation: { type: "slide", duration: 2500 },
-              type: { style: "success", icon: true },
-              position: { horizontal: "center", vertical: "top" },
-            });
+            this.notificationService.add({ key: 'center', severity: 'success', detail: "La Circular se Genero con Exito", life: 2500 });
           }
         },
         (error) => {
@@ -937,24 +1002,12 @@ export class AdecuacionesContentComponent implements OnInit {
           if (response.success != true) {
             this.isDisabled = false;
             this.idRegistroSeleccionado_r = ""
-            this.notificationService.show({
-              content: "Algo Salio mal",
-              hideAfter: 2500,
-              animation: { type: "slide", duration: 2500 },
-              type: { style: "warning", icon: true },
-              position: { horizontal: "center", vertical: "top" },
-            });
+            this.notificationService.add({ key: 'center', severity: 'warn', detail: "Algo Salio mal", life: 2500 });
           }
           else {
             this.idRegistroSeleccionado_r = ""
             this.isDisabled = false;
-            this.notificationService.show({
-              content: "La Circular se Genero con Exito",
-              hideAfter: 2500,
-              animation: { type: "slide", duration: 2500 },
-              type: { style: "success", icon: true },
-              position: { horizontal: "center", vertical: "top" },
-            });
+            this.notificationService.add({ key: 'center', severity: 'success', detail: "La Circular se Genero con Exito", life: 2500 });
           }
         },
         (error) => {
@@ -1032,13 +1085,22 @@ export class AdecuacionesContentComponent implements OnInit {
       sap: this.form.value.solicitud_afectacion_presupuestal,
       fam: this.form.value.formato_adecuacion_metas,
       copias: this.copia,
-      proyectos: this.form.value.proyectos,
+      proyectos: this.form.value.proyectos.map((proyecto: any) => ({
+        ...proyecto,
+        monto: String(proyecto.monto).replace(/,/g, '')
+      })),
       destinatario: this.form.value.destinatario,
       cargo: this.cargo,
       tipo_oficio: "ampliacion",
       doe: this.Doe_aux
     }
     let data = JSON.stringify(body_json);
+    console.log('PROYECTOS EN EL FORMULARIO:', this.form.value.proyectos);
+    console.log('MONTO EN EL FORMULARIO:', this.form.value.monto);
+    console.log(
+  'MONTO DE CADA PROYECTO:',
+  this.form.value.proyectos.map((p: any) => p.monto)
+);
     this.isDisabled = true;
     this.agregarAmpliacion() //AGREGAMOS A POCKET BASE
     this.adecuacionesService.GenerarOficio(data).subscribe(
@@ -1058,35 +1120,21 @@ export class AdecuacionesContentComponent implements OnInit {
         console.log(response)
         if (response.success != true) {
           this.isDisabled = false;
-          this.notificationService.show({
-            content: "Algo Salio mal",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "warning", icon: true },
-            position: { horizontal: "center", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'center', severity: 'warn', detail: "Algo Salio mal", life: 2500 });
         }
         else {
           this.isDisabled = false;
-          this.notificationService.show({
-            content: "La Circular se Genero con Exito",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "success", icon: true },
-            position: { horizontal: "center", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'center', severity: 'success', detail: "La Circular se Genero con Exito", life: 2500 });
         }
       },
       (error) => {
         console.log(error)
+        console.error('ERROR AL GENERAR EL OFICIO:', error);
+        console.error('STATUS:', error.status);
+        console.error('MESSAGE:', error.message);
+        console.error('ERROR BODY:', error.error);
         this.isDisabled = false;
-        this.notificationService.show({
-          content: "La Circular se Genero con Exito",
-          hideAfter: 2500,
-          animation: { type: "slide", duration: 2500 },
-          type: { style: "success", icon: true },
-          position: { horizontal: "center", vertical: "top" },
-        });
+        this.notificationService.add({ key: 'center', severity: 'error', detail: "Existe un error", life: 2500 });
       }
     );
   }
@@ -1137,35 +1185,17 @@ export class AdecuacionesContentComponent implements OnInit {
         console.log(response)
         if (response.success != true) {
           this.isDisabled = false;
-          this.notificationService.show({
-            content: "Algo Salio mal",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "warning", icon: true },
-            position: { horizontal: "center", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'center', severity: 'warn', detail: "Algo Salio mal", life: 2500 });
         }
         else {
           this.isDisabled = false;
-          this.notificationService.show({
-            content: "La Circular se Genero con Exito",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "success", icon: true },
-            position: { horizontal: "center", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'center', severity: 'success', detail: "La Circular se Genero con Exito", life: 2500 });
         }
       },
       (error) => {
         console.log(error)
         this.isDisabled = false;
-        this.notificationService.show({
-          content: "La Circular se Genero con Exito",
-          hideAfter: 2500,
-          animation: { type: "slide", duration: 2500 },
-          type: { style: "success", icon: true },
-          position: { horizontal: "center", vertical: "top" },
-        });
+        this.notificationService.add({ key: 'center', severity: 'error', detail: "Existe un error", life: 2500 });
       }
     );
 
@@ -1193,30 +1223,18 @@ export class AdecuacionesContentComponent implements OnInit {
       }
       // 🔹 Filtrar los destinatarios que pertenecen a la dependencia
     this.DestinatarioFiltrado = this.Destinatario.filter(
-      d => d.Doe?.toLowerCase() === this.siglas.toLowerCase()).map(d=> d.destinatario);
+      d => d.Doe?.toLowerCase() === this.siglas?.toLowerCase()).map(d=> d.destinatario);
       console.log("siglas",this.siglas)
-    console.log("des",this.DestinatarioFiltrado_r)
+    console.log("des",this.DestinatarioFiltrado)
     
       if (this.dep_dir !== "") {
         if (this.dep_dir === this.siglas) {
           console.log("Coincide");
-          this.notificationService.show({
-            content: "El destinario pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "fade", duration: 2500 },
-            type: { style: "success", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'success', detail: "El destinario pertenece a la dependencia ", life: 2500 });
         }
         else {
           console.log("No Coinciden");
-          this.notificationService.show({
-            content: "El destinario NO pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "error", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'error', detail: "El destinario NO pertenece a la dependencia ", life: 2500 });
         }
       }
       else {
@@ -1259,23 +1277,11 @@ export class AdecuacionesContentComponent implements OnInit {
       if (this.dep_dir_r !== "") {
         if (this.dep_dir_r === this.siglas_r) {
           console.log("Coincide");
-          this.notificationService.show({
-            content: "El destinario pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "success", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'success', detail: "El destinario pertenece a la dependencia ", life: 2500 });
         }
         else {
           console.log("No Coinciden");
-          this.notificationService.show({
-            content: "El destinario NO pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "error", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'error', detail: "El destinario NO pertenece a la dependencia ", life: 2500 });
         }
       }
       else {
@@ -1294,7 +1300,7 @@ export class AdecuacionesContentComponent implements OnInit {
       return;
     }
     const contactData = this.Doe.find((c) =>
-      c.nombre.toLowerCase().includes(dep.toLocaleLowerCase())
+      c.nombre?.toLowerCase().includes(dep?.toLocaleLowerCase())
     );
     if (contactData) {
       this.Doe_aux = contactData.DoE;
@@ -1302,22 +1308,10 @@ export class AdecuacionesContentComponent implements OnInit {
       this.dep = contactData.nombre
       if (this.dep_dir !== "") {
         if (this.DoE_dir === this.dep_dir) {
-          this.notificationService.show({
-            content: "El destinario pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "success", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'success', detail: "El destinario pertenece a la dependencia ", life: 2500 });
         }
         else {
-          this.notificationService.show({
-            content: "El destinario NO pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "error", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'error', detail: "El destinario NO pertenece a la dependencia ", life: 2500 });
         }
       }
       else {
@@ -1343,22 +1337,10 @@ export class AdecuacionesContentComponent implements OnInit {
       this.DoE_dir_r = contactData.siglas;
       if (this.dep_dir_r !== "") {
         if (this.DoE_dir_r === this.dep_dir_r) {
-          this.notificationService.show({
-            content: "El destinario pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "success", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'success', detail: "El destinario pertenece a la dependencia ", life: 2500 });
         }
         else {
-          this.notificationService.show({
-            content: "El destinario NO pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "error", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'error', detail: "El destinario NO pertenece a la dependencia ", life: 2500 });
         }
 
       }
@@ -1377,32 +1359,21 @@ export class AdecuacionesContentComponent implements OnInit {
   public valueChangeDestinatarios(proy: string): void {
     if (proy === "") {
       this.cargo = ""
+      this.dep_dir = "";
       return;
     }
     const contactData = this.Destinatario.find((c) =>
-      c.destinatario.toLowerCase().includes(proy.toLocaleLowerCase())
+      c.destinatario?.toLowerCase().includes(proy.toLocaleLowerCase())
     );
     if (contactData) {
       this.cargo = contactData.cargo;
       this.dep_dir = contactData.Doe
       if (this.dep !== "") {
         if (this.dep_dir === this.siglas || this.DoE_dir === this.dep_dir) {
-          this.notificationService.show({
-            content: "El destinario pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "success", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'success', detail: "El destinario pertenece a la dependencia ", life: 2500 });
         }
         else {
-          this.notificationService.show({
-            content: "El destinario NO pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "error", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'error', detail: "El destinario NO pertenece a la dependencia ", life: 2500 });
         }
       }
       else {
@@ -1419,32 +1390,21 @@ export class AdecuacionesContentComponent implements OnInit {
   public valueChangeDestinatarios_R(proy: string): void {
     if (proy === "") {
       this.cargo_r = ""
+       this.dep_dir_r = "";
       return;
     }
     const contactData = this.Destinatario_r.find((c) =>
-      c.destinatario.toLowerCase().includes(proy.toLocaleLowerCase())
+      c.destinatario?.toLowerCase().includes(proy.toLocaleLowerCase())
     );
     if (contactData) {
       this.cargo_r = contactData.cargo;
       this.dep_dir_r = contactData.Doe
       if (this.dep_r !== "") {
         if (this.dep_dir_r === this.siglas_r || this.DoE_dir_r === this.dep_dir_r) {
-          this.notificationService.show({
-            content: "El destinario pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "success", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'success', detail: "El destinario pertenece a la dependencia ", life: 2500 });
         }
         else {
-          this.notificationService.show({
-            content: "El destinario NO pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "error", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'error', detail: "El destinario NO pertenece a la dependencia ", life: 2500 });
         }
       }
       else {
@@ -1477,13 +1437,7 @@ export class AdecuacionesContentComponent implements OnInit {
       }
       else {
         this.dep = dependenciasValidas[0];
-        this.notificationService.show({
-          content: "Correcto: las dependencias coinciden",
-          hideAfter: 2500,
-          animation: { type: "slide", duration: 2500 },
-          type: { style: "success", icon: true },
-          position: { horizontal: "center", vertical: "top" },
-        });
+        this.notificationService.add({ key: 'center', severity: 'success', detail: "Correcto: las dependencias coinciden", life: 2500 });
         console.log("Dependencia seleccionada:", this.dep);
       }
     }
@@ -1505,13 +1459,7 @@ export class AdecuacionesContentComponent implements OnInit {
       }
       else {
         this.dep_r = dependenciasValidas[0];
-        this.notificationService.show({
-          content: "Correcto: las dependencias coinciden",
-          hideAfter: 2500,
-          animation: { type: "slide", duration: 2500 },
-          type: { style: "success", icon: true },
-          position: { horizontal: "center", vertical: "top" },
-        });
+        this.notificationService.add({ key: 'center', severity: 'success', detail: "Correcto: las dependencias coinciden", life: 2500 });
         console.log("Dependencia seleccionada:", this.dep_r);
       }
     }
@@ -1540,23 +1488,11 @@ export class AdecuacionesContentComponent implements OnInit {
       }
       if (this.dep_dir !== "") {
         if (this.dep_dir === this.siglas || this.DoE_dir === this.dep_dir) {
-          this.notificationService.show({
-            content: "El destinario pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "fade", duration: 2500 },
-            type: { style: "success", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'success', detail: "El destinario pertenece a la dependencia ", life: 2500 });
         }
         else {
           console.log("No Coinciden");
-          this.notificationService.show({
-            content: "El destinario NO pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "error", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'error', detail: "El destinario NO pertenece a la dependencia ", life: 2500 });
         }
       }
       else {
@@ -1590,22 +1526,10 @@ export class AdecuacionesContentComponent implements OnInit {
       }
       if (this.dep_dir_r !== "") {
         if (this.dep_dir_r === this.siglas_r) {
-          this.notificationService.show({
-            content: "El destinario pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "success", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'success', detail: "El destinario pertenece a la dependencia ", life: 2500 });
         }
         else {
-          this.notificationService.show({
-            content: "El destinario NO pertenece a la dependencia ",
-            hideAfter: 2500,
-            animation: { type: "slide", duration: 2500 },
-            type: { style: "error", icon: true },
-            position: { horizontal: "right", vertical: "top" },
-          });
+          this.notificationService.add({ key: 'right', severity: 'error', detail: "El destinario NO pertenece a la dependencia ", life: 2500 });
         }
       }
       else {

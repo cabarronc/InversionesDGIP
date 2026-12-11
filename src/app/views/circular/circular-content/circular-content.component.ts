@@ -1,34 +1,9 @@
 import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { finalize } from 'rxjs/operators';
- import { firstValueFrom } from 'rxjs';
-
-import { NavBarComponent } from "../../nav-bar/nav-bar.component";
+import { firstValueFrom } from 'rxjs';
 import { ApiService } from '../../../services/api.service';
-import { fileWordIcon, imageIcon, menuIcon, SVGIcon, copyIcon, fileExcelIcon, downloadIcon, aggregateFieldsIcon, chartDoughnutIcon } from '@progress/kendo-svg-icons';
-import { KENDO_BUTTONS } from '@progress/kendo-angular-buttons';
-import { KENDO_INDICATORS } from '@progress/kendo-angular-indicators';
-import { KENDO_FLOATINGLABEL } from "@progress/kendo-angular-label";
-import { KENDO_LABEL } from '@progress/kendo-angular-label';
-import { KENDO_INPUTS } from "@progress/kendo-angular-inputs";
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { KENDO_DATEINPUTS } from "@progress/kendo-angular-dateinputs";
-import { DateInputsModule } from "@progress/kendo-angular-dateinputs"
-import { IntlModule } from "@progress/kendo-angular-intl";
-import { LabelModule } from "@progress/kendo-angular-label";
-import { FormFieldModule } from "@progress/kendo-angular-inputs";
-import { ButtonsModule } from "@progress/kendo-angular-buttons";
-import { IconsModule } from "@progress/kendo-angular-icons";
-import { LayoutModule } from "@progress/kendo-angular-layout";
-import { WindowModule } from "@progress/kendo-angular-dialog";
-import { KENDO_GRID, ExcelModule, GridDataResult, DataStateChangeEvent, ColumnMenuSettings } from "@progress/kendo-angular-grid";
-import {
-  KENDO_NOTIFICATION,
-  NotificationService,
-} from "@progress/kendo-angular-notification";
-import { KENDO_PROGRESSBARS } from '@progress/kendo-angular-progressbar';
 import { FileService } from '../../../services/file.service';
-import { KENDO_DROPDOWNS } from '@progress/kendo-angular-dropdowns';
 import { environment } from '../../../../environments/environment';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ComparacionArchivosService } from '../../../services/comparacion-archivos.service';
@@ -37,9 +12,7 @@ import { ResultsComponent } from "../../results/results.component";
 import { ResultsSustitucionesComponent } from "../../results-sustituciones/results-sustituciones.component";
 import { ResultsSustitucionesKeyComponent } from "../../results-sustituciones-key/results-sustituciones-key.component";
 import { JsonPipe } from '@angular/common';
-
-
-
+// Libreraias de PrimeNG
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { DatePickerModule } from 'primeng/datepicker';
@@ -57,17 +30,13 @@ import { PanelModule } from 'primeng/panel';
 import { ToastModule } from 'primeng/toast';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
+import { OverlayBadgeModule } from 'primeng/overlaybadge';
 
 @Component({
   selector: 'app-circular-content',
-  imports: [KENDO_BUTTONS, KENDO_INDICATORS, ButtonsModule, DateInputsModule, IntlModule, LabelModule, FormFieldModule, IconsModule,
-    KENDO_FLOATINGLABEL, KENDO_LABEL, KENDO_INPUTS, ReactiveFormsModule, KENDO_DATEINPUTS, KENDO_NOTIFICATION, LayoutModule, KENDO_PROGRESSBARS,ToastModule,
-    WindowModule, FormsModule, KENDO_GRID, KENDO_DROPDOWNS, ComparacionArchivosComponent, ResultsComponent, ResultsSustitucionesComponent, ResultsSustitucionesKeyComponent,
-    InputTextModule,
-    ButtonModule,
-    DatePickerModule, TableModule,SelectModule,PanelModule,IconFieldModule,InputIconModule,
-    ProgressBarModule, TagModule, MessageModule,PickListModule,
-    ProgressSpinnerModule, DividerModule, CardModule
+  imports: [ ReactiveFormsModule,ToastModule,FormsModule,  ComparacionArchivosComponent, ResultsComponent, ResultsSustitucionesComponent, ResultsSustitucionesKeyComponent,
+    InputTextModule,ButtonModule,OverlayBadgeModule,DatePickerModule, TableModule,SelectModule,PanelModule,IconFieldModule,InputIconModule,
+    ProgressBarModule, TagModule, MessageModule,PickListModule,ProgressSpinnerModule, DividerModule, CardModule
   ],
   encapsulation: ViewEncapsulation.None,
   templateUrl: './circular-content.component.html',
@@ -103,13 +72,6 @@ export class CircularContentComponent implements OnInit {
   public isProgramacion = false;
   public isSeguimiento = false;
   public isSAP = false;
-  public wordIcon: SVGIcon = fileWordIcon;
-  public menuSvg: SVGIcon = menuIcon;
-  public copyIcon: SVGIcon = copyIcon
-  public fileExcelIcon: SVGIcon = fileExcelIcon
-  public downloadIcon: SVGIcon = downloadIcon
-  public aggregateFieldsIcon: SVGIcon = aggregateFieldsIcon
-  public chartDoughnutIcon: SVGIcon = chartDoughnutIcon
   public form: FormGroup;
   interval: any;
   @Input() selectedItem: string | undefined;
@@ -121,13 +83,7 @@ export class CircularContentComponent implements OnInit {
   public filesSEDSeguimiento: any[] = [];
   public filesSEDProgramacion: any[] = [];
   public filesSAP: any[] = [];
-  public menuSettings: ColumnMenuSettings = {
-    lock: true,
-    stick: true,
-    setColumnPosition: { expanded: true },
-    autoSizeColumn: true,
-    autoSizeAllColumns: true,
-  };
+
   comparisonResult: any = null;
   isComparing = false;
   currentYear = new Date().getFullYear();

@@ -183,7 +183,7 @@
                     <span class="p-panel-subtitle">Ver Respaldos</span>
                 </ng-template>
                 <p-table [value]="backups" [loading]="isLoading" [paginator]="true" [rows]="10"
-                    styleClass="p-datatable-sm" size="small" responsiveLayout="scroll" showGridlines
+                    styleClass="p-datatable-sm backups-table" size="small" responsiveLayout="scroll" showGridlines
                     [tableStyle]="{ 'min-width': '50rem' }" stripedRows [tableStyle]="{ 'min-width': '50rem' }">
                     <ng-template #header>
                         <tr>
@@ -217,7 +217,7 @@
         <!-- ========================================= -->
         <!------------- GENERADOR REPORTE COSAINCEG                 -->
         <!-- ========================================= -->
-        <p-tabs value="tab_consainceg" [selectOnFocus]="true">
+        <p-tabs value="tab_consainceg" class="custom-tabs" [selectOnFocus]="true">
             <p-tablist>
                 <p-tab value="tab_consainceg">REPORTES COSAINCEG</p-tab>
                 <p-tab value="tab_datos_abiertos">REPORTES DATOS ABIERTOS</p-tab>
@@ -288,9 +288,9 @@
                             <div class="row mt-2 mb-3">
                                 <p-table [value]="FilesCosainceg" [paginator]="true" [rows]="5" [sortMode]="'single'"
                                     [globalFilterFields]="['name', 'size', 'creation_time', 'modification_time']"
-                                    [resizableColumns]="true" [scrollable]="true" styleClass="p-datatable-sm" #dt
+                                    [resizableColumns]="true" [scrollable]="false" styleClass="p-datatable-sm" #dt
                                     stripedRows [tableStyle]="{ 'min-width': '50rem' }" showGridlines
-                                    [tableStyle]="{ 'min-width': '50rem' }">
+                                    [tableStyle]="{ 'min-width': '50rem' }" styleClass="p-datatable-sm backups-table">
                                     <ng-template pTemplate="caption">
                                         <div class="flex justify-content-end">
                                             <p-iconField iconPosition="left">
@@ -562,7 +562,7 @@
         <ng-template #tablaConsulta let-filas let-columnas="columnas" let-archivos="archivos">
             <p-table [value]="filas ?? []" [columns]="columnas" [paginator]="true" [rows]="5" [resizableColumns]="true"
                 columnResizeMode="expand" size="small" showGridlines [tableStyle]="{ 'min-width': '50rem' }" stripedRows
-                [tableStyle]="{ 'min-width': '50rem' }">
+                [tableStyle]="{ 'min-width': '50rem' }" styleClass="p-datatable-sm backups-table">
                 <ng-template #header let-cols>
                     <tr>
                         @for (col of cols; track col.field) {
@@ -816,7 +816,7 @@
     ];
 
     <p-table [value]="info" [paginator]="true" [rows]="5" size="small" [resizableColumns]="true"
-        columnResizeMode="expand" [tableStyle]="{ 'min-width': '1210px' }">
+        columnResizeMode="expand" [tableStyle]="{ 'min-width': '1210px' }" styleClass="p-datatable-sm backups-table">
         <ng-template #header>
             <tr>
                 @for (col of columnas; track col.field) {
@@ -852,80 +852,6 @@
 
 
 </p-card>
-<!-- <div class="container-fluid mt-4">
-
-    <div class="page">
-        <div class="content">
-            <div class="col-12 mt-3">
-                <div class="row">
-                    <div class="col-md-2 mb-3">
-                        <p class="titulo mt-3 mb-2 ms-3">1. Generar Carpetas </p>
-                        <kendo-splitbutton (buttonClick)="DescargarExcel()" size="medium" [data]="dataCascaron"
-                            [svgIcon]="fileReportIcon" class="button1" rounded="medium" themeColor="primary"
-                            [disabled]="EjecutandoInversion">
-                            Generar Cascaron
-                        </kendo-splitbutton>
-                        <span class="ps-2">
-                            @if (cascaron) {
-                            <kendo-loader type="infinite-spinner" themeColor="info" size="medium">
-                            </kendo-loader>
-                            }
-                        </span>
-                    </div>
-                    <div class="col-md-3 mb-3">
-                        <p class="titulo mt-3 mb-2 ms-3">2. Hoja de Trabajo</p>
-                        <kendo-splitbutton (buttonClick)="DescargarExcel()" size="medium"
-                            [data]="dataExcelInversionHojaTrabajo" [svgIcon]="fileReportIcon" class="button1"
-                            rounded="medium" themeColor="primary" [disabled]="EjecutandoInversion">
-                            Generar Hojas de Trabajo Inversión
-                        </kendo-splitbutton>
-                        <span class="ps-2">
-                            @if (isInversionGeneralD) {
-                            <kendo-loader type="infinite-spinner" themeColor="info" size="medium">
-                            </kendo-loader>
-                            }
-                        </span>
-                    </div>
-                    <div class="col-md-3 mb-3">
-
-                        <p class="titulo mt-3 mb-2 ms-3">3. Reporte </p>
-                        <kendo-splitbutton (buttonClick)="DescargarExcel()" size="medium"
-                            [data]="dataExcelInversionentregables" [svgIcon]="fileZipIcon" rounded="medium"
-                            class="button1" themeColor="primary" [disabled]="EjecutandoInversion">
-                            Generar Reporte Inversión Entregables
-                        </kendo-splitbutton>
-
-                        <span class="ps-2">
-                            @if (generandoReporteD) {
-                            <kendo-loader type="infinite-spinner" themeColor="info" size="medium">
-                            </kendo-loader>
-                            }
-                        </span>
-                    </div>
-                    <div class="col-md-3 mb-3">
-
-                        <p class="titulo mt-3 mb-2 ms-3">4. Enviar Reporte </p>
-                        <kendo-splitbutton (buttonClick)="DescargarExcel()" size="medium"
-                            [data]="dataExcelInversionesCopias" [svgIcon]="copyIcon" rounded="medium" class="button1"
-                            themeColor="tertiary" fillMode="solid" [disabled]="EjecutandoInversion">
-                            Copiar Archivos
-                        </kendo-splitbutton>
-
-                        <span class="ps-2">
-                            @if (isCoping) {
-                            <kendo-loader type="infinite-spinner" themeColor="info" size="medium">
-                            </kendo-loader>
-                            }
-                        </span>
-                    </div>
-
-
-                </div>
-
-            </div>
-        </div>
-    </div>
-</div> -->
 }
 @if (selectedItem === 'PPI' && canViewPPI) {
 <p-card styleClass="cuenta-card">
@@ -980,7 +906,7 @@
             </div>
             <div class="card-body p-0">
                 <p-table #tablaFondos [value]="info2" [paginator]="true" [rows]="25" [resizableColumns]="true"
-                    columnResizeMode="expand" size="small" [tableStyle]="{ 'min-width': '910px' }">
+                    columnResizeMode="expand" size="small" [tableStyle]="{ 'min-width': '910px' }" styleClass="p-datatable-sm backups-table">
                     <ng-template #caption>
                         <p-button label="Exportar a Excel" icon="pi pi-file-excel" severity="success" size="small"
                             (onClick)="exportarFondosExcel(tablaFondos.filteredValue ?? info2)" />
@@ -1080,36 +1006,5 @@
 selectedItem === 'PPI') || (!canViewAvance &&
 selectedItem === 'AvanceFinanciero')) {
 
-<div>
-    <div class="max-w-md w-full space-y-8">
-        <div class="text-center">
-            <div class="mx-auto h-3 w-3 flex items-center justify-center rounded-full">
-                <svg class="alert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <!-- Línea vertical del signo de exclamación -->
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 9v2" />
-                    <!-- Puntito del signo de exclamación -->
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 15h.01" />
-                    <!-- Triángulo de alerta -->
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
-                        d="M5.062 20h13.876c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.33 17.5c-.77.833.192 2.5 1.732 2.5z" />
-                </svg>
-
-
-
-            </div>
-            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
-                Acceso Denegado
-            </h2>
-            <p class="mt-2">
-                No tienes permisos para acceder a esta sección
-            </p>
-            <div class="mt-6">
-                <button kendoButton themeColor="info" (click)="goBack()">
-                    Volver a la Pagina Principal
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
 
 }

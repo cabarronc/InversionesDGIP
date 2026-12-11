@@ -1,0 +1,183 @@
+
+.fab-global {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.3);
+  }
+
+  i {
+    font-size: 1.5rem;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+}
+/* Contenedor principal del diálogo */
+.dialogo-centro-datos {
+  overflow: visible !important;
+}
+
+/* Encabezado del diálogo */
+.dialogo-centro-datos .p-dialog-header {
+  position: relative !important;
+  z-index: 10001 !important;
+  flex-shrink: 0;
+  min-height: 55px;
+}
+
+/* Controles de maximizar y cerrar */
+.dialogo-centro-datos .p-dialog-header-icons {
+  display: flex !important;
+  align-items: center;
+  position: relative !important;
+  z-index: 10002 !important;
+  flex-shrink: 0;
+}
+
+/* Botón cerrar */
+.dialogo-centro-datos .p-dialog-header-close {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Botón maximizar */
+.dialogo-centro-datos .p-dialog-header-maximize {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Cuando el diálogo está maximizado */
+.dialogo-centro-datos.p-dialog-maximized {
+  overflow: visible !important;
+}
+
+/* Contenido con desplazamiento independiente */
+.dialogo-centro-datos .p-dialog-content {
+  overflow: auto !important;
+}
+
+
+
+/* Fondo que cubre la aplicación */
+.p-dialog-mask {
+  background: rgba(20, 30, 50, 0.18) !important;
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+}
+
+/* Ventana principal */
+.dialogo-centro-datos {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  border-radius: 22px !important;
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(255, 255, 255, 0.45) inset !important;
+
+  overflow: hidden !important;
+}
+
+/* Encabezado */
+.dialogo-centro-datos .p-dialog-header {
+  background: rgba(255, 255, 255, 0.35) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 18px 22px;
+}
+
+/* Título */
+.dialogo-centro-datos .p-dialog-title {
+  color: #26364d;
+  font-weight: 600;
+}
+
+/* Contenido */
+.dialogo-centro-datos .p-dialog-content {
+  background: rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Botones superiores */
+.dialogo-centro-datos .p-dialog-header-icon {
+  border-radius: 50% !important;
+  transition: all 0.25s ease;
+}
+
+.dialogo-centro-datos .p-dialog-header-icon:hover {
+  background: rgba(100, 130, 180, 0.18) !important;
+  transform: scale(1.08);
+}
+
+/* Maximizado */
+.dialogo-centro-datos.p-dialog-maximized {
+  border-radius: 0 !important;
+}
+
+/* Fondo exterior */
+.p-dialog-mask {
+    background: rgba(15, 25, 45, 0.20) !important;
+    backdrop-filter: blur(10px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
+}
+
+/* Ventana del diálogo */
+.p-dialog.dialogo-centro-datos {
+    background: rgba(255, 255, 255, 0.55) !important;
+    backdrop-filter: blur(30px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border-radius: 22px !important;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15) !important;
+    overflow: hidden !important;
+}
+
+/* Cabecera */
+.p-dialog.dialogo-centro-datos .p-dialog-header {
+    background: rgba(255, 255, 255, 0.30) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.5) !important;
+}
+
+/* Área de contenido */
+.p-dialog.dialogo-centro-datos .p-dialog-content {
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: #26364d;
+}
+
+/* Elemento raíz del componente Angular */
+.p-dialog.dialogo-centro-datos app-claude {
+    display: block;
+    background: transparent !important;
+}
+
+/* Maximizado */
+.p-dialog.dialogo-centro-datos.p-dialog-maximized {
+    border-radius: 0 !important;
+}

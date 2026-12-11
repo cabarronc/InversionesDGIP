@@ -4,6 +4,7 @@ import { PasswordModule } from 'primeng/password';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { ToastModule } from 'primeng/toast';
+import { CardModule } from 'primeng/card';
 import { MessageService } from 'primeng/api';
 import { Component, Input, OnInit } from '@angular/core';
 import { User, Role, Permission } from '../../../services/auth.service'
@@ -19,7 +20,7 @@ import { environment } from '../../../../environments/environment';
 @Component({
     selector: 'app-user-management',
     imports: [CommonModule, FormsModule, ReactiveFormsModule, TableModule, ButtonModule, PasswordModule, 
-      DialogModule, InputTextModule, ToastModule, AvatarUploadComponent,ToggleSwitchModule,CheckboxModule],
+      DialogModule, InputTextModule, ToastModule, AvatarUploadComponent,ToggleSwitchModule,CheckboxModule,CardModule],
     providers: [MessageService],
     templateUrl: './user-management.component.html',
     styleUrl: './user-management.component.scss'

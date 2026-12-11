@@ -121,79 +121,6 @@
   align-items: center; /* centrado vertical */
   text-align: left;
 }
-::ng-deep .k-window-titlebar {
-  background-color: #4a90e2 !important; /* Tu color personalizado */
-  color: white !important;
-}
-.my-custom-window .k-window-titlebar {
-  background-color: #4a90e2; /* color personalizado */
-  color: #fff;
-}
-.my-custom-window .k-window-content {
-  background-color: #fff8f5;
-}
-
-
-.k-button.k-custom {
-  background-color: #4a90e2;
-  border-color: #4a90e2;
-  color: #fff;
-
-  &:hover {
-    background-color: #2e5683;
-  }
-}
-
-.k-button.k-descarga {
-  background-color: #D32F2F;;
-  border-color: #D32F2F;
-  color: #fff;
-
-  &:hover {
-    background-color: #a72626;
-  }
-}
-
-.k-button.k-descarga-word {
-  background-color: #2B579A;;
-  border-color: #2B579A;
-  color: #fff;
-
-  &:hover {
-    background-color: #254a81;
-  }
-}
-
-
-.k-split-button.k-custom .k-button {
-  background-color: #4a90e2;
-  border-color: #4a90e2;
-  color: #fff;
-}
-
-.k-split-button.k-custom .k-button:hover {
-  background-color: #4a90e2;
-}
-/* SWITCH ENCENDIDO */
-.switch-on .k-switch-track {
-  background-color: #28a745 !important; /* Verde */
-  border-color: #ffffff !important;
-}
-
-/* SWITCH APAGADO */
-.switch-off .k-switch-track {
-  background-color: #fa0101 !important; /* Gris claro */
-  border-color: #ffffff !important;
-}
-
-/* Color del círculo (thumb) */
-.switch-on .k-switch-thumb {
-  background-color: white !important;
-}
-
-.switch-off .k-switch-thumb {
-  background-color: rgb(255, 255, 255) !important;
-}
 
 /* =========================================================
    CONTENEDOR PRINCIPAL
@@ -571,4 +498,68 @@
   outline-offset: 2px;
 }
 
+/* Contenedor principal */
+.custom-tabs .p-tablist {
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 8px;
+}
 
+/* Indicador de pestaña activa */
+.custom-tabs .p-tablist-active-bar {
+    background: var(--p-surface-100) !important;
+    border: none !important;
+    border-radius: 8px !important;
+
+    height: calc(100% - 16px) !important;
+    top: 8px !important;
+
+    transition:
+        left 200ms ease,
+        width 200ms ease !important;
+
+    z-index: 0;
+}
+
+/* Contenedor de pestañas */
+.custom-tabs .p-tablist {
+    background: transparent !important;
+    border: none !important;
+    position: relative;
+}
+
+/* Indicador de pestaña activa */
+.custom-tabs .p-tablist-active-bar {
+    background: var(--p-surface-100) !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    height: calc(100% - 16px) !important;
+    top: 8px !important;
+    bottom: auto !important;
+    z-index: 0 !important;
+
+    transition: left 200ms ease, width 200ms ease !important;
+}
+
+/* Texto y pestañas */
+.custom-tabs .p-tab {
+    position: relative !important;
+    z-index: 1 !important;
+    color: var(--p-text-color) !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 12px 20px !important;
+}
+
+/* Pestaña seleccionada */
+.custom-tabs .p-tab.p-tab-active {
+    color: var(--p-primary-color) !important;
+    font-weight: 600 !important;
+}
+
+/* Hover */
+.custom-tabs .p-tab:not(.p-tab-active):hover {
+    color: var(--p-primary-color) !important;
+}

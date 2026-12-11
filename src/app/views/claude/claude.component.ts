@@ -1,238 +1,412 @@
+
 import { Component, OnInit } from '@angular/core';
-import { NavBarComponent } from "../nav-bar/nav-bar.component";
-import { LabelModule } from '@progress/kendo-angular-label';
-import { InputsModule } from '@progress/kendo-angular-inputs';
-import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
-import { KENDO_BUTTONS } from '@progress/kendo-angular-buttons';
-import { SVGIcon,fileExcelIcon } from '@progress/kendo-svg-icons';
-import { ClaudeService,QueryRequest,QueryResponse  } from '../../services/claude.service';
-import { ReactiveFormsModule } from '@angular/forms';
+
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
+
 import { CommonModule } from '@angular/common';
-import { DialogModule } from '@progress/kendo-angular-dialog';
-import { FloatingActionButtonModule } from '@progress/kendo-angular-buttons';
+
+import { ClaudeService, QueryRequest, QueryResponse }
+  from '../../services/claude.service';
+
+// PrimeNG
+import { ButtonModule } from 'primeng/button';
+import { AvatarModule } from 'primeng/avatar';
+import { TableModule } from 'primeng/table';
+import { TagModule } from 'primeng/tag';
+import { TextareaModule } from 'primeng/textarea';
+import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
-    selector: 'app-claude',
-    imports: [LabelModule, InputsModule, FormsModule, KENDO_BUTTONS, ReactiveFormsModule, CommonModule, DialogModule,
-        FloatingActionButtonModule],
-    templateUrl: './claude.component.html',
-    styleUrl: './claude.component.scss'
+  selector: 'app-claude',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+
+    ButtonModule,
+    AvatarModule,
+    TableModule,
+    TagModule,
+    TextareaModule,
+    TooltipModule
+  ],
+  templateUrl: './claude.component.html',
+  styleUrl: './claude.component.scss'
 })
 export class ClaudeComponent implements OnInit {
-naturalLanguage: string = '';
-consultaSQL: string = '';
-resultados: any[] = [];
-queryForm: FormGroup;
-loading = false;
-result: QueryResponse | null = null;
-error: string | null = null;
-respuesta:string=''
-Conteo:string="";
 
+  // ==========================================
+  // CLAUDE
+  // ==========================================
 
-naturalLanguage_ml: string = '';
-consultaSQL_ml: string = '';
-resultados_ml: any[] = [];
-queryForm_ml: FormGroup;
-loading_ml = false;
-result_ml: QueryResponse | null = null;
-error_ml: string | null = null;
-respuesta_ml:string=''
-Conteo_ml:string="";
-public fileExcelIcon: SVGIcon = fileExcelIcon;
-public image = "https://github.com/cabarronc/RecursosMultimedia/blob/main/inversiones.png?raw=true";
- ngOnInit(): void {
-    
-  }
-constructor(private claudeService: ClaudeService,private fb: FormBuilder) {
-  this.queryForm = this.fb.group({
+  naturalLanguage = '';
+  consultaSQL = '';
+  resultados: any[] = [];
+
+  queryForm!: FormGroup;
+
+  loading = false;
+
+  result: QueryResponse | null = null;
+  error: string | null = null;
+
+  respuesta = '';
+  Conteo = '';
+
+  // ==========================================
+  // PRESUPUESTATITO
+  // ==========================================
+
+  naturalLanguage_ml = '';
+  consultaSQL_ml = '';
+  resultados_ml: any[] = [];
+
+  queryForm_ml!: FormGroup;
+
+  loading_ml = false;
+
+  result_ml: QueryResponse | null = null;
+  error_ml: string | null = null;
+
+  respuesta_ml = '';
+  Conteo_ml = '';
+
+  // Imagen del agente
+  public image =
+    'https://github.com/cabarronc/RecursosMultimedia/blob/main/inversiones.png?raw=true';
+
+  constructor(
+    private claudeService: ClaudeService,
+    private fb: FormBuilder
+  ) {
+
+    // Formulario Claude
+    this.queryForm = this.fb.group({
       naturalLanguage: ['', [
-        Validators.required, 
+        Validators.required,
         Validators.minLength(10),
         Validators.maxLength(500)
       ]]
     });
 
+    // Formulario Presupuestalito
     this.queryForm_ml = this.fb.group({
       naturalLanguage_ml: ['', [
-        Validators.required, 
+        Validators.required,
         Validators.minLength(10),
         Validators.maxLength(500)
       ]]
     });
-  
-}
- onSubmit(): void {
+
+  }
+
+  ngOnInit(): void {}
+
+  // ==========================================
+  // ENVÍO DE CONSULTAS
+  // ==========================================
+
+  onSubmit(): void {
+
+    if (this.loading) return;
+
     if (this.queryForm.valid) {
       this.executeQuery();
     } else {
       this.markFormGroupTouched();
     }
+
   }
 
-   onSubmit_ml(): void {
+  onSubmit_ml(): void {
+
+    if (this.loading_ml) return;
+
     if (this.queryForm_ml.valid) {
       this.executeQuery_ml();
     } else {
       this.markFormGroupTouched_ml();
     }
+
   }
-private executeQuery(): void {
+
+  // ==========================================
+  // EJECUTAR CONSULTA CLAUDE
+  // ==========================================
+
+  private executeQuery(): void {
+
     this.loading = true;
     this.result = null;
     this.error = null;
 
     const request: QueryRequest = {
-      naturalLanguage: this.queryForm.get('naturalLanguage')?.value.trim(),
+      naturalLanguage: this.queryForm
+        .get('naturalLanguage')?.value.trim()
     };
 
-    console.log('Enviando consulta:', request);
+    console.log('Enviando consulta Claude:', request);
 
     this.claudeService.translateAndQuery(request).subscribe({
+
       next: (response) => {
-        console.log('Respuesta recibida:', response);
+
+        console.log('Respuesta Claude:', response);
+
         this.result = response;
         this.loading = false;
-        this.respuesta = response.message
-        console.log( this.respuesta )
-         console.log(this.hasResults)
-        console.log(!!this.hasError)
-       
 
-        // Si hay archivo Excel, preguntar si desea descargarlo
-        if (response.success && response.excelFile && response.fileName) {
+        this.respuesta = response.message;
+
+        // Descarga opcional de Excel
+        if (
+          response.success &&
+          response.excelFile &&
+          response.fileName
+        ) {
+
           setTimeout(() => {
+
             const download = confirm(
               `Se generaron ${response.recordCount} resultados en un archivo Excel. ¿Desea descargarlo ahora?`
             );
+
             if (download) {
               this.downloadExcel();
             }
+
           }, 3000);
+
         }
+
       },
+
       error: (error) => {
-        console.error('Error en consulta:', error);
-        this.error = typeof error === 'string' ? error : 'Error procesando la consulta';
+
+        console.error('Error en consulta Claude:', error);
+
+        this.error = typeof error === 'string'
+          ? error
+          : 'Error procesando la consulta';
+
         this.loading = false;
+
       }
+
     });
+
   }
 
+  // ==========================================
+  // EJECUTAR CONSULTA PRESUPUESTATITO
+  // ==========================================
+
   private executeQuery_ml(): void {
+
     this.loading_ml = true;
     this.result_ml = null;
     this.error_ml = null;
 
     const request: QueryRequest = {
-      naturalLanguage: this.queryForm_ml.get('naturalLanguage_ml')?.value.trim(),
+      naturalLanguage: this.queryForm_ml
+        .get('naturalLanguage_ml')?.value.trim()
     };
 
-    console.log('Enviando consulta:', request);
+    console.log('Enviando consulta Presupuestalito:', request);
 
     this.claudeService.modeloLocal(request).subscribe({
+
       next: (response) => {
-        console.log('Respuesta recibida:', response);
+
+        console.log('Respuesta Presupuestalito:', response);
+
         this.result_ml = response;
         this.loading_ml = false;
-        this.respuesta_ml = response.message
-        console.log( this.respuesta_ml )
-        console.log(this.hasResults_ml)
-        console.log(!!this.hasError_ml)
-       
 
-        // Si hay archivo Excel, preguntar si desea descargarlo
-        if (response.success && response.excelFile && response.fileName) {
+        this.respuesta_ml = response.message;
+
+        // Descarga opcional de Excel
+        if (
+          response.success &&
+          response.excelFile &&
+          response.fileName
+        ) {
+
           setTimeout(() => {
+
             const download = confirm(
               `Se generaron ${response.recordCount} resultados en un archivo Excel. ¿Desea descargarlo ahora?`
             );
+
             if (download) {
-              this.downloadExcel();
+              this.downloadExcel_ml();
             }
+
           }, 3000);
+
         }
+
       },
+
       error: (error) => {
-        console.error('Error en consulta:', error);
-        this.error_ml = typeof error === 'string' ? error : 'Error procesando la consulta';
+
+        console.error('Error en consulta Presupuestalito:', error);
+
+        this.error_ml = typeof error === 'string'
+          ? error
+          : 'Error procesando la consulta';
+
         this.loading_ml = false;
+
       }
+
     });
+
   }
 
-   clearForm(): void {
+  // ==========================================
+  // LIMPIAR FORMULARIOS
+  // ==========================================
+
+  clearForm(): void {
+
     this.queryForm.reset();
+
     this.result = null;
     this.error = null;
+    this.respuesta = '';
+
   }
 
-    clearForm_ml(): void {
+  clearForm_ml(): void {
+
     this.queryForm_ml.reset();
+
     this.result_ml = null;
     this.error_ml = null;
+    this.respuesta_ml = '';
+
   }
+
+  // ==========================================
+  // VALIDACIONES
+  // ==========================================
+
   private markFormGroupTouched(): void {
+
     Object.keys(this.queryForm.controls).forEach(key => {
-      const control = this.queryForm.get(key);
-      control?.markAsTouched();
+
+      this.queryForm.get(key)?.markAsTouched();
+
     });
+
   }
-    private markFormGroupTouched_ml(): void {
+
+  private markFormGroupTouched_ml(): void {
+
     Object.keys(this.queryForm_ml.controls).forEach(key => {
-      const control = this.queryForm_ml.get(key);
-      control?.markAsTouched();
+
+      this.queryForm_ml.get(key)?.markAsTouched();
+
     });
+
   }
- // Getters para el template
-  get naturalLanguageControl() { 
-    return this.queryForm.get('naturalLanguage'); 
+
+  get naturalLanguageControl() {
+    return this.queryForm.get('naturalLanguage');
   }
-   get isFormValid(): boolean {
+
+  get naturalLanguageControl_ml() {
+    return this.queryForm_ml.get('naturalLanguage_ml');
+  }
+
+  get isFormValid(): boolean {
     return this.queryForm.valid;
   }
+
+  get isFormValid_ml(): boolean {
+    return this.queryForm_ml.valid;
+  }
+
+  // ==========================================
+  // ESTADOS CLAUDE
+  // ==========================================
 
   get hasResults(): boolean {
     return this.result?.success === true;
   }
 
   get hasError(): boolean {
-    return this.result?.success === false;
+    return this.result?.success === false || !!this.error;
   }
 
   get resultMessage(): string {
     return this.result?.message || this.error || '';
   }
 
-  // Getters para el template 2
-  get naturalLanguageControl_ml() { 
-    return this.queryForm_ml.get('naturalLanguage_ml'); 
+  get resultColumns(): string[] {
+    return this.result?.data?.length
+      ? Object.keys(this.result.data[0])
+      : [];
   }
-   get isFormValid_ml(): boolean {
-    return this.queryForm_ml.valid;
-  }
+
+  // ==========================================
+  // ESTADOS PRESUPUESTATITO
+  // ==========================================
 
   get hasResults_ml(): boolean {
     return this.result_ml?.success === true;
   }
 
   get hasError_ml(): boolean {
-    return this.result_ml?.success === false;
+    return this.result_ml?.success === false || !!this.error_ml;
   }
 
   get resultMessage_ml(): string {
-    return this.result_ml?.message || this.error || '';
+    return this.result_ml?.message || this.error_ml || '';
   }
-  //Download
-   downloadExcel(): void {
+
+  get resultMlColumns(): string[] {
+    return this.result_ml?.data?.length
+      ? Object.keys(this.result_ml.data[0])
+      : [];
+  }
+
+  // ==========================================
+  // DESCARGAS EXCEL
+  // ==========================================
+
+  downloadExcel(): void {
+
     if (this.result?.excelFile && this.result?.fileName) {
-      this.claudeService.downloadExcelFile(this.result.excelFile, this.result.fileName);
+
+      this.claudeService.downloadExcelFile(
+        this.result.excelFile,
+        this.result.fileName
+      );
+
     }
+
   }
-    //Download
-   downloadExcel_ml(): void {
+
+  downloadExcel_ml(): void {
+
     if (this.result_ml?.excelFile && this.result_ml?.fileName) {
-      this.claudeService.downloadExcelFile(this.result_ml.excelFile, this.result_ml.fileName);
+
+      this.claudeService.downloadExcelFile(
+        this.result_ml.excelFile,
+        this.result_ml.fileName
+      );
+
     }
+
   }
+
 }
