@@ -81,7 +81,7 @@
                 </div>
                 <div class="boton-item">
                     <p class="titulo">3. Subir Catalogo Rubros</p>
-                    <p-fileupload #fileUpload mode="advanced" name="files" chooseLabel="Seleccionar archivo"
+                    <p-fileupload #fileUpload mode="advanced" name="files" chooseLabel="Seleccionar archivo" severity="info"
                         [url]="uploadSaveUrl" [auto]="true" size="small" (onUpload)="onUploadSuccess($event)"
                         (onError)="onUploadError($event)">
 
@@ -200,7 +200,7 @@
                             <td>{{ backup.fecha }}</td>
                             <td>{{ backup.size_kb }}</td>
                             <td>
-                                <p-button icon="pi pi-undo" label="Restaurar" severity="warn" size="small"
+                                <p-button icon="pi pi-undo" label="Restaurar" severity="warn" size="small" 
                                     [loading]="isRestoring" (onClick)="confirmarRestauracion(backup)" />
                             </td>
                         </tr>
@@ -358,7 +358,7 @@
                         <p></p>
 
                         @if (selectedPdf) {
-                        <p-dialog #pdfDialog [(visible)]="pdfModalVisible" [modal]="true" [draggable]="true"
+                        <p-dialog #pdfDialog [(visible)]="pdfModalVisible" [modal]="false" [draggable]="true"
                             [resizable]="true" [maximizable]="true" [closable]="true" appendTo="body"
                             [autoZIndex]="true" [baseZIndex]="20000" [style]="{
                             width: 'min(900px, 95vw)',
@@ -368,7 +368,7 @@
                             minHeight: '0',
                             padding: '0',
                             overflow: 'hidden'
-                            }" styleClass="pdf-dialog" styleClass="dialog-top-proyectos" (onHide)="closePdfModal()">
+                            }" styleClass="pdf-dialog" styleClass="dialog-top-proyectos" >
                             <ng-template pTemplate="header">
                                 <div class="pdf-dialog-custom-header">
                                     <span class="pdf-dialog-title">REPORTE: {{ nombre_archivo }}</span>
@@ -441,7 +441,7 @@
                             <div class="boton-item">
                                 <p class="titulo">3. Generar Reporte por Rubros</p>
                                 <div class="boton-con-spinner">
-                                    <p-splitbutton class="btn-rubros" label="Selecciona un trimestre"
+                                    <p-splitbutton class="btn-rubros" label="Selecciona un trimestre" 
                                         icon="pi pi-file-excel" severity="secondary" title="Agrupacion por Rubros"
                                         [model]="dataExcelRub" (onClick)="DescargarExcel()" [disabled]="isDisabled"
                                         size="small" />
@@ -530,7 +530,7 @@
         <div class="boton-item">
             <p class="titulo">3. Global Q</p>
 
-            <p-splitbutton styleClass="button-grid" label=" Generar Global Q" icon="pi pi-download"
+            <p-splitbutton styleClass="button-grid" label=" Generar Global Q" icon="pi pi-download" severity="success"
                 (onClick)="DescargarExcel()" size="small" title="Reporte excel Deuda" [model]="dataExcelDeudaG"
                 [disabled]="isDisabled_deuda" />
 
@@ -541,7 +541,7 @@
         <div class="boton-item">
             <p class="titulo">4. Dependencia Q</p>
 
-            <p-splitbutton styleClass="button-grid" label=" Generar Dependencia Q" icon="pi pi-download"
+            <p-splitbutton styleClass="button-grid" label=" Generar Dependencia Q" icon="pi pi-download" severity="success"
                 (onClick)="DescargarExcel()" size="small" title="Reporte excel Deuda" [model]="dataExcelDepDeuda"
                 [disabled]="isDisabled_deuda" />
 
@@ -617,12 +617,12 @@
         </ng-template>
 
         @if (!opened) {
-        <p-button size="small" label="🎯 Consultar Metas" (onClick)="open()" />
+        <p-button size="small" label="🎯 Consultar Metas" (onClick)="open()" severity="secondary" />
         }
 
         @if (opened) {
         <p-dialog header="🥇🥈🥉 Top 3 Proyectos" [visible]="opened" (visibleChange)="!$event && close()"
-            appendTo="body" [autoZIndex]="true" [baseZIndex]="20000" [modal]="true" [maximizable]="true"
+            appendTo="body" [autoZIndex]="true" [baseZIndex]="20000" [modal]="false" [maximizable]="true"
             [closable]="true" [closeOnEscape]="true" [draggable]="true" [resizable]="true" [style]="{
             width: 'min(900px, 95vw)',
             height: 'min(700px, 90dvh)'
@@ -642,7 +642,7 @@
 
                 <div class="consulta-metas__controles">
                     <div class="consulta-metas__selector">
-                        <p-splitbutton label="Trimestre" [model]="dataExcelDeudaMetas" size="small" [disabled]="isMetas"
+                        <p-splitbutton label="Trimestre" [model]="dataExcelDeudaMetas" size="small" [disabled]="isMetas" severity="info"
                             (onClick)="DescargarExcel()" appendTo="body" />
 
 
@@ -687,7 +687,7 @@
         @if (selectedPdf_2) {
         <p-dialog [header]="'📊 REPORTE: ' + nombre_archivo_2" [visible]="true"
             (visibleChange)="!$event && closePdfModal_2()" appendTo="body" [autoZIndex]="true" [baseZIndex]="20000"
-            [modal]="true" [maximizable]="true" [closable]="true" [closeOnEscape]="true" [draggable]="true"
+            [modal]="false" [maximizable]="true" [closable]="true" [closeOnEscape]="true" [draggable]="true"
             [resizable]="true" [style]="{
             width: 'min(900px, 95vw)',
             height: 'min(700px, 90dvh)'
@@ -752,7 +752,7 @@
             <p class="titulo">2. Hoja de Trabajo</p>
 
             <div class="boton-con-spinner">
-                <p-splitbutton class="btn-rubros" label="Selecciona el Trimestre" icon="pi pi-eye" severity="contrast"
+                <p-splitbutton class="btn-rubros" label="Selecciona el Trimestre" icon="pi pi-eye" severity="success"
                     title="Hoja de trabajo de los datos de inversión, si hay registros sin municipio se veran en una tabla"
                     [model]="dataExcelInversionHojaTrabajo" (onClick)="DescargarExcel()" size="small"
                     [disabled]="EjecutandoInversion" />
@@ -766,7 +766,7 @@
         <div class="boton-item">
             <p class="titulo">3. Reporte Inversi&oacute;n</p>
             <div class="boton-con-spinner">
-                <p-splitbutton class="btn-rubros" label="Selecciona el Trimestre" icon="pi pi-file" severity="contrast"
+                <p-splitbutton class="btn-rubros" label="Selecciona el Trimestre" icon="pi pi-file" severity="success"
                     [model]="dataExcelInversionentregables" (onClick)="DescargarExcel()"
                     [disabled]="EjecutandoInversion" size="small" title="Generar Reporte Inversion (Entregables)" />
                 @if (generandoReporteD) {
@@ -983,7 +983,7 @@
 
         <p-splitbutton styleClass="button-grid" label="Selecciona el mes" icon="pi pi-file-word"
             title="Genera archivo zip con pptx y excel" [model]="dataAvanceFinanciero" (onClick)="DescargarExcel()"
-            [disabled]="EjecutandoAvance" size="small" appendTo="body" />
+            [disabled]="EjecutandoAvance" size="small" appendTo="body" severity="success"/>
         @if (isAvance) {
         <p-progressspinner strokeWidth="4" [style]="{ width: '30px', height: '30px' }" />
         }

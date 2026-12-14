@@ -427,7 +427,7 @@
 
 .consulta-metas__encabezado p {
   margin: 0.35rem 0 0;
-  color: var(--metas-secundario);
+  color: var(--p-text-color);
   line-height: 1.5;
 }
 
@@ -438,9 +438,9 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--metas-borde);
+  border: 2px solid var(--p-text-muted-color);
   border-radius: 0.875rem;
-  background: var(--metas-fondo);
+  background: var(--p-background-color);
 }
 
 .consulta-metas__selector,
@@ -477,7 +477,7 @@
 
 .dialog-top-proyectos .p-dialog-header {
   background: #17365d;
-  color: #fff;
+  color: var(--p-text-color);
   border-radius: inherit;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
@@ -485,16 +485,16 @@
 
 .dialog-top-proyectos .p-dialog-header .p-dialog-title,
 .dialog-top-proyectos .p-dialog-header button {
-  color: #fff;
+  color: var(--p-text-color);
 }
 
 .dialog-top-proyectos .p-dialog-header button:hover {
   background: rgb(255 255 255 / 16%);
-  color: #fff;
+  color: var(--p-text-color);
 }
 
 .dialog-top-proyectos .p-dialog-header button:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--p-text-color);
   outline-offset: 2px;
 }
 
