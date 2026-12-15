@@ -274,8 +274,55 @@ body {
     border-color: var(--p-surface-border) !important;
 }
 
-.p-floatlabel{
-    color: var(--p-text-color);
+/* =========================================
+   FLOATLABEL - COLOR PERSONALIZADO
+========================================= */
+
+/* Label en estado normal */
+.p-floatlabel label {
+    color: #0c0c0c !important;
+    transition: color 0.2s ease;
+}
+
+/* Label cuando el input tiene el foco */
+.p-floatlabel:has(input:focus) label,
+.p-floatlabel:has(textarea:focus) label {
+    color: #2563eb !important;
+}
+
+/* Label cuando el input contiene texto */
+.p-floatlabel:has(input:not(:placeholder-shown)) label,
+.p-floatlabel:has(textarea:not(:placeholder-shown)) label {
+    color: #111111 !important;
+}
+
+/* Texto escrito dentro del input */
+.p-floatlabel input,
+.p-floatlabel textarea {
+    color: #030303 !important;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html.dark .p-floatlabel label {
+    color: #cbd5e1 !important;
+}
+
+html.dark .p-floatlabel:has(input:focus) label,
+html.dark .p-floatlabel:has(textarea:focus) label {
+    color: #93c5fd !important;
+}
+
+html.dark .p-floatlabel:has(input:not(:placeholder-shown)) label,
+html.dark .p-floatlabel:has(textarea:not(:placeholder-shown)) label {
+    color: #cbd5e1 !important;
+}
+
+html.dark .p-floatlabel input,
+html.dark .p-floatlabel textarea {
+    color: #e5eefc !important;
 }
 
 /* Menús */

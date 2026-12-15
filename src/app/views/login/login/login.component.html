@@ -13,7 +13,7 @@
           <h2 class="mt-2  space-y-12 font-extrabold text-gray-900">
             Iniciar Sesión
           </h2>
-          <p class="mt-2 text-sm space-y-12  text-gray-800">
+          <p class="mt-2 mb-2 text-sm space-y-12  text-gray-800">
             Accede a tu cuenta para continuar
           </p>
           <form class="mt-4 space-y-6" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
@@ -21,8 +21,9 @@
               
                <p-floatlabel variant="over">
                                     <p-iconfield>
-                                        <p-inputicon class="pi pi-inbox" />
+                                        
               <input pInputText id="email" type="email" formControlName="email"  fluid pSize="small"  />
+              <p-inputicon class="pi pi-user" />
                                     </p-iconfield>
                                      <label for="email">Correo electrónico</label>
              
@@ -33,14 +34,18 @@
               </p-message>
             </div>
 
-            <div>
-              <label for="password">Contraseña</label>
-
+            <div class="mt-4 space-y-6">
+              
+              <p-floatlabel variant="over">
+                                   
+                                        
               <p-iconfield>
                 <input pInputText id="password" [type]="passInputType" formControlName="password"
                   placeholder="Ingresa tu contraseña" fluid pSize="small"/>
                 <p-inputicon [styleClass]="eyeIcon" style="cursor: pointer;" (click)="togglePassVisibility()" />
               </p-iconfield>
+              <label for="password">Contraseña</label>
+              </p-floatlabel>
 
               <p-message *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
                 severity="error" variant="simple" size="small">
