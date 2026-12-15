@@ -4,1436 +4,1424 @@
 @if (selectedItem === 'Ampliaciones') {
 
 <div id="Ampliaciones">
-    <div class="container">
-        <p-card class="tarjeta-ajuste" header="Ampliaciones">
-            <div class="opciones-ajuste">
-                <div class="row mt-2">
-                    @if(cheked){
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>Autorizaciones
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Ajuste es correcto y sera remitido a la DGP"></i>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    }
-                    @else{
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>Improcedencias
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Ajuste es incorrecto y sera remitido a la Dependencia Solicitante"></i>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    }
-                    <div class="col-6 d-flex justify-content-center">
-
-                        <p-toggleswitch ariaLabel="Autorizaciones o improcedencias" [(ngModel)]="cheked"
-                            [ngClass]="{ 'switch-on': cheked, 'switch-off': !cheked }"
-                            (onChange)="onChangeProcedencias($event.checked)" />
+<div class="cuenta-page">
+    <p-card class="tarjeta-ajuste" header="Ampliaciones">
+        <div class="opciones-ajuste">
+            <div class="row mt-2">
+                @if(cheked){
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>Autorizaciones
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Ajuste es correcto y sera remitido a la DGP"></i>
+                            </span>
+                        </label>
                     </div>
                 </div>
-
-                <div class="row mt-2">
-                    @if(cheked2){
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>Q Existente
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Proyecto existe en catalogo y solo debe hacer una busqueda"></i>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    }
-                    @else{
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>Q Nuevo
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Proyecto No existe en el catalogo, debe ser ingresado manualmente"></i>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    }
-                    <div class="col-6 d-flex justify-content-center">
-
-                        <p-toggleswitch ariaLabel="Proyecto existente o nuevo" [(ngModel)]="cheked2"
-                            [ngClass]="{ 'switch-on': cheked2, 'switch-off': !cheked2 }"
-                            (onChange)="onChangeProyectosNuevos($event.checked)" />
+                }
+                @else{
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>Improcedencias
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Ajuste es incorrecto y sera remitido a la Dependencia Solicitante"></i>
+                            </span>
+                        </label>
                     </div>
                 </div>
+                }
+                <div class="col-6 d-flex justify-content-center">
 
-                <div class="row mt-2">
-                    @if(!cheked3){
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>1 Proyecto
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Ajuste cuenta con un Proyecto"></i>
-                                </span>
-                            </label>
+                    <p-toggleswitch ariaLabel="Autorizaciones o improcedencias" [(ngModel)]="cheked"
+                        [ngClass]="{ 'switch-on': cheked, 'switch-off': !cheked }"
+                        (onChange)="onChangeProcedencias($event.checked)" />
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                @if(cheked2){
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>Q Existente
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Proyecto existe en catalogo y solo debe hacer una busqueda"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                }
+                @else{
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>Q Nuevo
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Proyecto No existe en el catalogo, debe ser ingresado manualmente"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                }
+                <div class="col-6 d-flex justify-content-center">
+
+                    <p-toggleswitch ariaLabel="Proyecto existente o nuevo" [(ngModel)]="cheked2"
+                        [ngClass]="{ 'switch-on': cheked2, 'switch-off': !cheked2 }"
+                        (onChange)="onChangeProyectosNuevos($event.checked)" />
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                @if(!cheked3){
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>1 Proyecto
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Ajuste cuenta con un Proyecto"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                }
+                @else{
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>+ 1 Proyectos
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Ajuste cuenta con mas de un proyecto afectado"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                }
+                <div class="col-6 d-flex justify-content-center">
+                    <p-toggleswitch ariaLabel="Uno o varios proyectos" [(ngModel)]="cheked3"
+                        [ngClass]="{ 'switch-on': cheked3, 'switch-off': !cheked3 }"
+                        (onChange)="onChangeProyectosMas($event.checked)" />
+                </div>
+            </div>
+
+        </div>
+        <form [formGroup]="form">
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-4">
+                    @let control_numero_circular = form.get('numero_circular');
+                    @let error_numero_circular = control_numero_circular?.invalid && (control_numero_circular?.dirty
+                    || control_numero_circular?.touched);
+                    <div class="dato-validado" [class.con-error]="error_numero_circular">
+                        <!-- <label for="numero_circular">Número de circular</label> -->
+                        <div class="control-validado"><p-floatlabel variant="on"><p-iconfield>
+                                    <p-inputicon class="pi pi-hashtag" />
+                                    <input id="numero_circular" pInputText formControlName="numero_circular" required
+                                        pSize="small" [attr.aria-invalid]="!!error_numero_circular"
+                                        [attr.aria-describedby]="error_numero_circular ? 'numero_circular-error' : 'numero_circular-ayuda'" />
+                                    <!-- Icono para limpiar -->
+                                    <p-inputicon class="pi pi-times cursor-pointer"
+                                        (click)="control_numero_circular?.setValue('')"
+                                        (keydown.enter)="control_numero_circular?.setValue('')"
+                                        (keydown.space)="control_numero_circular?.setValue('')" tabindex="0"
+                                        role="button" aria-label="Limpiar número de circular" />
+                                </p-iconfield>
+                                <label for="numero_circular">Número de circular</label>
+                            </p-floatlabel>
+
+                        </div>
+                        @if (error_numero_circular) {
+                        <small id="numero_circular-error" role="alert">Formato inválido. Use cuatro dígitos, por
+                            ejemplo 0066.</small>
+                        } @else {
+                        <small class="ayuda-al-foco" id="numero_circular-ayuda">Use cuatro dígitos, por ejemplo
+                            0001</small>
+                        }
+                    </div>
+                </div>
+                <div class="col-4">
+                    @let control_oficio_atencion = form.get('oficio_atencion');
+                    @let error_oficio_atencion = control_oficio_atencion?.invalid && (control_oficio_atencion?.dirty
+                    || control_oficio_atencion?.touched);
+                    <div class="dato-validado" [class.con-error]="error_oficio_atencion">
+
+                        <div class="control-validado">
+                            <p-floatlabel variant="on">
+                                <p-iconfield>
+                                    <p-inputicon class="pi pi-inbox" />
+                                    <input id="oficio_atencion" pInputText formControlName="oficio_atencion" required
+                                        pSize="small" [attr.aria-invalid]="!!error_oficio_atencion"
+                                        [attr.aria-describedby]="error_oficio_atencion ? 'oficio_atencion-error' : 'oficio_atencion-ayuda'" />
+                                    <p-inputicon class="pi pi-times cursor-pointer"
+                                        (click)="control_oficio_atencion?.setValue('')"
+                                        (keydown.enter)="control_oficio_atencion?.setValue('')"
+                                        (keydown.space)="control_oficio_atencion?.setValue('')" tabindex="0"
+                                        role="button" aria-label="Limpiar oficio de atención" />
+
+                                </p-iconfield>
+                                <label for="oficio_atencion">Oficio de atención</label>
+                            </p-floatlabel>
+
+                        </div>
+                        @if (error_oficio_atencion) {
+                        <small id="oficio_atencion-error" role="alert">Formato inválido. Use el formato
+                            XXX/0000/0000. Separe varios oficios con coma o con «y».</small>
+                        } @else {
+                        <small class="ayuda-al-foco" id="oficio_atencion-ayuda">Use el formato XXX/0000/0000. Separe
+                            varios oficios con coma o con «y».</small>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-1">
+                <div class="col-1">
+                    <label>Fecha</label>
+                    <p-datepicker [showIcon]="true" appendTo="body" formControlName="fecha" size="small" />
+                </div>
+                <div class="col-3">
+                    <div class="titulo-con-ayuda"><label>Monto:</label><i aria-hidden="true"
+                            class="pi pi-question-circle"
+                            pTooltip="Tenga en cuanta el patron de la cantidad a introducir... ___,___,___.__ -> Millones,Miles,Centenas.Decimales"></i>
+                    </div>
+                    <div class="entrada-con-accion"><i class="pi pi-dollar" aria-hidden="true"></i><p-inputmask
+                            [autoClear]="false" [mask]="mask" [ngModel]="resultadoFinal_input"
+                            [ngModelOptions]="{standalone: true}" size="small"
+                            (ngModelChange)="resultadoFinal_input = $event ?? ''; onInput(resultadoFinal_input)" /><button
+                            type="button" pButton (click)="limpiarMascara()" variant="text" aria-label="Limpiar">
+                            <i aria-hidden="true" class="pi pi-trash" style="color: rgb(230, 26, 11);"></i>
+                        </button></div>
+                    @if (resultadoFinal) {
+                    <p>
+                        <strong>Cantidad:</strong> {{ resultadoFinal }}
+                    </p>
+                    }
+                </div>
+            </div>
+
+
+            @if(!cheked2){
+            @if(!cheked3){
+            <div class="row">
+                <div class="col-7">
+                    <div class="campo">
+                        <div class="entrada-con-accion">
+                            <p-floatlabel variant="on">
+                                <p-iconfield>
+                                    <p-inputicon class="pi pi-plus" />
+                                    <input pInputText class="w-100" id="proyecto_nuevo" formControlName="proyecto"
+                                        pSize="small" />
+                                    <label for="proyecto_nuevo">Proyecto Nuevo</label>
+                                </p-iconfield>
+                            </p-floatlabel>
+
+                            @if (form.get('proyecto')?.value) { <button pButton type="button" variant="text"
+                                icon="pi pi-times" aria-label="Limpiar"
+                                (click)="form.get('proyecto')?.setValue('')"></button> }
                         </div>
                     </div>
-                    }
-                    @else{
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>+ 1 Proyectos
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Ajuste cuenta con mas de un proyecto afectado"></i>
-                                </span>
-                            </label>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-7">
+
+                    <p-floatlabel variant="on">
+                        <p-iconfield>
+                            <p-inputicon class="pi pi-building" />
+                            <p-autocomplete #busqueda1 id="dependencia" [suggestions]="sugerencias.get(busqueda1) ?? []"
+                                (completeMethod)="filtrarOpciones(busqueda1, dependencias, 'nombre', $event.query)"
+                                [minLength]="0" appendTo="body" [(ngModel)]="dep" [ngModelOptions]="{standalone: true}"
+                                (onSelect)="valueChangeDoE($event.value)"
+                                (change)="valueChangeDoE($any($event.target).value)" size="small" />
+                            <label for="dependencia">Dependencia:</label>
+                        </p-iconfield>
+                    </p-floatlabel>
+
+                </div>
+            </div>
+            }
+            @else {
+
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-2">
+                    <button type="button" pButton size="small" (click)="agregarProyecto()" icon="pi pi-plus"
+                        severity="success">Agregar
+                        Proyecto Nuevo</button>
+                </div>
+                <div class="col-2">
+                    <button type="button" pButton size="small" (click)="Comprobacion()"
+                        icon="pi pi-check">Comprobar</button>
+                </div>
+            </div>
+            <!-- <div class="row">
+                    <div class="col-2"></div>
+                    <div class="col-9">
+                        <p>
+                            <strong>Cantidad:</strong> {{ resultadoFinal2 }}
+                        </p>
+                    </div>
+                </div> -->
+
+            @for(proyecto of proyectoFormGroup; track $index; let i = $index ){
+            <div class="row">
+                <div class="col-2"></div>
+                <div class="col-9">
+                    <p-panel [toggleable]="true" pSize="small" toggler="header"
+                        header="Proyecto Nuevo {{i+1}} · Expandir/Contraer" [collapsed]="proyectoAbierto !== i"
+                        (collapsedChange)="$event !== undefined && onAction(i, $event)">
+
+                        <div [formGroup]="proyecto">
+                            <div class="row mt-1">
+                                <div class="col-2"></div>
+                                <div class="col-7">
+
+                                    <div class="campo">
+                                        <p-floatlabel variant="on">
+                                            <p-iconfield>
+                                                <p-inputicon class="pi pi-building" />
+
+                                                <input pInputText pSize="small" class="w-100"
+                                                    formControlName="nombre_proyecto" />
+                                                <label>Proyecto:{{i+1}}</label>
+                                            </p-iconfield>
+                                        </p-floatlabel>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-1">
+                                <div class="col-2"></div>
+                                <div class="col-7">
+                                    <div class="campo">
+                                        <p-floatlabel variant="on">
+                                            <p-iconfield>
+                                                <p-inputicon class="pi pi-search" />
+
+                                                <p-autocomplete #busqueda2
+                                                    [suggestions]="sugerencias.get(busqueda2) ?? []"
+                                                    (completeMethod)="filtrarOpciones(busqueda2, dependencias, 'nombre', $event.query)"
+                                                    [minLength]="0" appendTo="body" formControlName="dependencia"
+                                                    (onSelect)="valueChangeDoE($event.value)"
+                                                    (change)="valueChangeDoE($any($event.target).value)" size="small" />
+                                                <label>Dependencia:</label>
+                                            </p-iconfield>
+                                        </p-floatlabel>
+
+                                    </div>
+                                    <p>{{Doe_aux}}</p>
+                                </div>
+                            </div>
+                            <div class="row mt-1">
+                                <div class="col-2"></div>
+                                <div class="col-3">
+                                    <div>
+                                        <div class="titulo-con-ayuda">
+                                            <label>Monto:</label>
+                                            <i aria-hidden="true" class="pi pi-question-circle"
+                                                pTooltip="Introduce el monto numérico">
+                                            </i>
+                                        </div>
+
+                                        <div class="entrada-con-accion">
+                                            <p-floatlabel variant="on">
+                                                <p-iconfield>
+                                                    <p-inputicon class="pi pi-building" />
+
+                                                    <input pInputText type="number" size="small" formControlName="monto"
+                                                        (input)="onInput2($event,i)" placeholder="0.00" />
+                                                    <label for="monto">Monto:</label>
+                                                </p-iconfield>
+                                            </p-floatlabel>
+
+                                            <button type="button" pButton size="small" (click)="limpiarMascaraProy(i)"
+                                                variant="text" aria-label="Limpiar">
+                                                <i class="pi pi-trash" aria-hidden="true"
+                                                    style="color: rgb(230, 26, 11);">
+                                                </i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    @if (resultadoFinal_input_proyectos[i]) {
+                                    <p>
+                                        <strong>Cantidad:</strong>
+                                        {{ resultadoFinal_input_proyectos[i] }}
+                                    </p>
+                                    }
+                                </div>
+                            </div>
+
                         </div>
+                        <div class="row mt-2">
+                            <div class="col-2"></div>
+                            <div class="col-1">
+                                <button type="button" pButton size="small" (click)="eliminarProyecto(i,$event)"
+                                    icon="pi pi-trash" severity="danger">Borrar</button>
+                            </div>
+
+                        </div>
+                    </p-panel>
+                </div>
+            </div>
+
+            }
+            }
+            }
+            @else{
+            @if(!cheked3){
+            <div class="row mt-3">
+                <div class="col-2"></div>
+                <div class="col-7">
+
+                    <div class="campo mt-2">
+                        <p-floatlabel variant="on">
+                            <p-iconfield>
+                                <p-inputicon class="pi pi-search" />
+
+                                <p-autocomplete size="small" id="proyecto" #busqueda3
+                                    [suggestions]="sugerencias.get(busqueda3) ?? []"
+                                    (completeMethod)="filtrarOpciones(busqueda3, Proyecto, 'Proyecto', $event.query)"
+                                    [minLength]="0" appendTo="body" [showClear]="true" formControlName="proyecto"
+                                    (onSelect)="valueChangeProyecto($event.value)"
+                                    (change)="valueChangeProyecto($any($event.target).value)" />
+                                <label for="proyecto">Proyecto:</label>
+                            </p-iconfield>
+                        </p-floatlabel>
+
+                    </div>
+                    @if(!cheked ){
+                    <div class="row mt-3">
+
+                        <div class="col-6">
+                            <div class="campo">
+                                <p-floatlabel variant="on">
+                                    <p-iconfield>
+                                        <div class="select-con-icono">
+                                            <i class="pi pi-user"></i>
+
+                                            <p-select size="small" id="destinatario" appendTo="body"
+                                                [options]="DestinatarioFiltrado" formControlName="destinatario"
+                                                [showClear]="true"
+                                                (onChange)="valueChangeDestinatarios($event.value)" />
+                                        </div>
+                                        <label for="destinatario">Destinatario:</label>
+                                    </p-iconfield>
+                                </p-floatlabel>
+                                <p>
+                                    <strong>Cargo:</strong> {{cargo}}
+                                </p>
+                                @if(dep){
+
+                                <p><strong>DoE:</strong> {{dep}}</p>
+                                }
+
+                            </div>
+                        </div>
+
                     </div>
                     }
-                    <div class="col-6 d-flex justify-content-center">
-                        <p-toggleswitch ariaLabel="Uno o varios proyectos" [(ngModel)]="cheked3"
-                            [ngClass]="{ 'switch-on': cheked3, 'switch-off': !cheked3 }"
-                            (onChange)="onChangeProyectosMas($event.checked)" />
-                    </div>
+
                 </div>
 
             </div>
-            <form [formGroup]="form">
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-4">
-                        @let control_numero_circular = form.get('numero_circular');
-                        @let error_numero_circular = control_numero_circular?.invalid && (control_numero_circular?.dirty
-                        || control_numero_circular?.touched);
-                        <div class="dato-validado" [class.con-error]="error_numero_circular">
-                            <!-- <label for="numero_circular">Número de circular</label> -->
-                            <div class="control-validado"><p-floatlabel variant="on"><p-iconfield>
-                                        <p-inputicon class="pi pi-hashtag" />
-                                        <input id="numero_circular" pInputText formControlName="numero_circular"
-                                            required pSize="small" [attr.aria-invalid]="!!error_numero_circular"
-                                            [attr.aria-describedby]="error_numero_circular ? 'numero_circular-error' : 'numero_circular-ayuda'" />
-                                        <!-- Icono para limpiar -->
-                                        <p-inputicon class="pi pi-times cursor-pointer"
-                                            (click)="control_numero_circular?.setValue('')"
-                                            (keydown.enter)="control_numero_circular?.setValue('')"
-                                            (keydown.space)="control_numero_circular?.setValue('')" tabindex="0"
-                                            role="button" aria-label="Limpiar número de circular" />
-                                    </p-iconfield>
-                                    <label for="numero_circular">Número de circular</label>
-                                </p-floatlabel>
 
+            }
+            @else{
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-2">
+                    <button type="button" pButton size="small" (click)="agregarProyecto()" icon="pi pi-plus"
+                        severity="success">Agregar
+                        Proyecto</button>
+                </div>
+                <div class="col-2">
+                    <button type="button" pButton size="small" (click)="Comprobacion()"
+                        icon="pi pi-check">Comprobar</button>
+                </div>
+            </div>
+            <!-- <div class="row">
+                    <div class="col-2"></div>
+                    <div class="col-9">
+                        <p>
+                            <strong>Cantidad:</strong> {{ resultadoFinal2 }}
+                        </p>
+                    </div>
+                </div> -->
+
+            @for(proyecto of proyectoFormGroup; track $index; let i = $index ){
+            <div class="row">
+                <div class="col-2"></div>
+                <div class="col-9">
+                    <p-panel [toggleable]="true" toggler="header" header="Proyecto {{i+1}} · Expandir/Contraer"
+                        [collapsed]="proyectoAbierto !== i"
+                        (collapsedChange)="$event !== undefined && onAction(i, $event)">
+
+                        <div [formGroup]="proyecto">
+                            <div class="row mt-1">
+                                <div class="col-2"></div>
+                                <div class="col-7">
+
+                                    <div class="campo">
+                                        <p-floatlabel variant="on">
+                                            <p-iconfield>
+                                                <p-inputicon class="pi pi-search" />
+
+                                                <p-autocomplete size="small" #busqueda4
+                                                    [suggestions]="sugerencias.get(busqueda4) ?? []"
+                                                    (completeMethod)="filtrarOpciones(busqueda4, Proyecto, 'Proyecto', $event.query)"
+                                                    [minLength]="0" appendTo="body" formControlName="nombre_proyecto"
+                                                    [showClear]="true" (onSelect)="valueChangeProyectos(i,$event.value)"
+                                                    (change)="valueChangeProyectos(i,$any($event.target).value)" />
+                                                <label>Proyecto {{i+1}}:</label>
+                                            </p-iconfield>
+                                        </p-floatlabel>
+                                    </div>
+                                </div>
                             </div>
-                            @if (error_numero_circular) {
-                            <small id="numero_circular-error" role="alert">Formato inválido. Use cuatro dígitos, por
-                                ejemplo 0066.</small>
-                            } @else {
-                            <small class="ayuda-al-foco" id="numero_circular-ayuda">Use cuatro dígitos, por ejemplo
-                                0001</small>
-                            }
+
+                            <div class="row mt-1">
+                                <div class="col-2"></div>
+                                <div class="col-7">
+                                    <div class="campo">
+                                        <p-floatlabel variant="on">
+                                            <p-iconfield>
+                                                <p-inputicon class="pi pi-building" />
+
+                                                <input pInputText id="dependencia" size="small"
+                                                    formControlName="dependencia" pSize="small" readonly />
+                                                <label for="dependencia">Dependencia:</label>
+                                            </p-iconfield>
+                                        </p-floatlabel>
+                                    </div>
+                                    <p>{{Doe_aux}}</p>
+                                </div>
+                            </div>
+
+                            <div class="row mt-1">
+                                <div class="col-2"></div>
+                                <div class="col-3">
+                                    <div>
+                                        <div class="titulo-con-ayuda">
+                                            <label>Monto:</label>
+                                            <i aria-hidden="true" class="pi pi-question-circle"
+                                                pTooltip="Introduce el monto numérico">
+                                            </i>
+                                        </div>
+
+                                        <div class="entrada-con-accion">
+                                            <p-floatlabel variant="on">
+                                                <p-iconfield>
+                                                    <p-inputicon class="pi pi-building" />
+
+                                                    <input pInputText type="number" size="small" formControlName="monto"
+                                                        (input)="onInput2($event,i)" placeholder="0.00" />
+                                                    <label for="monto">Monto:</label>
+                                                </p-iconfield>
+                                            </p-floatlabel>
+
+                                            <button type="button" pButton size="small" (click)="limpiarMascaraProy(i)"
+                                                variant="text" aria-label="Limpiar">
+                                                <i class="pi pi-trash" aria-hidden="true"
+                                                    style="color: rgb(230, 26, 11);">
+                                                </i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    @if (resultadoFinal_input_proyectos[i]) {
+                                    <p>
+                                        <strong>Cantidad:</strong>
+                                        {{ resultadoFinal_input_proyectos[i] }}
+                                    </p>
+                                    }
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-2"></div>
+                            <div class="col-1">
+                                <button type="button" pButton size="small" (click)="eliminarProyecto(i,$event)"
+                                    icon="pi pi-trash" severity="danger">Borrar</button>
+                            </div>
+
+                        </div>
+                    </p-panel>
+                </div>
+            </div>
+
+            }
+
+            }
+
+            }
+            <!-- ASUNTO -->
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-7">
+
+                    <div class="entrada-con-accion">
+                        <p-floatlabel variant="on">
+                            <p-iconfield>
+                                <p-inputicon class="pi pi-search" />
+                                <input pInputText class="w-100" formControlName="asunto" />
+                                <label>Asunto:</label>
+                            </p-iconfield>
+                        </p-floatlabel>
+                        @if (form.get('asunto')?.value) { <button pButton type="button" variant="text"
+                            icon="pi pi-times" aria-label="Limpiar" (click)="form.get('asunto')?.setValue('')"></button>
+                        }
+                    </div>
+
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-7">
+                    <label for="justificacion">Justificación:</label>
+                    <div class="area-con-accion"><textarea id="justificacion" pTextarea #comments class="w-100"
+                            [autoResize]="true" [maxlength]="maxlength" formControlName="justificacion"
+                            (input)="onValueChange(comments.value)"></textarea>
+                        <div class="custom-styling">
+                            <span class="counter">{{ comments.value.length }}/{{ maxlength }}</span>
+                            <button type="button" pButton (click)="limpiarJustificacion()" variant="text"
+                                aria-label="Limpiar">
+                                <i aria-hidden="true" class="pi pi-trash" style="color: rgb(230, 26, 11);"></i>
+                            </button>
+
                         </div>
                     </div>
-                    <div class="col-4">
-                        @let control_oficio_atencion = form.get('oficio_atencion');
-                        @let error_oficio_atencion = control_oficio_atencion?.invalid && (control_oficio_atencion?.dirty
-                        || control_oficio_atencion?.touched);
-                        <div class="dato-validado" [class.con-error]="error_oficio_atencion">
 
-                            <div class="control-validado">
-                                <p-floatlabel variant="on">
-                                    <p-iconfield>
-                                        <p-inputicon class="pi pi-inbox" />
-                                        <input id="oficio_atencion" pInputText formControlName="oficio_atencion"
-                                            required pSize="small" [attr.aria-invalid]="!!error_oficio_atencion"
-                                            [attr.aria-describedby]="error_oficio_atencion ? 'oficio_atencion-error' : 'oficio_atencion-ayuda'" />
-                                        <p-inputicon class="pi pi-times cursor-pointer"
-                                            (click)="control_oficio_atencion?.setValue('')"
-                                            (keydown.enter)="control_oficio_atencion?.setValue('')"
-                                            (keydown.space)="control_oficio_atencion?.setValue('')" tabindex="0"
-                                            role="button" aria-label="Limpiar oficio de atención" />
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-4">
+                    <label>Solicitud de afectación presupuestal</label>
+                    <input pInputText class="w-100" formControlName="solicitud_afectacion_presupuestal" />
+                </div>
+                <div class="col-2">
+                    <div>
+                        <div class="titulo-con-ayuda"><label>FAM</label><i aria-hidden="true"
+                                class="pi pi-question-circle" pTooltip="Formato de adecuación de metas"></i></div>
+                        <input pInputText class="w-100" formControlName="formato_adecuacion_metas" />
+                    </div>
+                </div>
+                <div class="col-2">
+                    <div class="campo">
+                        <label>Firmantes:</label>
+                        <p-autocomplete #busqueda5 [suggestions]="sugerencias.get(busqueda5) ?? []"
+                            (completeMethod)="filtrarOpciones(busqueda5, copias, 'siglas', $event.query)"
+                            [minLength]="0" appendTo="body" formControlName="copias"
+                            (onSelect)="valueChangeCopias($event.value)"
+                            (change)="valueChangeCopias($any($event.target).value)" />
+                    </div>
 
-                                    </p-iconfield>
-                                    <label for="oficio_atencion">Oficio de atención</label>
-                                </p-floatlabel>
+                </div>
+            </div>
 
-                            </div>
-                            @if (error_oficio_atencion) {
-                            <small id="oficio_atencion-error" role="alert">Formato inválido. Use el formato
-                                XXX/0000/0000. Separe varios oficios con coma o con «y».</small>
-                            } @else {
-                            <small class="ayuda-al-foco" id="oficio_atencion-ayuda">Use el formato XXX/0000/0000. Separe
-                                varios oficios con coma o con «y».</small>
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-5">
+                    @if(copia){
+                    <strong>Firmates Seleccionados:</strong>&nbsp;
+                    @for (elemento of copia.split('/'); track $index) {
+                    <span>
+                        <p-chip [label]="elemento" [removable]="true"
+                            (onRemove)="removeElementFromCopia(elemento)" />&nbsp;
+
+                    </span>
+                    }
+                    }
+                </div>
+            </div>
+            @if(copia){
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-2">
+                    <button type="button" pButton (click)="clearCopia()" severity="warn" size="small">Limpiar
+                        Todo</button>
+                </div>
+            </div>
+            }
+
+            @if(cheked){
+            <div class="container">
+                <div class="row mt-3 justify-content-center">
+                    <div class="acciones-oficio">
+                        @if(!idRegistroSeleccionado){
+                        <button type="button" pButton (click)="GenerarAmpliacion()"
+                            [disabled]="!!!copia.trim() || !!!resultadoFinal.trim() || !form.valid"
+                            icon="pi pi-plus-circle" severity="info" size="small">Generar
+                            Oficio</button>
+                        @if (isDisabled) {
+                        <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
+                            [style]="{ width: '1.5rem', height: '1.5rem' }" />
+                        }
+                        }
+                        @else{
+                        <button type="button" pButton (click)="guardarCambios()"
+                            [disabled]="isDisabled">Guardar</button>
+                        @if (isDisabled) {
+                        <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
+                            [style]="{ width: '1.5rem', height: '1.5rem' }" />
+                        }
+                        <button type="button" pButton (click)="cancelarCambios()" [disabled]="isDisabled"
+                            severity="danger">Cancelar</button>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+            @else{
+            <div class="container">
+                <div class="row mt-3 justify-content-center">
+                    <div class="acciones-oficio">
+                        @if(!idRegistroSeleccionado){
+                        <button type="button" pButton (click)="GenerarAmpliacion()"
+                            [disabled]="!!!copia.trim() || !!!resultadoFinal.trim() || !form.valid"
+                            icon="pi pi-minus-circle" severity="info" size="small" variant="outlined">Generar
+                            Oficio</button>
+
+                        @if (isDisabled) {
+                        <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
+                            [style]="{ width: '1.5rem', height: '1.5rem' }" />
+                        }
+                        }
+                        @else{
+                        <button type="button" pButton (click)="guardarCambios()" severity="primary">Guardar</button>
+                        @if (isDisabled) {
+                        <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
+                            [style]="{ width: '1.5rem', height: '1.5rem' }" />
+                        }
+                        <button type="button" pButton (click)="cancelarCambios()" [disabled]="isDisabled"
+                            severity="danger" size="small">Cancelar</button>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+        </form>
+    </p-card>
+    <div class="col-12">
+        <div class="row mt-2 mb-3">
+        </div>
+        <p-panel [toggleable]="true" toggler="header" header="Tablero Control · Editar registros"
+            [collapsed]="!isExpandedGroup1" (collapsedChange)="isExpandedGroup1 = !$event">
+            <div class="row mt-2 mb-3">
+                <p-table [value]="getAmpliaciones" [rows]="5" [paginator]="true" size="small" [resizableColumns]="true"
+                    columnResizeMode="expand" rowGroupMode="subheader" groupRowsBy="Estado" sortField="Estado"
+                    sortMode="multiple" [multiSortMeta]="ordenTablero" [tableStyle]="{'min-width': '1300px'}"
+                    styleClass="p-datatable-sm backups-table">
+                    <ng-template #caption><p-button label="Exportar Excel" icon="pi pi-file-excel" size="small"
+                            (onClick)="exportarExcel(allData(), 'Ampliaciones_2.xlsx')" /></ng-template>
+                    <ng-template #groupheader let-fila>
+                        <tr>
+                            <th colspan="10">{{ fila.Estado }}</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #header>
+                        <tr>
+                            @for (col of columnasAmpliaciones; track col.field) {
+                            <th pResizableColumn [pResizableColumnDisabled]="col.field === 'aprobado'" pFrozenColumn
+                                [frozen]="col.frozen" [style.width.px]="col.width" [pSortableColumn]="col.field"
+                                [pSortableColumnDisabled]="col.field === 'acciones'">
+                                {{ col.title }}
+                                @if (col.field !== 'acciones') {
+                                <p-sortIcon [field]="col.field" />
+                                <p-columnFilter [field]="col.field"
+                                    [type]="col.field === 'aprobado' ? 'boolean' : 'text'" display="menu" />
+                                }
+                                <button type="button" pButton variant="text" size="small" icon="pi pi-ellipsis-v"
+                                    severity="secondary" [attr.aria-label]="'Opciones de ' + col.title"
+                                    (click)="$event.stopPropagation(); abrirMenuColumna($event, menuColumnas, columnasAmpliaciones, col, getAmpliaciones)"></button>
+                            </th>
+                            }
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-dataItem>
+                        <tr>
+                            @for (col of columnasAmpliaciones; track col.field) {
+                            <td pFrozenColumn [frozen]="col.frozen" [class.text-center]="col.center">
+                                @switch (col.field) {
+                                @case ('acciones') { <button type="button" pButton (click)="editarRegistro(dataItem)"
+                                    class="btn-editar">
+                                    Editar
+                                </button> }
+                                @case ('aprobado') { @if(dataItem.aprobado === true){
+                                <span class="badge bg-success">Autorizado</span>
+                                }
+                                @else{
+                                <span class="badge bg-danger">Improcedencia</span>
+                                } }
+                                @case ('created') { {{formatDate(dataItem.created)}} }
+                                @case ('updated') { {{formatDate(dataItem.updated)}} }
+                                @default { {{ dataItem[col.field] }} }
+                                }
+                            </td>
+                            }
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </p-panel>
+        <p></p>
+        <p-panel [toggleable]="true" toggler="header" header="Oficios · Ver y descargar oficios">
+            <div class="row mt-2 mb-3">
+                <p-table [value]="files" [rows]="5" [paginator]="true" size="small" [resizableColumns]="true"
+                    columnResizeMode="expand" [tableStyle]="{'min-width': '890px'}" [scrollable]="false"
+                    styleClass="p-datatable-sm backups-table">
+                    <ng-template #header>
+                        <tr>
+                            @for (col of columnasOficiosAmpliacion; track col.field) {
+                            <th pResizableColumn [pResizableColumnDisabled]="col.field === 'aprobado'" pFrozenColumn
+                                [frozen]="col.frozen" [style.width.px]="col.width" [pSortableColumn]="col.field"
+                                [pSortableColumnDisabled]="col.field === 'acciones'">
+                                {{ col.title }}
+                                @if (col.field !== 'acciones') {
+                                <p-sortIcon [field]="col.field" />
+                                <p-columnFilter [field]="col.field"
+                                    [type]="col.field === 'aprobado' ? 'boolean' : 'text'" display="menu" />
+                                }
+                                <button type="button" pButton variant="text" size="small" icon="pi pi-ellipsis-v"
+                                    severity="secondary" [attr.aria-label]="'Opciones de ' + col.title"
+                                    (click)="$event.stopPropagation(); abrirMenuColumna($event, menuColumnas, columnasOficiosAmpliacion, col, files)"></button>
+                            </th>
+                            }
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-dataItem>
+                        <tr>
+                            @for (col of columnasOficiosAmpliacion; track col.field) {
+                            <td pFrozenColumn [frozen]="col.frozen" [class.text-center]="col.center">
+                                @switch (col.field) {
+                                @case ('acciones') { <button type="button" pButton (click)="downloadFile(dataItem.name)"
+                                    size="small" class="btn-descargar me-2" severity="info">Descargar</button>
+                                @if(dataItem.extension === '.pdf' ){
+                                <button type="button" pButton (click)="openPdfModal(dataItem.base64, dataItem.name)"
+                                    size="small" severity="secondary">Ver
+                                    PDF</button>
+                                } }
+                                @default { {{ dataItem[col.field] }} }
+                                }
+                            </td>
+                            }
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </p-panel>
+        <p></p>
+        @if(selectedPdf){
+        <p-dialog [header]="'Oficio: ' + nombre_archivo" [visible]="true" (visibleChange)="!$event && closePdfModal()"
+            [modal]="false" [maximizable]="true" appendTo="body" [baseZIndex]="20000"
+            [style]="{ width: 'min(750px, 95vw)', height: 'min(500px, 90dvh)' }"
+            [contentStyle]="{ flex: '1 1 0', minHeight: '0', padding: '0', overflow: 'hidden' }">
+            <ngx-extended-pdf-viewer [base64Src]="selectedPdf" [height]="'100%'" [showToolbar]="true"
+                [showPresentationModeButton]="false" />
+        </p-dialog>
+        }
+
+    </div>
+    </div>
+</div>
+
+
+}
+@if (selectedItem === 'Reducciones') {
+<div id="Reducciones">
+    <p-card class="tarjeta-ajuste" header="Reducciones">
+        <div class="opciones-ajuste">
+            <div class="row mt-2">
+                @if(auth_r){
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>Autorizaciones
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Ajuste es correcto y sera remitido a la DGP"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                }
+                @else{
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>Improcedencias
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Ajuste es incorrecto y sera remitido a la Dependencia Solicitante"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                }
+                <div class="col-6 d-flex justify-content-center">
+
+                    <p-toggleswitch ariaLabel="Autorizaciones o improcedencias" [(ngModel)]="auth_r"
+                        [ngClass]="{ 'switch-on': auth_r, 'switch-off': !auth_r }"
+                        (onChange)="onChangeProcedencias_R($event.checked)" />
+                </div>
+            </div>
+            <div class="row mt-2">
+                @if(exits){
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>Q Existente
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Proyecto existe en catalogo y solo debe hacer una busqueda"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                }
+                @else{
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>Q Nuevo
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Proyecto No existe en el catalogo, debe ser ingresado manualmente"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                }
+                <div class="col-6 d-flex justify-content-center">
+
+                    <p-toggleswitch ariaLabel="Proyecto existente o nuevo" [(ngModel)]="exits"
+                        [ngClass]="{ 'switch-on': exits, 'switch-off': !exits }"
+                        (onChange)="onChangeProyectosNuevos_R($event.checked)" />
+                </div>
+            </div>
+            <div class="row mt-2">
+                @if(!plus){
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>1 Proyecto
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Ajuste cuenta con un Proyecto"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                }
+                @else{
+                <div class="row mt-2 mb-2">
+                    <div>
+                        <label>+ 1 Proyectos
+                            <span style="margin-left: 0.2rem;">
+                                <i aria-hidden="true" class="pi pi-question-circle"
+                                    pTooltip="El Ajuste cuenta con mas Un proyecto afectado"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                }
+                <div class="col-6 d-flex justify-content-center">
+
+                    <p-toggleswitch ariaLabel="Uno o varios proyectos" [(ngModel)]="plus"
+                        [ngClass]="{ 'switch-on': plus, 'switch-off': !plus }"
+                        (onChange)="onChangeProyectosMas_R($event.checked)" />
+                </div>
+            </div>
+
+        </div>
+        <form [formGroup]="form_r">
+            <div class="row mt-3">
+                <div class="col-2"></div>
+                <div class="col-3 d-flex justify-content-start">
+                    @let control_numero_circular_r = form_r.get('numero_circular_r');
+                    @let error_numero_circular_r = control_numero_circular_r?.invalid &&
+                    (control_numero_circular_r?.dirty || control_numero_circular_r?.touched);
+                    <div class="dato-validado" [class.con-error]="error_numero_circular_r">
+                        <label for="numero_circular_r">Número de circular</label>
+                        <div class="control-validado">
+                            <input id="numero_circular_r" pInputText formControlName="numero_circular_r" required
+                                [attr.aria-invalid]="!!error_numero_circular_r"
+                                [attr.aria-describedby]="error_numero_circular_r ? 'numero_circular_r-error' : 'numero_circular_r-ayuda'" />
+                            @if (error_numero_circular_r) { <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
                             }
                         </div>
+                        @if (error_numero_circular_r) {
+                        <small id="numero_circular_r-error" role="alert">Formato inválido. Use cuatro dígitos, por
+                            ejemplo 0066.</small>
+                        } @else {
+                        <small class="ayuda-al-foco" id="numero_circular_r-ayuda">Use cuatro dígitos, por ejemplo
+                            0066.</small>
+                        }
                     </div>
                 </div>
 
-                <div class="row mt-1">
-                    <div class="col-1">
-                        <label>Fecha</label>
-                        <p-datepicker [showIcon]="true" appendTo="body" formControlName="fecha" size="small" />
+                <div class="col-3">
+                    @let control_oficio_atencion_r = form_r.get('oficio_atencion_r');
+                    @let error_oficio_atencion_r = control_oficio_atencion_r?.invalid &&
+                    (control_oficio_atencion_r?.dirty || control_oficio_atencion_r?.touched);
+                    <div class="dato-validado" [class.con-error]="error_oficio_atencion_r">
+                        <label for="oficio_atencion_r">Oficio de atención</label>
+                        <div class="control-validado">
+                            <input id="oficio_atencion_r" pInputText formControlName="oficio_atencion_r" required
+                                [attr.aria-invalid]="!!error_oficio_atencion_r"
+                                [attr.aria-describedby]="error_oficio_atencion_r ? 'oficio_atencion_r-error' : 'oficio_atencion_r-ayuda'" />
+                            @if (error_oficio_atencion_r) { <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+                            }
+                        </div>
+                        @if (error_oficio_atencion_r) {
+                        <small id="oficio_atencion_r-error" role="alert">Formato inválido. Use el formato
+                            XXX/0000/0000. Separe varios oficios con coma o con «y».</small>
+                        } @else {
+                        <small class="ayuda-al-foco" id="oficio_atencion_r-ayuda">Use el formato XXX/0000/0000.
+                            Separe varios oficios con coma o con «y».</small>
+                        }
                     </div>
-                    <div class="col-3">
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-2"></div>
+                <div class="col-2">
+                    <label>Fecha</label>
+                    <p-datepicker [showIcon]="true" appendTo="body" formControlName="fecha_r" />
+                </div>
+                <div class="col-3">
+                    <div>
                         <div class="titulo-con-ayuda"><label>Monto:</label><i aria-hidden="true"
                                 class="pi pi-question-circle"
                                 pTooltip="Tenga en cuanta el patron de la cantidad a introducir... ___,___,___.__ -> Millones,Miles,Centenas.Decimales"></i>
                         </div>
                         <div class="entrada-con-accion"><i class="pi pi-dollar" aria-hidden="true"></i><p-inputmask
-                                [autoClear]="false" [mask]="mask" [ngModel]="resultadoFinal_input"
-                                [ngModelOptions]="{standalone: true}" size="small"
-                                (ngModelChange)="resultadoFinal_input = $event ?? ''; onInput(resultadoFinal_input)" /><button
-                                type="button" pButton (click)="limpiarMascara()" variant="text" aria-label="Limpiar">
+                                [autoClear]="false" [mask]="mask_reducciones" [ngModel]="resultadoFinal_r_input"
+                                [ngModelOptions]="{standalone: true}"
+                                (ngModelChange)="resultadoFinal_r_input = $event ?? ''; onInput_R(resultadoFinal_r_input)" /><button
+                                type="button" pButton (click)="limpiarMascara_R()" variant="text" aria-label="Limpiar">
                                 <i aria-hidden="true" class="pi pi-trash" style="color: rgb(230, 26, 11);"></i>
                             </button></div>
-                        @if (resultadoFinal) {
-                        <p>
-                            <strong>Cantidad:</strong> {{ resultadoFinal }}
-                        </p>
-                        }
                     </div>
                 </div>
-
-
-                @if(!cheked2){
-                @if(!cheked3){
-                <div class="row">
-                    <div class="col-7">
-                        <div class="campo">
-                            <div class="entrada-con-accion">
-                                <p-floatlabel variant="on">
-                                    <p-iconfield>
-                                        <p-inputicon class="pi pi-plus" />
-                                        <input pInputText class="w-100" id="proyecto_nuevo" formControlName="proyecto"
-                                            pSize="small" />
-                                        <label for="proyecto_nuevo">Proyecto Nuevo</label>
-                                    </p-iconfield>
-                                </p-floatlabel>
-
-                                @if (form.get('proyecto')?.value) { <button pButton type="button" variant="text"
-                                    icon="pi pi-times" aria-label="Limpiar"
-                                    (click)="form.get('proyecto')?.setValue('')"></button> }
-                            </div>
-                        </div>
+            </div>
+            @if (resultadoFinal_r) {
+            <div class="row">
+                <div class="col-2"></div>
+                <div class="col-9">
+                    <div class="p-2">
+                        <strong>Resultado:</strong> {{ resultadoFinal_r }}
                     </div>
                 </div>
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-7">
-
-                        <p-floatlabel variant="on">
-                            <p-iconfield>
-                                <p-inputicon class="pi pi-building" />
-                                <p-autocomplete #busqueda1 id="dependencia"
-                                    [suggestions]="sugerencias.get(busqueda1) ?? []"
-                                    (completeMethod)="filtrarOpciones(busqueda1, dependencias, 'nombre', $event.query)"
-                                    [minLength]="0" appendTo="body" [(ngModel)]="dep"
-                                    [ngModelOptions]="{standalone: true}" (onSelect)="valueChangeDoE($event.value)"
-                                    (change)="valueChangeDoE($any($event.target).value)" size="small" />
-                                <label for="dependencia">Dependencia:</label>
-                            </p-iconfield>
-                        </p-floatlabel>
-
-                    </div>
-                </div>
-                }
-                @else {
-
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-2">
-                        <button type="button" pButton size="small" (click)="agregarProyecto()" icon="pi pi-plus"
-                            severity="success">Agregar
-                            Proyecto Nuevo</button>
-                    </div>
-                    <div class="col-2">
-                        <button type="button" pButton size="small" (click)="Comprobacion()"
-                            icon="pi pi-check">Comprobar</button>
-                    </div>
-                </div>
-                <!-- <div class="row">
-                    <div class="col-2"></div>
-                    <div class="col-9">
-                        <p>
-                            <strong>Cantidad:</strong> {{ resultadoFinal2 }}
-                        </p>
-                    </div>
-                </div> -->
-
-                @for(proyecto of proyectoFormGroup; track $index; let i = $index ){
-                <div class="row">
-                    <div class="col-2"></div>
-                    <div class="col-9">
-                        <p-panel [toggleable]="true" pSize="small" toggler="header"
-                            header="Proyecto Nuevo {{i+1}} · Expandir/Contraer" [collapsed]="proyectoAbierto !== i"
-                            (collapsedChange)="$event !== undefined && onAction(i, $event)">
-
-                            <div [formGroup]="proyecto">
-                                <div class="row mt-1">
-                                    <div class="col-2"></div>
-                                    <div class="col-7">
-
-                                        <div class="campo">
-                                            <p-floatlabel variant="on">
-                                                <p-iconfield>
-                                                    <p-inputicon class="pi pi-building" />
-
-                                                    <input pInputText pSize="small" class="w-100"
-                                                        formControlName="nombre_proyecto" />
-                                                    <label>Proyecto:{{i+1}}</label>
-                                                </p-iconfield>
-                                            </p-floatlabel>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mt-1">
-                                    <div class="col-2"></div>
-                                    <div class="col-7">
-                                        <div class="campo">
-                                            <p-floatlabel variant="on">
-                                                <p-iconfield>
-                                                    <p-inputicon class="pi pi-search" />
-
-                                                    <p-autocomplete #busqueda2
-                                                        [suggestions]="sugerencias.get(busqueda2) ?? []"
-                                                        (completeMethod)="filtrarOpciones(busqueda2, dependencias, 'nombre', $event.query)"
-                                                        [minLength]="0" appendTo="body" formControlName="dependencia"
-                                                        (onSelect)="valueChangeDoE($event.value)"
-                                                        (change)="valueChangeDoE($any($event.target).value)"
-                                                        size="small" />
-                                                    <label>Dependencia:</label>
-                                                </p-iconfield>
-                                            </p-floatlabel>
-
-                                        </div>
-                                        <p>{{Doe_aux}}</p>
-                                    </div>
-                                </div>
-                                <div class="row mt-1">
-                                    <div class="col-2"></div>
-                                    <div class="col-3">
-                                        <div>
-                                            <div class="titulo-con-ayuda">
-                                                <label>Monto:</label>
-                                                <i aria-hidden="true" class="pi pi-question-circle"
-                                                    pTooltip="Introduce el monto numérico">
-                                                </i>
-                                            </div>
-
-                                            <div class="entrada-con-accion">
-                                                <p-floatlabel variant="on">
-                                                    <p-iconfield>
-                                                        <p-inputicon class="pi pi-building" />
-
-                                                        <input pInputText type="number" size="small"
-                                                            formControlName="monto" (input)="onInput2($event,i)"
-                                                            placeholder="0.00" />
-                                                        <label for="monto">Monto:</label>
-                                                    </p-iconfield>
-                                                </p-floatlabel>
-
-                                                <button type="button" pButton size="small"
-                                                    (click)="limpiarMascaraProy(i)" variant="text" aria-label="Limpiar">
-                                                    <i class="pi pi-trash" aria-hidden="true"
-                                                        style="color: rgb(230, 26, 11);">
-                                                    </i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        @if (resultadoFinal_input_proyectos[i]) {
-                                        <p>
-                                            <strong>Cantidad:</strong>
-                                            {{ resultadoFinal_input_proyectos[i] }}
-                                        </p>
-                                        }
-                                    </div>
-                                </div>
-
-                            </div>
-                            <div class="row mt-2">
-                                <div class="col-2"></div>
-                                <div class="col-1">
-                                    <button type="button" pButton size="small" (click)="eliminarProyecto(i,$event)"
-                                        icon="pi pi-trash" severity="danger">Borrar</button>
-                                </div>
-
-                            </div>
-                        </p-panel>
-                    </div>
-                </div>
-
-                }
-                }
-                }
-                @else{
-                @if(!cheked3){
-                <div class="row mt-3">
-                    <div class="col-2"></div>
-                    <div class="col-7">
-
-                        <div class="campo mt-2">
-                            <p-floatlabel variant="on">
-                                <p-iconfield>
-                                    <p-inputicon class="pi pi-search" />
-
-                                    <p-autocomplete size="small" id="proyecto" #busqueda3
-                                        [suggestions]="sugerencias.get(busqueda3) ?? []"
-                                        (completeMethod)="filtrarOpciones(busqueda3, Proyecto, 'Proyecto', $event.query)"
-                                        [minLength]="0" appendTo="body" [showClear]="true" formControlName="proyecto"
-                                        (onSelect)="valueChangeProyecto($event.value)"
-                                        (change)="valueChangeProyecto($any($event.target).value)" />
-                                    <label for="proyecto">Proyecto:</label>
-                                </p-iconfield>
-                            </p-floatlabel>
-
-                        </div>
-                        @if(!cheked ){
-                        <div class="row mt-3">
-
-                            <div class="col-6">
-                                <div class="campo">
-                                    <p-floatlabel variant="on">
-                                        <p-iconfield>
-                                            <div class="select-con-icono">
-                                                <i class="pi pi-user"></i>
-
-                                                <p-select size="small" id="destinatario" appendTo="body"
-                                                    [options]="DestinatarioFiltrado" formControlName="destinatario"
-                                                    [showClear]="true"
-                                                    (onChange)="valueChangeDestinatarios($event.value)" />
-                                            </div>
-                                            <label for="destinatario">Destinatario:</label>
-                                        </p-iconfield>
-                                    </p-floatlabel>
-                                    <p>
-                                        <strong>Cargo:</strong> {{cargo}}
-                                    </p>
-                                    @if(dep){
-
-                                    <p><strong>DoE:</strong> {{dep}}</p>
-                                    }
-
-                                </div>
-                            </div>
-
-                        </div>
-                        }
-
-                    </div>
-
-                </div>
-
-                }
-                @else{
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-2">
-                        <button type="button" pButton size="small" (click)="agregarProyecto()" icon="pi pi-plus"
-                            severity="success">Agregar
-                            Proyecto</button>
-                    </div>
-                    <div class="col-2">
-                        <button type="button" pButton size="small" (click)="Comprobacion()"
-                            icon="pi pi-check">Comprobar</button>
-                    </div>
-                </div>
-                <!-- <div class="row">
-                    <div class="col-2"></div>
-                    <div class="col-9">
-                        <p>
-                            <strong>Cantidad:</strong> {{ resultadoFinal2 }}
-                        </p>
-                    </div>
-                </div> -->
-
-                @for(proyecto of proyectoFormGroup; track $index; let i = $index ){
-                <div class="row">
-                    <div class="col-2"></div>
-                    <div class="col-9">
-                        <p-panel [toggleable]="true" toggler="header" header="Proyecto {{i+1}} · Expandir/Contraer"
-                            [collapsed]="proyectoAbierto !== i"
-                            (collapsedChange)="$event !== undefined && onAction(i, $event)">
-
-                            <div [formGroup]="proyecto">
-                                <div class="row mt-1">
-                                    <div class="col-2"></div>
-                                    <div class="col-7">
-
-                                        <div class="campo">
-                                            <p-floatlabel variant="on">
-                                                <p-iconfield>
-                                                    <p-inputicon class="pi pi-search" />
-
-                                                    <p-autocomplete size="small" #busqueda4
-                                                        [suggestions]="sugerencias.get(busqueda4) ?? []"
-                                                        (completeMethod)="filtrarOpciones(busqueda4, Proyecto, 'Proyecto', $event.query)"
-                                                        [minLength]="0" appendTo="body"
-                                                        formControlName="nombre_proyecto" [showClear]="true"
-                                                        (onSelect)="valueChangeProyectos(i,$event.value)"
-                                                        (change)="valueChangeProyectos(i,$any($event.target).value)" />
-                                                    <label>Proyecto {{i+1}}:</label>
-                                                </p-iconfield>
-                                            </p-floatlabel>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mt-1">
-                                    <div class="col-2"></div>
-                                    <div class="col-7">
-                                        <div class="campo">
-                                            <p-floatlabel variant="on">
-                                                <p-iconfield>
-                                                    <p-inputicon class="pi pi-building" />
-
-                                                    <input pInputText id="dependencia" size="small"
-                                                        formControlName="dependencia" pSize="small" readonly />
-                                                    <label for="dependencia">Dependencia:</label>
-                                                </p-iconfield>
-                                            </p-floatlabel>
-                                        </div>
-                                        <p>{{Doe_aux}}</p>
-                                    </div>
-                                </div>
-
-                                <div class="row mt-1">
-                                    <div class="col-2"></div>
-                                    <div class="col-3">
-                                        <div>
-                                            <div class="titulo-con-ayuda">
-                                                <label>Monto:</label>
-                                                <i aria-hidden="true" class="pi pi-question-circle"
-                                                    pTooltip="Introduce el monto numérico">
-                                                </i>
-                                            </div>
-
-                                            <div class="entrada-con-accion">
-                                                <p-floatlabel variant="on">
-                                                    <p-iconfield>
-                                                        <p-inputicon class="pi pi-building" />
-
-                                                        <input pInputText type="number" size="small"
-                                                            formControlName="monto" (input)="onInput2($event,i)"
-                                                            placeholder="0.00" />
-                                                        <label for="monto">Monto:</label>
-                                                    </p-iconfield>
-                                                </p-floatlabel>
-
-                                                <button type="button" pButton size="small"
-                                                    (click)="limpiarMascaraProy(i)" variant="text" aria-label="Limpiar">
-                                                    <i class="pi pi-trash" aria-hidden="true"
-                                                        style="color: rgb(230, 26, 11);">
-                                                    </i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        @if (resultadoFinal_input_proyectos[i]) {
-                                        <p>
-                                            <strong>Cantidad:</strong>
-                                            {{ resultadoFinal_input_proyectos[i] }}
-                                        </p>
-                                        }
-                                    </div>
-                                </div>
-
-                            </div>
-                            <div class="row mt-2">
-                                <div class="col-2"></div>
-                                <div class="col-1">
-                                    <button type="button" pButton size="small" (click)="eliminarProyecto(i,$event)"
-                                        icon="pi pi-trash" severity="danger">Borrar</button>
-                                </div>
-
-                            </div>
-                        </p-panel>
-                    </div>
-                </div>
-
-                }
-
-                }
-
-                }
-                <!-- ASUNTO -->
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-7">
-
-                        <div class="entrada-con-accion">
-                            <p-floatlabel variant="on">
-                                <p-iconfield>
-                                    <p-inputicon class="pi pi-search" />
-                                    <input pInputText class="w-100" formControlName="asunto" />
-                                    <label>Asunto:</label>
-                                </p-iconfield>
-                            </p-floatlabel>
-                            @if (form.get('asunto')?.value) { <button pButton type="button" variant="text"
+            </div>
+            }
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-7">
+                    <label>Asunto:
+                        <div class="entrada-con-accion"><input pInputText class="w-100" formControlName="asunto_r" />
+                            @if (form_r.get('asunto_r')?.value) { <button pButton type="button" variant="text"
                                 icon="pi pi-times" aria-label="Limpiar"
-                                (click)="form.get('asunto')?.setValue('')"></button> }
+                                (click)="form_r.get('asunto_r')?.setValue('')"></button> }
                         </div>
+                    </label>
+                </div>
+            </div>
+            @if(!exits){
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-7">
+                    <div class="campo">
+                        <label>Proyecto Proce:</label>
+                        <div class="entrada-con-accion"><input pInputText class="w-100" formControlName="proyecto_r" />
+                            @if (form_r.get('proyecto_r')?.value) { <button pButton type="button" variant="text"
+                                icon="pi pi-times" aria-label="Limpiar"
+                                (click)="form_r.get('proyecto_r')?.setValue('')"></button> }
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-7">
+                    <label>Dependencia:</label>
+                    <p-autocomplete #busqueda6 [suggestions]="sugerencias.get(busqueda6) ?? []"
+                        (completeMethod)="filtrarOpciones(busqueda6, dependencias, 'nombre', $event.query)"
+                        [minLength]="0" appendTo="body" [(ngModel)]="dep_r" [ngModelOptions]="{standalone: true}"
+                        (onSelect)="valueChangeDoE_R($event.value)"
+                        (change)="valueChangeDoE_R($any($event.target).value)" [showClear]="true"
+                        (onClear)="valueChangeDoE_R('')" />
+
+                </div>
+            </div>
+            }
+            @else{
+            @if(!plus){
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-7">
+
+                    <div class="campo">
+                        <label>Proyecto:</label>
+                        <p-autocomplete #busqueda7 [suggestions]="sugerencias.get(busqueda7) ?? []"
+                            (completeMethod)="filtrarOpciones(busqueda7, Proyecto_r, 'Proyecto', $event.query)"
+                            [minLength]="0" appendTo="body" [showClear]="true" formControlName="proyecto_r"
+                            (onSelect)="valueChangeProyecto_R($event.value)"
+                            (change)="valueChangeProyecto_R($any($event.target).value)" />
 
                     </div>
-                </div>
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-7">
-                        <label for="justificacion">Justificación:</label>
-                        <div class="area-con-accion"><textarea id="justificacion" pTextarea #comments class="w-100"
-                                [autoResize]="true" [maxlength]="maxlength" formControlName="justificacion"
-                                (input)="onValueChange(comments.value)"></textarea>
-                            <div class="custom-styling">
-                                <span class="counter">{{ comments.value.length }}/{{ maxlength }}</span>
-                                <button type="button" pButton (click)="limpiarJustificacion()" variant="text"
-                                    aria-label="Limpiar">
-                                    <i aria-hidden="true" class="pi pi-trash" style="color: rgb(230, 26, 11);"></i>
-                                </button>
+                    @if(!auth_r){
+                    <div class="row mt-3">
+
+                        <div class="col-6">
+                            <div class="campo">
+                                <label>Destinatario:</label>
+                                <p-select appendTo="body" [options]="DestinatarioFiltrado_r"
+                                    formControlName="destinatario_r" [filter]="true"
+                                    (onChange)="valueChangeDestinatarios_R($event.value)" />
 
                             </div>
                         </div>
+                        <div class="col-6">
+                            <label>Cargo:</label><br>
+                            <p>
+                                {{cargo_r}}
+                            </p>
 
-                    </div>
-                </div>
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-4">
-                        <label>Solicitud de afectación presupuestal</label>
-                        <input pInputText class="w-100" formControlName="solicitud_afectacion_presupuestal" />
-                    </div>
-                    <div class="col-2">
-                        <div>
-                            <div class="titulo-con-ayuda"><label>FAM</label><i aria-hidden="true"
-                                    class="pi pi-question-circle" pTooltip="Formato de adecuación de metas"></i></div>
-                            <input pInputText class="w-100" formControlName="formato_adecuacion_metas" />
-                        </div>
-                    </div>
-                    <div class="col-2">
-                        <div class="campo">
-                            <label>Firmantes:</label>
-                            <p-autocomplete #busqueda5 [suggestions]="sugerencias.get(busqueda5) ?? []"
-                                (completeMethod)="filtrarOpciones(busqueda5, copias, 'siglas', $event.query)"
-                                [minLength]="0" appendTo="body" formControlName="copias"
-                                (onSelect)="valueChangeCopias($event.value)"
-                                (change)="valueChangeCopias($any($event.target).value)" />
                         </div>
 
                     </div>
+                    }
+
                 </div>
 
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-5">
-                        @if(copia){
-                        <strong>Firmates Seleccionados:</strong>&nbsp;
-                        @for (elemento of copia.split('/'); track $index) {
-                        <span>
-                            <p-chip [label]="elemento" [removable]="true"
-                                (onRemove)="removeElementFromCopia(elemento)" />&nbsp;
-
-                        </span>
-                        }
-                        }
-                    </div>
-                </div>
-                @if(copia){
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-2">
-                        <button type="button" pButton (click)="clearCopia()" severity="warn" size="small">Limpiar
-                            Todo</button>
-                    </div>
-                </div>
-                }
-
-                @if(cheked){
-                <div class="container">
-                    <div class="row mt-3 justify-content-center">
-                        <div class="acciones-oficio">
-                            @if(!idRegistroSeleccionado){
-                            <button type="button" pButton (click)="GenerarAmpliacion()"
-                                [disabled]="!!!copia.trim() || !!!resultadoFinal.trim() || !form.valid"
-                                icon="pi pi-plus-circle" severity="info" size="small">Generar
-                                Oficio</button>
-                            @if (isDisabled) {
-                            <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
-                                [style]="{ width: '1.5rem', height: '1.5rem' }" />
-                            }
-                            }
-                            @else{
-                            <button type="button" pButton (click)="guardarCambios()"
-                                [disabled]="isDisabled">Guardar</button>
-                            @if (isDisabled) {
-                            <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
-                                [style]="{ width: '1.5rem', height: '1.5rem' }" />
-                            }
-                            <button type="button" pButton (click)="cancelarCambios()" [disabled]="isDisabled"
-                                severity="danger">Cancelar</button>
-                            }
-                        </div>
-                    </div>
-                </div>
-                }
-                @else{
-                <div class="container">
-                    <div class="row mt-3 justify-content-center">
-                        <div class="acciones-oficio">
-                            @if(!idRegistroSeleccionado){
-                            <button type="button" pButton (click)="GenerarAmpliacion()"
-                                [disabled]="!!!copia.trim() || !!!resultadoFinal.trim() || !form.valid"
-                                icon="pi pi-minus-circle" severity="info" size="small" variant="outlined">Generar
-                                Oficio</button>
-
-                            @if (isDisabled) {
-                            <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
-                                [style]="{ width: '1.5rem', height: '1.5rem' }" />
-                            }
-                            }
-                            @else{
-                            <button type="button" pButton (click)="guardarCambios()" severity="primary">Guardar</button>
-                            @if (isDisabled) {
-                            <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
-                                [style]="{ width: '1.5rem', height: '1.5rem' }" />
-                            }
-                            <button type="button" pButton (click)="cancelarCambios()" [disabled]="isDisabled"
-                                severity="danger" size="small">Cancelar</button>
-                            }
-                        </div>
-                    </div>
-                </div>
-                }
-            </form>
-        </p-card>
-        <div class="col-12">
-            <div class="row mt-2 mb-3">
             </div>
-            <p-panel [toggleable]="true" toggler="header" header="Tablero Control · Editar registros"
-                [collapsed]="!isExpandedGroup1" (collapsedChange)="isExpandedGroup1 = !$event">
-                <div class="row mt-2 mb-3">
-                    <p-table [value]="getAmpliaciones" [rows]="5" [paginator]="true" size="small"
-                        [resizableColumns]="true" columnResizeMode="expand" rowGroupMode="subheader"
-                        groupRowsBy="Estado" sortField="Estado" sortMode="multiple" [multiSortMeta]="ordenTablero"
-                        [tableStyle]="{'min-width': '1300px'}" styleClass="p-datatable-sm backups-table" >
-                        <ng-template #caption><p-button label="Exportar Excel" icon="pi pi-file-excel" size="small"
-                                (onClick)="exportarExcel(allData(), 'Ampliaciones_2.xlsx')" /></ng-template>
-                        <ng-template #groupheader let-fila>
-                            <tr>
-                                <th colspan="10">{{ fila.Estado }}</th>
-                            </tr>
-                        </ng-template>
-                        <ng-template #header>
-                            <tr>
-                                @for (col of columnasAmpliaciones; track col.field) {
-                                <th pResizableColumn [pResizableColumnDisabled]="col.field === 'aprobado'" pFrozenColumn
-                                    [frozen]="col.frozen" [style.width.px]="col.width" [pSortableColumn]="col.field"
-                                    [pSortableColumnDisabled]="col.field === 'acciones'">
-                                    {{ col.title }}
-                                    @if (col.field !== 'acciones') {
-                                    <p-sortIcon [field]="col.field" />
-                                    <p-columnFilter [field]="col.field"
-                                        [type]="col.field === 'aprobado' ? 'boolean' : 'text'" display="menu" />
-                                    }
-                                    <button type="button" pButton variant="text" size="small" icon="pi pi-ellipsis-v"
-                                        severity="secondary" [attr.aria-label]="'Opciones de ' + col.title"
-                                        (click)="$event.stopPropagation(); abrirMenuColumna($event, menuColumnas, columnasAmpliaciones, col, getAmpliaciones)"></button>
-                                </th>
-                                }
-                            </tr>
-                        </ng-template>
-                        <ng-template #body let-dataItem>
-                            <tr>
-                                @for (col of columnasAmpliaciones; track col.field) {
-                                <td pFrozenColumn [frozen]="col.frozen" [class.text-center]="col.center">
-                                    @switch (col.field) {
-                                    @case ('acciones') { <button type="button" pButton
-                                        (click)="editarRegistro(dataItem)" class="btn-editar">
-                                        Editar
-                                    </button> }
-                                    @case ('aprobado') { @if(dataItem.aprobado === true){
-                                    <span class="badge bg-success">Autorizado</span>
-                                    }
-                                    @else{
-                                    <span class="badge bg-danger">Improcedencia</span>
-                                    } }
-                                    @case ('created') { {{formatDate(dataItem.created)}} }
-                                    @case ('updated') { {{formatDate(dataItem.updated)}} }
-                                    @default { {{ dataItem[col.field] }} }
-                                    }
-                                </td>
-                                }
-                            </tr>
-                        </ng-template>
-                    </p-table>
+            @if(dep_r){
+            <div class="row">
+                <div class="col-2"></div>
+                <div class="col-9">
+                    <p><strong>DoE:</strong> {{dep_r}}</p>
                 </div>
-            </p-panel>
-            <p></p>
-            <p-panel [toggleable]="true" toggler="header" header="Oficios · Ver y descargar oficios">
-                <div class="row mt-2 mb-3">
-                    <p-table [value]="files" [rows]="5" [paginator]="true" size="small" [resizableColumns]="true"
-                        columnResizeMode="expand" [tableStyle]="{'min-width': '890px'}" [scrollable]="false" styleClass="p-datatable-sm backups-table">
-                        <ng-template #header>
-                            <tr>
-                                @for (col of columnasOficiosAmpliacion; track col.field) {
-                                <th pResizableColumn [pResizableColumnDisabled]="col.field === 'aprobado'" pFrozenColumn
-                                    [frozen]="col.frozen" [style.width.px]="col.width" [pSortableColumn]="col.field"
-                                    [pSortableColumnDisabled]="col.field === 'acciones'">
-                                    {{ col.title }}
-                                    @if (col.field !== 'acciones') {
-                                    <p-sortIcon [field]="col.field" />
-                                    <p-columnFilter [field]="col.field"
-                                        [type]="col.field === 'aprobado' ? 'boolean' : 'text'" display="menu" />
-                                    }
-                                    <button type="button" pButton variant="text" size="small" icon="pi pi-ellipsis-v"
-                                        severity="secondary" [attr.aria-label]="'Opciones de ' + col.title"
-                                        (click)="$event.stopPropagation(); abrirMenuColumna($event, menuColumnas, columnasOficiosAmpliacion, col, files)"></button>
-                                </th>
-                                }
-                            </tr>
-                        </ng-template>
-                        <ng-template #body let-dataItem>
-                            <tr>
-                                @for (col of columnasOficiosAmpliacion; track col.field) {
-                                <td pFrozenColumn [frozen]="col.frozen" [class.text-center]="col.center">
-                                    @switch (col.field) {
-                                    @case ('acciones') { <button type="button" pButton
-                                        (click)="downloadFile(dataItem.name)" size="small" class="btn-descargar me-2"
-                                        severity="info">Descargar</button>
-                                    @if(dataItem.extension === '.pdf' ){
-                                    <button type="button" pButton (click)="openPdfModal(dataItem.base64, dataItem.name)"
-                                        size="small" severity="secondary">Ver
-                                        PDF</button>
-                                    } }
-                                    @default { {{ dataItem[col.field] }} }
-                                    }
-                                </td>
-                                }
-                            </tr>
-                        </ng-template>
-                    </p-table>
+            </div>
+            }
+            }
+            @else{
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-2 mb-2">
+                    <button type="button" pButton (click)="agregarProyecto_R()" icon="pi pi-plus" severity="success"
+                        size="small">Agregar Proyecto</button>
                 </div>
-            </p-panel>
-            <p></p>
-            @if(selectedPdf){
-            <p-dialog [header]="'Oficio: ' + nombre_archivo" [visible]="true"
-                (visibleChange)="!$event && closePdfModal()" [modal]="false" [maximizable]="true" appendTo="body"
-                [baseZIndex]="20000" [style]="{ width: 'min(750px, 95vw)', height: 'min(500px, 90dvh)' }"
-                [contentStyle]="{ flex: '1 1 0', minHeight: '0', padding: '0', overflow: 'hidden' }">
-                <ngx-extended-pdf-viewer [base64Src]="selectedPdf" [height]="'100%'" [showToolbar]="true"
-                    [showPresentationModeButton]="false" />
-            </p-dialog>
+                <div class="col-2">
+                    <button type="button" pButton (click)="Comprobacion_R()" icon="pi pi-check"
+                        size="small">Comprobar</button>
+                </div>
+            </div>
+            @if(resultadoFinal2_r){
+            <div class="row">
+                <div class="col-2"></div>
+                <div class="col-9">
+                    <p>
+                        <strong>Cantidad:</strong> {{ resultadoFinal2_r }}
+                    </p>
+                </div>
+            </div>
             }
 
-        </div>
-    </div>
+            @for(proyecto of proyectoFormGroup_R; track $index; let i = $index ){
+            <div class="row">
+                <div class="col-2"></div>
+                <div class="col-9">
+                    <p-panel [toggleable]="true" toggler="header" header="Proyecto {{i+1}} · Expandir/Contraer"
+                        [collapsed]="proyectoAbiertoR !== i"
+                        (collapsedChange)="$event !== undefined && onAction_R(i, $event)">
 
-</div>
-
-}
-@if (selectedItem === 'Reducciones') {
-<div id="Reducciones">
-    <div class="container">
-        <p-card class="tarjeta-ajuste" header="Reducciones">
-            <div class="opciones-ajuste">
-                <div class="row mt-2">
-                    @if(auth_r){
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>Autorizaciones
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Ajuste es correcto y sera remitido a la DGP"></i>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    }
-                    @else{
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>Improcedencias
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Ajuste es incorrecto y sera remitido a la Dependencia Solicitante"></i>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    }
-                    <div class="col-6 d-flex justify-content-center">
-
-                        <p-toggleswitch ariaLabel="Autorizaciones o improcedencias" [(ngModel)]="auth_r"
-                            [ngClass]="{ 'switch-on': auth_r, 'switch-off': !auth_r }"
-                            (onChange)="onChangeProcedencias_R($event.checked)" />
-                    </div>
-                </div>
-                <div class="row mt-2">
-                    @if(exits){
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>Q Existente
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Proyecto existe en catalogo y solo debe hacer una busqueda"></i>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    }
-                    @else{
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>Q Nuevo
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Proyecto No existe en el catalogo, debe ser ingresado manualmente"></i>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    }
-                    <div class="col-6 d-flex justify-content-center">
-
-                        <p-toggleswitch ariaLabel="Proyecto existente o nuevo" [(ngModel)]="exits"
-                            [ngClass]="{ 'switch-on': exits, 'switch-off': !exits }"
-                            (onChange)="onChangeProyectosNuevos_R($event.checked)" />
-                    </div>
-                </div>
-                <div class="row mt-2">
-                    @if(!plus){
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>1 Proyecto
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Ajuste cuenta con un Proyecto"></i>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    }
-                    @else{
-                    <div class="row mt-2 mb-2">
-                        <div>
-                            <label>+ 1 Proyectos
-                                <span style="margin-left: 0.2rem;">
-                                    <i aria-hidden="true" class="pi pi-question-circle"
-                                        pTooltip="El Ajuste cuenta con mas Un proyecto afectado"></i>
-                                </span>
-                            </label>
-                        </div>
-                    </div>
-                    }
-                    <div class="col-6 d-flex justify-content-center">
-
-                        <p-toggleswitch ariaLabel="Uno o varios proyectos" [(ngModel)]="plus"
-                            [ngClass]="{ 'switch-on': plus, 'switch-off': !plus }"
-                            (onChange)="onChangeProyectosMas_R($event.checked)" />
-                    </div>
-                </div>
-
-            </div>
-            <form [formGroup]="form_r">
-                <div class="row mt-3">
-                    <div class="col-2"></div>
-                    <div class="col-3 d-flex justify-content-start">
-                        @let control_numero_circular_r = form_r.get('numero_circular_r');
-                        @let error_numero_circular_r = control_numero_circular_r?.invalid &&
-                        (control_numero_circular_r?.dirty || control_numero_circular_r?.touched);
-                        <div class="dato-validado" [class.con-error]="error_numero_circular_r">
-                            <label for="numero_circular_r">Número de circular</label>
-                            <div class="control-validado">
-                                <input id="numero_circular_r" pInputText formControlName="numero_circular_r" required
-                                    [attr.aria-invalid]="!!error_numero_circular_r"
-                                    [attr.aria-describedby]="error_numero_circular_r ? 'numero_circular_r-error' : 'numero_circular_r-ayuda'" />
-                                @if (error_numero_circular_r) { <i class="pi pi-exclamation-circle"
-                                    aria-hidden="true"></i> }
-                            </div>
-                            @if (error_numero_circular_r) {
-                            <small id="numero_circular_r-error" role="alert">Formato inválido. Use cuatro dígitos, por
-                                ejemplo 0066.</small>
-                            } @else {
-                            <small class="ayuda-al-foco" id="numero_circular_r-ayuda">Use cuatro dígitos, por ejemplo
-                                0066.</small>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="col-3">
-                        @let control_oficio_atencion_r = form_r.get('oficio_atencion_r');
-                        @let error_oficio_atencion_r = control_oficio_atencion_r?.invalid &&
-                        (control_oficio_atencion_r?.dirty || control_oficio_atencion_r?.touched);
-                        <div class="dato-validado" [class.con-error]="error_oficio_atencion_r">
-                            <label for="oficio_atencion_r">Oficio de atención</label>
-                            <div class="control-validado">
-                                <input id="oficio_atencion_r" pInputText formControlName="oficio_atencion_r" required
-                                    [attr.aria-invalid]="!!error_oficio_atencion_r"
-                                    [attr.aria-describedby]="error_oficio_atencion_r ? 'oficio_atencion_r-error' : 'oficio_atencion_r-ayuda'" />
-                                @if (error_oficio_atencion_r) { <i class="pi pi-exclamation-circle"
-                                    aria-hidden="true"></i> }
-                            </div>
-                            @if (error_oficio_atencion_r) {
-                            <small id="oficio_atencion_r-error" role="alert">Formato inválido. Use el formato
-                                XXX/0000/0000. Separe varios oficios con coma o con «y».</small>
-                            } @else {
-                            <small class="ayuda-al-foco" id="oficio_atencion_r-ayuda">Use el formato XXX/0000/0000.
-                                Separe varios oficios con coma o con «y».</small>
-                            }
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row mt-3">
-                    <div class="col-2"></div>
-                    <div class="col-2">
-                        <label>Fecha</label>
-                        <p-datepicker [showIcon]="true" appendTo="body" formControlName="fecha_r" />
-                    </div>
-                    <div class="col-3">
-                        <div>
-                            <div class="titulo-con-ayuda"><label>Monto:</label><i aria-hidden="true"
-                                    class="pi pi-question-circle"
-                                    pTooltip="Tenga en cuanta el patron de la cantidad a introducir... ___,___,___.__ -> Millones,Miles,Centenas.Decimales"></i>
-                            </div>
-                            <div class="entrada-con-accion"><i class="pi pi-dollar" aria-hidden="true"></i><p-inputmask
-                                    [autoClear]="false" [mask]="mask_reducciones" [ngModel]="resultadoFinal_r_input"
-                                    [ngModelOptions]="{standalone: true}"
-                                    (ngModelChange)="resultadoFinal_r_input = $event ?? ''; onInput_R(resultadoFinal_r_input)" /><button
-                                    type="button" pButton (click)="limpiarMascara_R()" variant="text"
-                                    aria-label="Limpiar">
-                                    <i aria-hidden="true" class="pi pi-trash" style="color: rgb(230, 26, 11);"></i>
-                                </button></div>
-                        </div>
-                    </div>
-                </div>
-                @if (resultadoFinal_r) {
-                <div class="row">
-                    <div class="col-2"></div>
-                    <div class="col-9">
-                        <div class="p-2">
-                            <strong>Resultado:</strong> {{ resultadoFinal_r }}
-                        </div>
-                    </div>
-                </div>
-                }
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-7">
-                        <label>Asunto:
-                            <div class="entrada-con-accion"><input pInputText class="w-100"
-                                    formControlName="asunto_r" />
-                                @if (form_r.get('asunto_r')?.value) { <button pButton type="button" variant="text"
-                                    icon="pi pi-times" aria-label="Limpiar"
-                                    (click)="form_r.get('asunto_r')?.setValue('')"></button> }
-                            </div>
-                        </label>
-                    </div>
-                </div>
-                @if(!exits){
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-7">
-                        <div class="campo">
-                            <label>Proyecto Proce:</label>
-                            <div class="entrada-con-accion"><input pInputText class="w-100"
-                                    formControlName="proyecto_r" />
-                                @if (form_r.get('proyecto_r')?.value) { <button pButton type="button" variant="text"
-                                    icon="pi pi-times" aria-label="Limpiar"
-                                    (click)="form_r.get('proyecto_r')?.setValue('')"></button> }
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-7">
-                        <label>Dependencia:</label>
-                        <p-autocomplete #busqueda6 [suggestions]="sugerencias.get(busqueda6) ?? []"
-                            (completeMethod)="filtrarOpciones(busqueda6, dependencias, 'nombre', $event.query)"
-                            [minLength]="0" appendTo="body" [(ngModel)]="dep_r" [ngModelOptions]="{standalone: true}"
-                            (onSelect)="valueChangeDoE_R($event.value)"
-                            (change)="valueChangeDoE_R($any($event.target).value)" [showClear]="true"
-                            (onClear)="valueChangeDoE_R('')" />
-
-                    </div>
-                </div>
-                }
-                @else{
-                @if(!plus){
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-7">
-
-                        <div class="campo">
-                            <label>Proyecto:</label>
-                            <p-autocomplete #busqueda7 [suggestions]="sugerencias.get(busqueda7) ?? []"
-                                (completeMethod)="filtrarOpciones(busqueda7, Proyecto_r, 'Proyecto', $event.query)"
-                                [minLength]="0" appendTo="body" [showClear]="true" formControlName="proyecto_r"
-                                (onSelect)="valueChangeProyecto_R($event.value)"
-                                (change)="valueChangeProyecto_R($any($event.target).value)" />
-
-                        </div>
-                        @if(!auth_r){
-                        <div class="row mt-3">
-
-                            <div class="col-6">
-                                <div class="campo">
-                                    <label>Destinatario:</label>
-                                    <p-select appendTo="body" [options]="DestinatarioFiltrado_r"
-                                        formControlName="destinatario_r" [filter]="true"
-                                        (onChange)="valueChangeDestinatarios_R($event.value)" />
-
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <label>Cargo:</label><br>
-                                <p>
-                                    {{cargo_r}}
-                                </p>
-
-                            </div>
-
-                        </div>
-                        }
-
-                    </div>
-
-                </div>
-                @if(dep_r){
-                <div class="row">
-                    <div class="col-2"></div>
-                    <div class="col-9">
-                        <p><strong>DoE:</strong> {{dep_r}}</p>
-                    </div>
-                </div>
-                }
-                }
-                @else{
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-2 mb-2">
-                        <button type="button" pButton (click)="agregarProyecto_R()" icon="pi pi-plus" severity="success"
-                            size="small">Agregar Proyecto</button>
-                    </div>
-                    <div class="col-2">
-                        <button type="button" pButton (click)="Comprobacion_R()" icon="pi pi-check"
-                            size="small">Comprobar</button>
-                    </div>
-                </div>
-                @if(resultadoFinal2_r){
-                <div class="row">
-                    <div class="col-2"></div>
-                    <div class="col-9">
-                        <p>
-                            <strong>Cantidad:</strong> {{ resultadoFinal2_r }}
-                        </p>
-                    </div>
-                </div>
-                }
-
-                @for(proyecto of proyectoFormGroup_R; track $index; let i = $index ){
-                <div class="row">
-                    <div class="col-2"></div>
-                    <div class="col-9">
-                        <p-panel [toggleable]="true" toggler="header" header="Proyecto {{i+1}} · Expandir/Contraer"
-                            [collapsed]="proyectoAbiertoR !== i"
-                            (collapsedChange)="$event !== undefined && onAction_R(i, $event)">
-
-                            <div [formGroup]="proyecto">
-                                <div class="row mt-1">
-                                    <div class="col-2"></div>
-                                    <div class="col-7">
-
-                                        <div class="campo">
-                                            <label>Proyecto:{{i+1}}</label>
-                                            <p-autocomplete #busqueda8 [suggestions]="sugerencias.get(busqueda8) ?? []"
-                                                (completeMethod)="filtrarOpciones(busqueda8, Proyecto, 'Proyecto', $event.query)"
-                                                [minLength]="0" appendTo="body" formControlName="nombre_proyecto_r"
-                                                (onSelect)="valueChangeProyectos_R(i,$event.value)"
-                                                (change)="valueChangeProyectos_R(i,$any($event.target).value)" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mt-1">
-                                    <div class="col-2"></div>
-                                    <div class="col-7">
-                                        <div class="campo">
-                                            <label>Dependencia:</label>
-                                            <input pInputText class="w-100" formControlName="dependencia_r"
-                                                [readonly]="true" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mt-1">
-                                    <div class="col-2"></div>
-                                    <div class="col-3">
-                                        <div>
-                                            <div class="titulo-con-ayuda"><label>Monto:</label><i aria-hidden="true"
-                                                    class="pi pi-question-circle"
-                                                    pTooltip="Tenga en cuanta el patron de la cantidad a introducir... ___,___,___.__ -> Millones,Miles,Centenas.Decimales"></i>
-                                            </div>
-                                            <div class="entrada-con-accion"><i class="pi pi-dollar"
-                                                    aria-hidden="true"></i><p-inputmask [autoClear]="false"
-                                                    [mask]="mask_reducciones" formControlName="monto_r"
-                                                    (input)="onInput2_R($event)" /><button type="button" pButton
-                                                    (click)="limpiarMascaraProy_R(i)" variant="text"
-                                                    aria-label="Limpiar">
-                                                    <i aria-hidden="true" class="pi pi-trash"
-                                                        style="color: rgb(230, 26, 11);"></i>
-                                                </button></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                            <div class="row mt-2">
+                        <div [formGroup]="proyecto">
+                            <div class="row mt-1">
                                 <div class="col-2"></div>
-                                <div class="col-1">
-                                    <button type="button" pButton (click)="eliminarProyecto_R(i,$event)"
-                                        icon="pi pi-trash" severity="danger" size="small">Borrar</button>
+                                <div class="col-7">
+
+                                    <div class="campo">
+                                        <label>Proyecto:{{i+1}}</label>
+                                        <p-autocomplete #busqueda8 [suggestions]="sugerencias.get(busqueda8) ?? []"
+                                            (completeMethod)="filtrarOpciones(busqueda8, Proyecto, 'Proyecto', $event.query)"
+                                            [minLength]="0" appendTo="body" formControlName="nombre_proyecto_r"
+                                            (onSelect)="valueChangeProyectos_R(i,$event.value)"
+                                            (change)="valueChangeProyectos_R(i,$any($event.target).value)" />
+                                    </div>
                                 </div>
-
                             </div>
-                        </p-panel>
-                    </div>
-                </div>
 
-                }
-
-                }
-
-                }
-
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-7">
-                        <label for="justificacion_r">Justificación:</label>
-                        <div class="area-con-accion"><textarea id="justificacion_r" pTextarea #comments class="w-100"
-                                [autoResize]="true" [maxlength]="maxlength" formControlName="justificacion_r"
-                                (input)="onValueChange_R(comments.value)"></textarea>
-                            <div class="custom-styling">
-                                <span class="counter">{{ comments.value.length }}/{{ maxlength }}</span>
-                                <button type="button" pButton (click)="limpiarJustificacio_R()" variant="text"
-                                    aria-label="Limpiar">
-                                    <i aria-hidden="true" class="pi pi-trash" style="color: rgb(230, 26, 11);"></i>
-                                </button>
+                            <div class="row mt-1">
+                                <div class="col-2"></div>
+                                <div class="col-7">
+                                    <div class="campo">
+                                        <label>Dependencia:</label>
+                                        <input pInputText class="w-100" formControlName="dependencia_r"
+                                            [readonly]="true" />
+                                    </div>
+                                </div>
                             </div>
+
+                            <div class="row mt-1">
+                                <div class="col-2"></div>
+                                <div class="col-3">
+                                    <div>
+                                        <div class="titulo-con-ayuda"><label>Monto:</label><i aria-hidden="true"
+                                                class="pi pi-question-circle"
+                                                pTooltip="Tenga en cuanta el patron de la cantidad a introducir... ___,___,___.__ -> Millones,Miles,Centenas.Decimales"></i>
+                                        </div>
+                                        <div class="entrada-con-accion"><i class="pi pi-dollar"
+                                                aria-hidden="true"></i><p-inputmask [autoClear]="false"
+                                                [mask]="mask_reducciones" formControlName="monto_r"
+                                                (input)="onInput2_R($event)" /><button type="button" pButton
+                                                (click)="limpiarMascaraProy_R(i)" variant="text" aria-label="Limpiar">
+                                                <i aria-hidden="true" class="pi pi-trash"
+                                                    style="color: rgb(230, 26, 11);"></i>
+                                            </button></div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
+                        <div class="row mt-2">
+                            <div class="col-2"></div>
+                            <div class="col-1">
+                                <button type="button" pButton (click)="eliminarProyecto_R(i,$event)" icon="pi pi-trash"
+                                    severity="danger" size="small">Borrar</button>
+                            </div>
 
-                    </div>
-                </div>
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-3">
-                        <label>Solicitud de afectación presupuestal</label>
-                        <input pInputText class="w-100" formControlName="solicitud_afectacion_presupuestal_r" />
-                    </div>
-                    <div class="col-2">
-                        <div>
-                            <div class="titulo-con-ayuda"><label>FAM</label><i aria-hidden="true"
-                                    class="pi pi-question-circle" pTooltip="Formato de adecuación de metas"></i></div>
-                            <input pInputText class="w-100" formControlName="formato_adecuacion_metas_r" />
                         </div>
-                    </div>
-                    <div class="col-3">
-                        <div class="campo">
-                            <label>Firmantes:</label>
-                            <p-autocomplete #busqueda9 [suggestions]="sugerencias.get(busqueda9) ?? []"
-                                (completeMethod)="filtrarOpciones(busqueda9, copias, 'siglas', $event.query)"
-                                [minLength]="0" appendTo="body" formControlName="copias_r"
-                                (onSelect)="valueChangeCopias_R($event.value)"
-                                (change)="valueChangeCopias_R($any($event.target).value)" />
-                        </div>
-
-                    </div>
+                    </p-panel>
                 </div>
-
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-5">
-                        @if(copia_r){
-                        <strong>Firmates Seleccionados:</strong>&nbsp;
-                        @for (elemento of copia_r.split('/'); track $index) {
-                        <span>
-                            <p-chip [label]="elemento" [removable]="true"
-                                (onRemove)="removeElementFromCopia_R(elemento)" />&nbsp;
-
-                        </span>
-                        }
-                        }
-                    </div>
-                </div>
-                @if(copia_r){
-                <div class="row mt-2">
-                    <div class="col-2"></div>
-                    <div class="col-2">
-                        <button type="button" pButton (click)="clearCopia_R()" class="btn btn-warning btn-sm">Limpiar
-                            Todo</button>
-                    </div>
-                </div>
-                }
-
-                <div class="container">
-                    <div class="row mt-3 justify-content-center">
-                        <div class="acciones-oficio">
-                            @if(!idRegistroSeleccionado_r){
-                            <button type="button" pButton (click)="GenerarReduccion()"
-                                [disabled]="!!!copia_r.trim() || !!!resultadoFinal_r.trim() || !form_r.valid"
-                                icon="pi pi-plus-circle" severity="info" size="small">Generar Oficio</button>
-                            @if (isDisabled) {
-                            <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
-                                [style]="{ width: '1.5rem', height: '1.5rem' }" />
-                            }
-                            }
-                            @else{
-                            <button type="button" pButton (click)="guardarCambiosReducciones()" [disabled]="isDisabled"
-                                severity="primary" size="small"> Guardar</button>
-                            @if (isDisabled) {
-                            <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
-                                [style]="{ width: '1.5rem', height: '1.5rem' }" />
-                            }
-                            <button type="button" pButton (click)="cancelarCambiosReducciones()" [disabled]="isDisabled"
-                                severity="danger" size="small">Cancelar</button>
-
-                            }
-                        </div>
-                    </div>
-                </div>
-            </form>
-        </p-card>
-        <div class="col-12">
-            <div class="row mt-2 mb-3">
             </div>
-            <p-panel [toggleable]="true" toggler="header" header="Tablero Control · Editar registros"
-                [collapsed]="!isExpandedGroup1" (collapsedChange)="isExpandedGroup1 = !$event">
-                <div class="row mt-2 mb-3">
-                    <p-table [value]="getReducciones" [rows]="5" [paginator]="true" size="small"
-                        [resizableColumns]="true" columnResizeMode="expand" rowGroupMode="subheader"
-                        groupRowsBy="Estado" sortField="Estado" sortMode="multiple" [multiSortMeta]="ordenTablero"
-                        [tableStyle]="{'min-width': '1300px'}" [scrollable]="false" styleClass="p-datatable-sm backups-table">
-                        <ng-template #caption><p-button label="Exportar Excel" icon="pi pi-file-excel" size="small"
-                                (onClick)="exportarExcel(allData_R(), 'Reducciones.xlsx')" /></ng-template>
-                        <ng-template #groupheader let-fila>
-                            <tr>
-                                <th colspan="10">{{ fila.Estado }}</th>
-                            </tr>
-                        </ng-template>
-                        <ng-template #header>
-                            <tr>
-                                @for (col of columnasReducciones; track col.field) {
-                                <th pResizableColumn [pResizableColumnDisabled]="col.field === 'aprobado'" pFrozenColumn
-                                    [frozen]="col.frozen" [style.width.px]="col.width" [pSortableColumn]="col.field"
-                                    [pSortableColumnDisabled]="col.field === 'acciones'">
-                                    {{ col.title }}
-                                    @if (col.field !== 'acciones') {
-                                    <p-sortIcon [field]="col.field" />
-                                    <p-columnFilter [field]="col.field"
-                                        [type]="col.field === 'aprobado' ? 'boolean' : 'text'" display="menu" />
-                                    }
-                                    <button type="button" pButton variant="text" size="small" icon="pi pi-ellipsis-v"
-                                        severity="secondary" [attr.aria-label]="'Opciones de ' + col.title"
-                                        (click)="$event.stopPropagation(); abrirMenuColumna($event, menuColumnas, columnasReducciones, col, getReducciones)"></button>
-                                </th>
-                                }
-                            </tr>
-                        </ng-template>
-                        <ng-template #body let-dataItem>
-                            <tr>
-                                @for (col of columnasReducciones; track col.field) {
-                                <td pFrozenColumn [frozen]="col.frozen" [class.text-center]="col.center">
-                                    @switch (col.field) {
-                                    @case ('acciones') { <button type="button" pButton
-                                        (click)="editarRegistro_R(dataItem)" class="btn-editar" size="small">
-                                        Editar
-                                    </button> }
-                                    @case ('aprobado') { @if(dataItem.aprobado === true){
-                                    <span class="badge bg-success">Autorizado</span>
-                                    }
-                                    @else{
-                                    <span class="badge bg-danger">Improcedencia</span>
-                                    } }
-                                    @case ('created') { {{formatDate(dataItem.created)}} }
-                                    @case ('updated') { {{formatDate(dataItem.updated)}} }
-                                    @default { {{ dataItem[col.field] }} }
-                                    }
-                                </td>
-                                }
-                            </tr>
-                        </ng-template>
-                    </p-table>
-                </div>
-            </p-panel>
-            <p></p>
-            <p-panel [toggleable]="true" toggler="header" header="Oficios · Ver y descargar oficios">
-                <div class="row mt-2 mb-3">
-                    <p-table [value]="files_reduccion" [rows]="5" [paginator]="true" size="small"
-                        [resizableColumns]="true" columnResizeMode="expand" [tableStyle]="{'min-width': '890px'}"
-                        [scrollable]="false" styleClass="p-datatable-sm backups-table">
-                        <ng-template #header>
-                            <tr>
-                                @for (col of columnasOficiosReduccion; track col.field) {
-                                <th pResizableColumn [pResizableColumnDisabled]="col.field === 'aprobado'" pFrozenColumn
-                                    [frozen]="col.frozen" [style.width.px]="col.width" [pSortableColumn]="col.field"
-                                    [pSortableColumnDisabled]="col.field === 'acciones'">
-                                    {{ col.title }}
-                                    @if (col.field !== 'acciones') {
-                                    <p-sortIcon [field]="col.field" />
-                                    <p-columnFilter [field]="col.field"
-                                        [type]="col.field === 'aprobado' ? 'boolean' : 'text'" display="menu" />
-                                    }
-                                    <button type="button" pButton variant="text" size="small" icon="pi pi-ellipsis-v"
-                                        severity="secondary" [attr.aria-label]="'Opciones de ' + col.title"
-                                        (click)="$event.stopPropagation(); abrirMenuColumna($event, menuColumnas, columnasOficiosReduccion, col, files_reduccion)"></button>
-                                </th>
-                                }
-                            </tr>
-                        </ng-template>
-                        <ng-template #body let-dataItem>
-                            <tr>
-                                @for (col of columnasOficiosReduccion; track col.field) {
-                                <td pFrozenColumn [frozen]="col.frozen" [class.text-center]="col.center">
-                                    @switch (col.field) {
-                                    @case ('acciones') { <button type="button" pButton
-                                        (click)="downloadFile_R(dataItem.name)" class="btn-descargar me-2"
-                                        severity="info" size="small">Descargar</button>
-                                    @if(dataItem.extension === '.pdf' ){
-                                    <button type="button" pButton
-                                        (click)="openPdfModal_R(dataItem.base64, dataItem.name)" severity="secondary"
-                                        size="small">Ver
-                                        PDF</button>
-                                    } }
-                                    @default { {{ dataItem[col.field] }} }
-                                    }
-                                </td>
-                                }
-                            </tr>
-                        </ng-template>
-                    </p-table>
-                </div>
-            </p-panel>
-            <p></p>
-            @if(selectedPdf_r){
-            <p-dialog [header]="'Oficio: ' + nombre_archivo_r" [visible]="true"
-                (visibleChange)="!$event && closePdfModal_R()" [modal]="false" [maximizable]="true" appendTo="body"
-                [baseZIndex]="20000" [style]="{ width: 'min(750px, 95vw)', height: 'min(500px, 90dvh)' }"
-                [contentStyle]="{ flex: '1 1 0', minHeight: '0', padding: '0', overflow: 'hidden' }">
-                <ngx-extended-pdf-viewer [base64Src]="selectedPdf_r" [height]="'100%'" [showToolbar]="true"
-                    [showPresentationModeButton]="false" />
-            </p-dialog>
+
             }
 
+            }
+
+            }
+
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-7">
+                    <label for="justificacion_r">Justificación:</label>
+                    <div class="area-con-accion"><textarea id="justificacion_r" pTextarea #comments class="w-100"
+                            [autoResize]="true" [maxlength]="maxlength" formControlName="justificacion_r"
+                            (input)="onValueChange_R(comments.value)"></textarea>
+                        <div class="custom-styling">
+                            <span class="counter">{{ comments.value.length }}/{{ maxlength }}</span>
+                            <button type="button" pButton (click)="limpiarJustificacio_R()" variant="text"
+                                aria-label="Limpiar">
+                                <i aria-hidden="true" class="pi pi-trash" style="color: rgb(230, 26, 11);"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-3">
+                    <label>Solicitud de afectación presupuestal</label>
+                    <input pInputText class="w-100" formControlName="solicitud_afectacion_presupuestal_r" />
+                </div>
+                <div class="col-2">
+                    <div>
+                        <div class="titulo-con-ayuda"><label>FAM</label><i aria-hidden="true"
+                                class="pi pi-question-circle" pTooltip="Formato de adecuación de metas"></i></div>
+                        <input pInputText class="w-100" formControlName="formato_adecuacion_metas_r" />
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="campo">
+                        <label>Firmantes:</label>
+                        <p-autocomplete #busqueda9 [suggestions]="sugerencias.get(busqueda9) ?? []"
+                            (completeMethod)="filtrarOpciones(busqueda9, copias, 'siglas', $event.query)"
+                            [minLength]="0" appendTo="body" formControlName="copias_r"
+                            (onSelect)="valueChangeCopias_R($event.value)"
+                            (change)="valueChangeCopias_R($any($event.target).value)" />
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-5">
+                    @if(copia_r){
+                    <strong>Firmates Seleccionados:</strong>&nbsp;
+                    @for (elemento of copia_r.split('/'); track $index) {
+                    <span>
+                        <p-chip [label]="elemento" [removable]="true"
+                            (onRemove)="removeElementFromCopia_R(elemento)" />&nbsp;
+
+                    </span>
+                    }
+                    }
+                </div>
+            </div>
+            @if(copia_r){
+            <div class="row mt-2">
+                <div class="col-2"></div>
+                <div class="col-2">
+                    <button type="button" pButton (click)="clearCopia_R()" class="btn btn-warning btn-sm">Limpiar
+                        Todo</button>
+                </div>
+            </div>
+            }
+
+            <div class="container">
+                <div class="row mt-3 justify-content-center">
+                    <div class="acciones-oficio">
+                        @if(!idRegistroSeleccionado_r){
+                        <button type="button" pButton (click)="GenerarReduccion()"
+                            [disabled]="!!!copia_r.trim() || !!!resultadoFinal_r.trim() || !form_r.valid"
+                            icon="pi pi-plus-circle" severity="info" size="small">Generar Oficio</button>
+                        @if (isDisabled) {
+                        <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
+                            [style]="{ width: '1.5rem', height: '1.5rem' }" />
+                        }
+                        }
+                        @else{
+                        <button type="button" pButton (click)="guardarCambiosReducciones()" [disabled]="isDisabled"
+                            severity="primary" size="small"> Guardar</button>
+                        @if (isDisabled) {
+                        <p-progress-spinner class="progreso-oficio" ariaLabel="Procesando oficio" strokeWidth="5"
+                            [style]="{ width: '1.5rem', height: '1.5rem' }" />
+                        }
+                        <button type="button" pButton (click)="cancelarCambiosReducciones()" [disabled]="isDisabled"
+                            severity="danger" size="small">Cancelar</button>
+
+                        }
+                    </div>
+                </div>
+            </div>
+        </form>
+    </p-card>
+    <div class="col-12">
+        <div class="row mt-2 mb-3">
         </div>
+        <p-panel [toggleable]="true" toggler="header" header="Tablero Control · Editar registros"
+            [collapsed]="!isExpandedGroup1" (collapsedChange)="isExpandedGroup1 = !$event">
+            <div class="row mt-2 mb-3">
+                <p-table [value]="getReducciones" [rows]="5" [paginator]="true" size="small" [resizableColumns]="true"
+                    columnResizeMode="expand" rowGroupMode="subheader" groupRowsBy="Estado" sortField="Estado"
+                    sortMode="multiple" [multiSortMeta]="ordenTablero" [tableStyle]="{'min-width': '1300px'}"
+                    [scrollable]="false" styleClass="p-datatable-sm backups-table">
+                    <ng-template #caption><p-button label="Exportar Excel" icon="pi pi-file-excel" size="small"
+                            (onClick)="exportarExcel(allData_R(), 'Reducciones.xlsx')" /></ng-template>
+                    <ng-template #groupheader let-fila>
+                        <tr>
+                            <th colspan="10">{{ fila.Estado }}</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template #header>
+                        <tr>
+                            @for (col of columnasReducciones; track col.field) {
+                            <th pResizableColumn [pResizableColumnDisabled]="col.field === 'aprobado'" pFrozenColumn
+                                [frozen]="col.frozen" [style.width.px]="col.width" [pSortableColumn]="col.field"
+                                [pSortableColumnDisabled]="col.field === 'acciones'">
+                                {{ col.title }}
+                                @if (col.field !== 'acciones') {
+                                <p-sortIcon [field]="col.field" />
+                                <p-columnFilter [field]="col.field"
+                                    [type]="col.field === 'aprobado' ? 'boolean' : 'text'" display="menu" />
+                                }
+                                <button type="button" pButton variant="text" size="small" icon="pi pi-ellipsis-v"
+                                    severity="secondary" [attr.aria-label]="'Opciones de ' + col.title"
+                                    (click)="$event.stopPropagation(); abrirMenuColumna($event, menuColumnas, columnasReducciones, col, getReducciones)"></button>
+                            </th>
+                            }
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-dataItem>
+                        <tr>
+                            @for (col of columnasReducciones; track col.field) {
+                            <td pFrozenColumn [frozen]="col.frozen" [class.text-center]="col.center">
+                                @switch (col.field) {
+                                @case ('acciones') { <button type="button" pButton (click)="editarRegistro_R(dataItem)"
+                                    class="btn-editar" size="small">
+                                    Editar
+                                </button> }
+                                @case ('aprobado') { @if(dataItem.aprobado === true){
+                                <span class="badge bg-success">Autorizado</span>
+                                }
+                                @else{
+                                <span class="badge bg-danger">Improcedencia</span>
+                                } }
+                                @case ('created') { {{formatDate(dataItem.created)}} }
+                                @case ('updated') { {{formatDate(dataItem.updated)}} }
+                                @default { {{ dataItem[col.field] }} }
+                                }
+                            </td>
+                            }
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </p-panel>
+        <p></p>
+        <p-panel [toggleable]="true" toggler="header" header="Oficios · Ver y descargar oficios">
+            <div class="row mt-2 mb-3">
+                <p-table [value]="files_reduccion" [rows]="5" [paginator]="true" size="small" [resizableColumns]="true"
+                    columnResizeMode="expand" [tableStyle]="{'min-width': '890px'}" [scrollable]="false"
+                    styleClass="p-datatable-sm backups-table">
+                    <ng-template #header>
+                        <tr>
+                            @for (col of columnasOficiosReduccion; track col.field) {
+                            <th pResizableColumn [pResizableColumnDisabled]="col.field === 'aprobado'" pFrozenColumn
+                                [frozen]="col.frozen" [style.width.px]="col.width" [pSortableColumn]="col.field"
+                                [pSortableColumnDisabled]="col.field === 'acciones'">
+                                {{ col.title }}
+                                @if (col.field !== 'acciones') {
+                                <p-sortIcon [field]="col.field" />
+                                <p-columnFilter [field]="col.field"
+                                    [type]="col.field === 'aprobado' ? 'boolean' : 'text'" display="menu" />
+                                }
+                                <button type="button" pButton variant="text" size="small" icon="pi pi-ellipsis-v"
+                                    severity="secondary" [attr.aria-label]="'Opciones de ' + col.title"
+                                    (click)="$event.stopPropagation(); abrirMenuColumna($event, menuColumnas, columnasOficiosReduccion, col, files_reduccion)"></button>
+                            </th>
+                            }
+                        </tr>
+                    </ng-template>
+                    <ng-template #body let-dataItem>
+                        <tr>
+                            @for (col of columnasOficiosReduccion; track col.field) {
+                            <td pFrozenColumn [frozen]="col.frozen" [class.text-center]="col.center">
+                                @switch (col.field) {
+                                @case ('acciones') { <button type="button" pButton
+                                    (click)="downloadFile_R(dataItem.name)" class="btn-descargar me-2" severity="info"
+                                    size="small">Descargar</button>
+                                @if(dataItem.extension === '.pdf' ){
+                                <button type="button" pButton (click)="openPdfModal_R(dataItem.base64, dataItem.name)"
+                                    severity="secondary" size="small">Ver
+                                    PDF</button>
+                                } }
+                                @default { {{ dataItem[col.field] }} }
+                                }
+                            </td>
+                            }
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </p-panel>
+        <p></p>
+        @if(selectedPdf_r){
+        <p-dialog [header]="'Oficio: ' + nombre_archivo_r" [visible]="true"
+            (visibleChange)="!$event && closePdfModal_R()" [modal]="false" [maximizable]="true" appendTo="body"
+            [baseZIndex]="20000" [style]="{ width: 'min(750px, 95vw)', height: 'min(500px, 90dvh)' }"
+            [contentStyle]="{ flex: '1 1 0', minHeight: '0', padding: '0', overflow: 'hidden' }">
+            <ngx-extended-pdf-viewer [base64Src]="selectedPdf_r" [height]="'100%'" [showToolbar]="true"
+                [showPresentationModeButton]="false" />
+        </p-dialog>
+        }
+
     </div>
 </div>
 }

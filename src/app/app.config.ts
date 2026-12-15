@@ -36,9 +36,13 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     // Animaciones necesarias para PrimeNG 
     provideAnimationsAsync(),
-    providePrimeNG({ theme: { preset: Aura,options: {
-darkModeSelector: '.dark'
-} }}),
+    providePrimeNG(
+      { theme: 
+        { preset: Aura,options: 
+          {darkModeSelector: '.dark'} 
+        },
+         overlayAppendTo: 'body'
+      }),
     // Servicios
     AuthService,
     UserService,

@@ -30,6 +30,8 @@ export class CircularComponent {
       icon: 'pi pi-file-word',
       command: () => {
         this.selected = 'Circular';
+        this.drawerVisible = false
+        
       }
     },
     { separator: true },
@@ -38,6 +40,7 @@ export class CircularComponent {
       icon: 'pi pi-check-square',
       command: () => {
         this.selected = 'Indicadores';
+        this.drawerVisible = false
       }
     },
     { separator: true },
@@ -47,6 +50,7 @@ export class CircularComponent {
           icon: 'pi pi-eye',
           command: () => {
             this.selected = 'Seguimiento Actividades Vencidas';
+            this.drawerVisible = false
           }
         },
          { separator: true },
@@ -55,6 +59,7 @@ export class CircularComponent {
           icon: 'pi pi-file-check',
           command: () => {
             this.selected = 'Seguimiento Fuentes';
+            this.drawerVisible = false
           }
         },
         { separator: true },
@@ -63,6 +68,7 @@ export class CircularComponent {
           icon: 'pi pi-file',
           command: () => {
             this.selected = 'Seguimiento Integrado';
+            this.drawerVisible = false
           }
         },
     { separator: true },
@@ -71,6 +77,7 @@ export class CircularComponent {
       icon: 'pi pi-chart-line',
       command: () => {
         this.selected = 'Graficos';
+        this.drawerVisible = false
       }
     },
     { separator: true },
@@ -79,6 +86,7 @@ export class CircularComponent {
       icon: 'pi pi-indent',
       command: () => {
         this.selected = 'Puntos de Atencion';
+        this.drawerVisible = false
       }
     },
     { separator: true },
@@ -87,6 +95,7 @@ export class CircularComponent {
       icon: 'pi pi-file-plus',
       command: () => {
         this.selected = 'Integracion';
+        this.drawerVisible = false
       }
     },
     { separator: true },
@@ -95,6 +104,7 @@ export class CircularComponent {
       icon: 'pi pi-arrow-right-arrow-left',
       command: () => {
         this.selected = 'Comparacion';
+        this.drawerVisible = false
       }
     }
 

@@ -269,7 +269,7 @@ html.dark .session-label {
 .menu-header {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 1.85rem;
 
     padding: 1rem;
 
@@ -392,13 +392,19 @@ html.dark .session-label {
     margin: 0.75rem;
     padding: 0.9rem;
 
-    background: rgba(148, 163, 184, 0.10);
+    width: auto;
+    min-width: 0;
+    box-sizing: border-box;
+
+    background: transparent;
 
     border: 1px solid rgba(148, 163, 184, 0.22);
     border-radius: 13px;
 
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+
+    overflow: visible;
 }
 
 .session-popover-header {
@@ -435,7 +441,7 @@ html.dark .session-label {
     align-items: center;
     gap: 0.45rem;
 
-    color: var(--p-text-muted-color);
+    color: var(--p-text-color);
 }
 
 .session-row strong {
@@ -448,7 +454,7 @@ html.dark .session-label {
     align-items: center;
     gap: 0.35rem;
 
-    color: #16a34a;
+    color: var(--p-text-color);
     font-weight: 700;
 }
 

@@ -65,6 +65,7 @@ export class ReportesComponent {
   ]
     constructor(private permissions: AuthService) {    
        this.configurarMenu();
+        this.selected = 'Cosainceg';
     }
  private configurarMenu(): void {
   const reportes = [
@@ -85,6 +86,7 @@ export class ReportesComponent {
       styleClass: permitido ? '' : 'reporte-bloqueado',
       command: () => {
         this.selected = reporte.label;
+        this.drawerVisible =false
       }
     };
   });
