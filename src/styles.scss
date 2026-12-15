@@ -79,19 +79,7 @@
     top: 70px !important;
 }
 
-.menu-header {
-    display: flex;
-    align-items: center;
-    padding: 1rem;
 
-    background: linear-gradient(90deg, #3b82f6, #9333ea);
-    color: #fff;
-}
-
-html.dark .menu-header {
-    background: #000 !important;
-    color: #fff !important;
-}
 /* MODO NORMAL */
 :root {
     --bg-primary: rgb(223, 223, 212);
@@ -330,6 +318,7 @@ html.dark .p-floatlabel textarea {
 .p-tieredmenu .p-tieredmenu-root-list,
 .p-contextmenu .p-menu-list {
     background: transparent !important;
+    color: var(--p-text-color);
 }
 
 /* Tooltips */
@@ -1017,6 +1006,7 @@ html.dark .backups-table .p-datatable-header .p-button {
 .p-menubar {
     position: relative;
     overflow: visible;
+    color: var(--p-text-color);
 
     background:
         radial-gradient(
@@ -1061,11 +1051,13 @@ html.dark .backups-table .p-datatable-header .p-button {
 /* LISTA INTERIOR */
 .p-menubar .p-menubar-root-list {
     background: transparent !important;
+    color: var(--p-text-color) !important;
 }
 
 /* ELEMENTOS DEL MENÚ */
 .p-menubar .p-menubar-item-content {
     background: transparent !important;
+    color: var(--p-text-color);
     border-radius: 10px;
 
     transition:
