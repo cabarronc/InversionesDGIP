@@ -563,3 +563,13 @@
 .custom-tabs .p-tab:not(.p-tab-active):hover {
     color: var(--p-primary-color) !important;
 }
+
+.acciones-reporte {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.acciones-reporte p-progressspinner {
+    flex-shrink: 0;
+}

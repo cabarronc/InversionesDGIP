@@ -81,9 +81,9 @@
                 </div>
                 <div class="boton-item">
                     <p class="titulo">3. Subir Catalogo Rubros</p>
-                    <p-fileupload #fileUpload mode="advanced" name="files" chooseLabel="Seleccionar archivo" severity="info"
-                        [url]="uploadSaveUrl" [auto]="true" size="small" (onUpload)="onUploadSuccess($event)"
-                        (onError)="onUploadError($event)">
+                    <p-fileupload #fileUpload mode="advanced" name="files" chooseLabel="Seleccionar archivo"
+                        severity="info" [url]="uploadSaveUrl" [auto]="true" size="small"
+                        (onUpload)="onUploadSuccess($event)" (onError)="onUploadError($event)">
 
                         <ng-template #content let-files let-uploadedFiles="uploadedFiles"
                             let-removeFileCallback="removeFileCallback"
@@ -122,8 +122,7 @@
             <p-dialog header="Catálogo de Rubros" [(visible)]="mostrarCatalogoDialog" [modal]="false" [draggable]="true"
                 [resizable]="true" [maximizable]="true" appendTo="body" [autoZIndex]="true" [baseZIndex]="20000"
                 [style]="{ width: '70vw', height: '60vh' }"
-                [contentStyle]="{ height: 'calc(100% - 3rem)', overflow: 'auto' }"
-                styleClass="dialog-top-proyectos">
+                [contentStyle]="{ height: 'calc(100% - 3rem)', overflow: 'auto' }" styleClass="dialog-top-proyectos">
                 <div class="fecha-actualizacion mt-2">
                     <i class="pi pi-calendar"></i>
                     Última actualización:
@@ -200,7 +199,7 @@
                             <td>{{ backup.fecha }}</td>
                             <td>{{ backup.size_kb }}</td>
                             <td>
-                                <p-button icon="pi pi-undo" label="Restaurar" severity="warn" size="small" 
+                                <p-button icon="pi pi-undo" label="Restaurar" severity="warn" size="small"
                                     [loading]="isRestoring" (onClick)="confirmarRestauracion(backup)" />
                             </td>
                         </tr>
@@ -368,7 +367,7 @@
                             minHeight: '0',
                             padding: '0',
                             overflow: 'hidden'
-                            }" styleClass="pdf-dialog" styleClass="dialog-top-proyectos" >
+                            }" styleClass="pdf-dialog" styleClass="dialog-top-proyectos">
                             <ng-template pTemplate="header">
                                 <div class="pdf-dialog-custom-header">
                                     <span class="pdf-dialog-title">REPORTE: {{ nombre_archivo }}</span>
@@ -441,7 +440,7 @@
                             <div class="boton-item">
                                 <p class="titulo">3. Generar Reporte por Rubros</p>
                                 <div class="boton-con-spinner">
-                                    <p-splitbutton class="btn-rubros" label="Selecciona un trimestre" 
+                                    <p-splitbutton class="btn-rubros" label="Selecciona un trimestre"
                                         icon="pi pi-file-excel" severity="secondary" title="Agrupacion por Rubros"
                                         [model]="dataExcelRub" (onClick)="DescargarExcel()" [disabled]="isDisabled"
                                         size="small" />
@@ -506,48 +505,52 @@
 
         <div class="boton-item">
             <p class="titulo">1. Generar Reporte Deuda</p>
+            <div class="acciones-reporte">
+                <p-splitbutton styleClass="button-grid" label="Selecciona el trimestre" icon="pi pi-file-pdf"
+                    title="Reporte PDF de Deuda" [model]="dataDeuda" (onClick)="DescargarExcel()"
+                    [disabled]="isDisabled_deuda" size="small" severity="info" />
 
-            <p-splitbutton styleClass="button-grid" label="Selecciona el trimestre" icon="pi pi-file-pdf"
-                title="Reporte PDF de Deuda" [model]="dataDeuda" (onClick)="DescargarExcel()"
-                [disabled]="isDisabled_deuda" size="small" severity="info" />
-
-            @if (isDisabledG_deuda) {
-            <p-progressspinner strokeWidth="4" [style]="{ width: '30px', height: '30px' }" />
-            }
+                @if (isDisabledG_deuda) {
+                <p-progressspinner strokeWidth="4" [style]="{ width: '30px', height: '30px' }" />
+                }
+            </div>
         </div>
 
         <div class="boton-item">
             <p class="titulo">2. Reporte Deuda Recurso</p>
+            <div class="acciones-reporte">
+                <p-splitbutton styleClass="button-grid" label="Selecciona el trimestre" icon="pi pi-file-excel"
+                    (onClick)="DescargarExcel()" size="small" title="Reporte excel del recurso en datos abiertos"
+                    [model]="dataExcelRecursoDeuda" [disabled]="isDisabled_deuda" severity="info" />
 
-            <p-splitbutton styleClass="button-grid" label="Selecciona el trimestre" icon="pi pi-file-excel"
-                (onClick)="DescargarExcel()" size="small" title="Reporte excel del recurso en datos abiertos"
-                [model]="dataExcelRecursoDeuda" [disabled]="isDisabled_deuda" severity="info" />
-
-            @if (isDisabledExcelRecursoDeuda) {
-            <p-progressspinner strokeWidth="4" [style]="{ width: '30px', height: '30px' }" />
-            }
+                @if (isDisabledExcelRecursoDeuda) {
+                <p-progressspinner strokeWidth="4" [style]="{ width: '30px', height: '30px' }" />
+                }
+            </div>
         </div>
         <div class="boton-item">
             <p class="titulo">3. Global Q</p>
+            <div class="acciones-reporte">
+                <p-splitbutton styleClass="button-grid" label=" Generar Global Q" icon="pi pi-download"
+                    severity="success" (onClick)="DescargarExcel()" size="small" title="Reporte excel Deuda"
+                    [model]="dataExcelDeudaG" [disabled]="isDisabled_deuda" />
 
-            <p-splitbutton styleClass="button-grid" label=" Generar Global Q" icon="pi pi-download" severity="success"
-                (onClick)="DescargarExcel()" size="small" title="Reporte excel Deuda" [model]="dataExcelDeudaG"
-                [disabled]="isDisabled_deuda" />
-
-            @if (isDisabledExcelG_deuda) {
-            <p-progressspinner strokeWidth="4" [style]="{ width: '30px', height: '30px' }" />
-            }
+                @if (isDisabledExcelG_deuda) {
+                <p-progressspinner strokeWidth="4" [style]="{ width: '30px', height: '30px' }" />
+                }
+            </div>
         </div>
         <div class="boton-item">
             <p class="titulo">4. Dependencia Q</p>
-
-            <p-splitbutton styleClass="button-grid" label=" Generar Dependencia Q" icon="pi pi-download" severity="success"
-                (onClick)="DescargarExcel()" size="small" title="Reporte excel Deuda" [model]="dataExcelDepDeuda"
-                [disabled]="isDisabled_deuda" />
+            <div class="acciones-reporte">
+            <p-splitbutton styleClass="button-grid" label=" Generar Dependencia Q" icon="pi pi-download"
+                severity="success" (onClick)="DescargarExcel()" size="small" title="Reporte excel Deuda"
+                [model]="dataExcelDepDeuda" [disabled]="isDisabled_deuda" />
 
             @if (isDisabledExcelG_deuda_dep) {
             <p-progressspinner strokeWidth="4" [style]="{ width: '30px', height: '30px' }" />
             }
+            </div>
         </div>
 
 
@@ -642,8 +645,8 @@
 
                 <div class="consulta-metas__controles">
                     <div class="consulta-metas__selector">
-                        <p-splitbutton label="Trimestre" [model]="dataExcelDeudaMetas" size="small" [disabled]="isMetas" severity="info"
-                            (onClick)="DescargarExcel()" appendTo="body" />
+                        <p-splitbutton label="Trimestre" [model]="dataExcelDeudaMetas" size="small" [disabled]="isMetas"
+                            severity="info" (onClick)="DescargarExcel()" appendTo="body" />
 
 
                         @if (isMetasD) {
@@ -895,57 +898,58 @@
             </div>
         </div>
     </div>
-    
-        @if (hasProps2(info2)){
-        <div class="card shadow-sm">
-            <div class="card-header excel-title">
-                <h5 class="mb-0">
-                    <i class="bi bi-file-earmark-excel-fill me-2"></i>
-                    Fondos no encontrados en SGEG
-                </h5>
-            </div>
-            <div class="card-body p-0">
-                <p-table #tablaFondos [value]="info2" [paginator]="true" [rows]="25" [resizableColumns]="true"
-                    columnResizeMode="expand" size="small" [tableStyle]="{ 'min-width': '910px' }" styleClass="p-datatable-sm backups-table">
-                    <ng-template #caption>
-                        <p-button label="Exportar a Excel" icon="pi pi-file-excel" severity="success" size="small"
-                            (onClick)="exportarFondosExcel(tablaFondos.filteredValue ?? info2)" />
-                    </ng-template>
 
-                    <ng-template #header>
-                        <tr>
-                            @for (col of columnasFondos; track col.field) {
-                            <th pResizableColumn [pSortableColumn]="col.field" [style.width.px]="col.width">
-                                {{ col.title }}
-                                <p-sortIcon [field]="col.field" />
-                                <p-columnFilter [field]="col.field"
-                                    [type]="col.field === 'entidad_x' ? 'numeric' : 'text'" display="menu" />
-                            </th>
-                            }
-                        </tr>
-                    </ng-template>
-
-                    <ng-template #body let-fila>
-                        <tr>
-                            @for (col of columnasFondos; track col.field) {
-                            <td>{{ fila[col.field] }}</td>
-                            }
-                        </tr>
-                    </ng-template>
-
-                    <ng-template #emptymessage>
-                        <tr>
-                            <td [attr.colspan]="columnasFondos.length" class="text-center">
-                                No se encontraron fondos.
-                            </td>
-                        </tr>
-                    </ng-template>
-                </p-table>
-
-            </div>
+    @if (hasProps2(info2)){
+    <div class="card shadow-sm">
+        <div class="card-header excel-title">
+            <h5 class="mb-0">
+                <i class="bi bi-file-earmark-excel-fill me-2"></i>
+                Fondos no encontrados en SGEG
+            </h5>
         </div>
-        }
-  
+        <div class="card-body p-0">
+            <p-table #tablaFondos [value]="info2" [paginator]="true" [rows]="25" [resizableColumns]="true"
+                columnResizeMode="expand" size="small" [tableStyle]="{ 'min-width': '910px' }"
+                styleClass="p-datatable-sm backups-table">
+                <ng-template #caption>
+                    <p-button label="Exportar a Excel" icon="pi pi-file-excel" severity="success" size="small"
+                        (onClick)="exportarFondosExcel(tablaFondos.filteredValue ?? info2)" />
+                </ng-template>
+
+                <ng-template #header>
+                    <tr>
+                        @for (col of columnasFondos; track col.field) {
+                        <th pResizableColumn [pSortableColumn]="col.field" [style.width.px]="col.width">
+                            {{ col.title }}
+                            <p-sortIcon [field]="col.field" />
+                            <p-columnFilter [field]="col.field" [type]="col.field === 'entidad_x' ? 'numeric' : 'text'"
+                                display="menu" />
+                        </th>
+                        }
+                    </tr>
+                </ng-template>
+
+                <ng-template #body let-fila>
+                    <tr>
+                        @for (col of columnasFondos; track col.field) {
+                        <td>{{ fila[col.field] }}</td>
+                        }
+                    </tr>
+                </ng-template>
+
+                <ng-template #emptymessage>
+                    <tr>
+                        <td [attr.colspan]="columnasFondos.length" class="text-center">
+                            No se encontraron fondos.
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+
+        </div>
+    </div>
+    }
+
 
 
 </p-card>
@@ -983,7 +987,7 @@
 
         <p-splitbutton styleClass="button-grid" label="Selecciona el mes" icon="pi pi-file-word"
             title="Genera archivo zip con pptx y excel" [model]="dataAvanceFinanciero" (onClick)="DescargarExcel()"
-            [disabled]="EjecutandoAvance" size="small" appendTo="body" severity="success"/>
+            [disabled]="EjecutandoAvance" size="small" appendTo="body" severity="success" />
         @if (isAvance) {
         <p-progressspinner strokeWidth="4" [style]="{ width: '30px', height: '30px' }" />
         }
