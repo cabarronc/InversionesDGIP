@@ -11,6 +11,7 @@ import { ButtonModule } from 'primeng/button';
 import { MessageModule } from 'primeng/message';
 import { DialogModule } from 'primeng/dialog';
 import { TooltipModule } from 'primeng/tooltip';
+import { FloatLabelModule } from 'primeng/floatlabel';
 
 
 @Component({
@@ -26,7 +27,8 @@ import { TooltipModule } from 'primeng/tooltip';
     ButtonModule,
     MessageModule,
     DialogModule,
-    TooltipModule
+    TooltipModule,
+    FloatLabelModule
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'

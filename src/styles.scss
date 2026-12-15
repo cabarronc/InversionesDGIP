@@ -258,6 +258,7 @@ body {
 .p-fileupload,
 .p-chip,
 .p-multiselect,
+.p-floatlabel,
 .p-inputnumber-input,
 .p-autocomplete-input,
 .p-password-input {
@@ -273,7 +274,9 @@ body {
     border-color: var(--p-surface-border) !important;
 }
 
-
+.p-floatlabel{
+    color: var(--p-text-color);
+}
 
 /* Menús */
 .p-menu .p-menu-list,
