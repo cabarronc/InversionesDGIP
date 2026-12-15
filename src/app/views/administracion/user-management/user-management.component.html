@@ -229,7 +229,7 @@
     }
 
     <p-dialog [(visible)]="showRoleModal" [draggable]="true" [header]="editingRole ? 'Editar rol' : 'Crear rol'"
-        [modal]="true" [modal]="false" [resizable]="true" [maximizable]="true" appendTo="body" [autoZIndex]="true"
+         [modal]="false" [resizable]="true" [maximizable]="true" appendTo="body" [autoZIndex]="true"
         [baseZIndex]="20000" [style]="{ width: 'min(600px, 95vw)'}"
         contentStyle]="{ height: 'calc(100% - 3rem)', overflow: 'auto' }" styleClass="dialog-top-proyectos">
         <form [formGroup]="roleForm" (ngSubmit)="onSubmitRole()">
@@ -344,7 +344,7 @@
     }
 
     <p-dialog [(visible)]="showPermissionModal" [header]="editingPermission ? 'Editar permiso' : 'Crear permiso'"
-        [modal]="true" [style]="{ width: 'min(450px, 95vw)' }" (onHide)="showPermissionModal = false">
+        [modal]="false" [style]="{ width: 'min(450px, 95vw)' }" (onHide)="showPermissionModal = false">
         <form [formGroup]="permissionForm" (ngSubmit)="onSubmitPermission()">
             <div class="row mb-2">
                 <label for="permiso-modulo">Módulo</label>

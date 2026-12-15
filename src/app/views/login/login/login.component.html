@@ -70,7 +70,7 @@
       </div>
     </div>
 
-    <p-dialog *ngIf="showForgotPassword" header="Recuperar Contraseña" [visible]="true" [modal]="true"
+    <p-dialog *ngIf="showForgotPassword" header="Recuperar Contraseña" [visible]="true" [modal]="false"
       (onHide)="showForgotPassword = false" [style]="{ minWidth: '400px', width: '450px' }">
 
       <form [formGroup]="forgotPasswordForm" (ngSubmit)="onForgotPassword()" class="space-y-4">

@@ -1,6 +1,6 @@
 <!-- DIÁLOGO DE DETALLE -->
 <p-dialog header="Detalle de la lección aprendida" [visible]="detalleVisible()"
-    (visibleChange)="detalleVisible.set($event)" [modal]="true" [draggable]="true" [resizable]="false"
+    (visibleChange)="detalleVisible.set($event)" [modal]="false" [draggable]="true" [resizable]="false"
     [maximizable]="true" [keepInViewport]="true" [style]="{ width: '75vw', height: '80vh' }"
     [breakpoints]="{ '960px': '95vw', '640px': '100vw' }" [contentStyle]="{ overflow: 'auto' }" [baseZIndex]="10000"
     (onHide)="closePdfModal()">

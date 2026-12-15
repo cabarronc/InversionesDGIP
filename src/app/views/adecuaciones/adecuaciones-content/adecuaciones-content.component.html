@@ -824,7 +824,7 @@
             <p></p>
             @if(selectedPdf){
             <p-dialog [header]="'Oficio: ' + nombre_archivo" [visible]="true"
-                (visibleChange)="!$event && closePdfModal()" [modal]="true" [maximizable]="true" appendTo="body"
+                (visibleChange)="!$event && closePdfModal()" [modal]="false" [maximizable]="true" appendTo="body"
                 [baseZIndex]="20000" [style]="{ width: 'min(750px, 95vw)', height: 'min(500px, 90dvh)' }"
                 [contentStyle]="{ flex: '1 1 0', minHeight: '0', padding: '0', overflow: 'hidden' }">
                 <ngx-extended-pdf-viewer [base64Src]="selectedPdf" [height]="'100%'" [showToolbar]="true"
@@ -1425,7 +1425,7 @@
             <p></p>
             @if(selectedPdf_r){
             <p-dialog [header]="'Oficio: ' + nombre_archivo_r" [visible]="true"
-                (visibleChange)="!$event && closePdfModal_R()" [modal]="true" [maximizable]="true" appendTo="body"
+                (visibleChange)="!$event && closePdfModal_R()" [modal]="false" [maximizable]="true" appendTo="body"
                 [baseZIndex]="20000" [style]="{ width: 'min(750px, 95vw)', height: 'min(500px, 90dvh)' }"
                 [contentStyle]="{ flex: '1 1 0', minHeight: '0', padding: '0', overflow: 'hidden' }">
                 <ngx-extended-pdf-viewer [base64Src]="selectedPdf_r" [height]="'100%'" [showToolbar]="true"

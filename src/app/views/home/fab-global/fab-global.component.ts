@@ -28,7 +28,7 @@ public image = "https://github.com/cabarronc/RecursosMultimedia/blob/main/invers
       header: 'Centro de Datos',
       width: '900px',
       height: '700px',
-      modal: true,
+      modal: false,
       closable: true,
       maximizable: true,
       dismissableMask: false,
