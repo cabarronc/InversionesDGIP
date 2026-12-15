@@ -298,12 +298,12 @@
                                                 class="form-label fw-semibold small text-color">
                                                 <i class="pi pi-bullseye me-1"></i> Categoría
                                             </label>
-                                            <p-multiSelect inputId="filtro-categoria" class="w-100"
+                                            <p-multiSelect inputId="filtro-categoria"  severity="success" class="w-100"
                                                 [options]="opcionesCategoria()" [ngModel]="filtroCategoria()"
                                                 (ngModelChange)="cambiarCategoria($event)" optionLabel="label"
                                                 optionValue="value" placeholder="Seleccionar categoría" size="small"
                                                 [showClear]="true" display="chip" [disabled]="filtroQ().length === 0"
-                                                appendTo="body" />
+                                                 />
                                         </div>
 
                                         <div>
@@ -315,12 +315,12 @@
                                                 [options]="opcionesConcepto()" [ngModel]="filtroConcepto()"
                                                 (ngModelChange)="cambiarConcepto($event)" optionLabel="label"
                                                 optionValue="value" placeholder="Seleccionar concepto" size="small"
-                                                [showClear]="true" display="chip"
+                                                [showClear]="true" display="chip"  severity="success"
                                                 [disabled]="filtroCategoria().length === 0" appendTo="body" />
                                         </div>
 
                                         <button pButton type="button" label="Limpiar filtros" icon="pi pi-filter-slash"
-                                            class="p-button-outlined" size="small" (click)="limpiarFiltros()"></button>
+                                            class="p-button-outlined" size="small"  severity="success" (click)="limpiarFiltros()"></button>
                                     </div>
                                 </div>
 

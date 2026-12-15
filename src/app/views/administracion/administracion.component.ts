@@ -34,6 +34,7 @@ readonly pocketbase_navidad = inject(PocketbaseService);
       icon: 'pi pi-user',
       command: () => {
         this.selected = 'Gestion de Usuarios';
+        this.drawerVisible = false
       }
     },
     { separator: true },
@@ -42,6 +43,7 @@ readonly pocketbase_navidad = inject(PocketbaseService);
       icon: 'pi pi-users',
       command: () => {
         this.selected = 'Gestion de Roles';
+        this.drawerVisible = false
       }
     },
     { separator: true },
@@ -51,6 +53,7 @@ readonly pocketbase_navidad = inject(PocketbaseService);
       icon: 'pi pi-gauge',
       command: () => {
         this.selected = 'Gestion de Permisos';
+        this.drawerVisible = false
       }
     },
 
@@ -58,6 +61,7 @@ readonly pocketbase_navidad = inject(PocketbaseService);
   ]
 
   constructor() {
+    this.selected = 'Gestion de Usuarios';
 
   }
 
