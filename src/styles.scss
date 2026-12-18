@@ -1354,3 +1354,14 @@ html.dark .p-button.p-button-contrast {
     background: rgba(226, 232, 240, 0.16) !important;
     color: #f8fafc !important;
 }
+
+.p-tooltip {
+  z-index: 99999 !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+
+.p-tooltip-text {
+  background: #333 !important;
+  color: white !important;
+}

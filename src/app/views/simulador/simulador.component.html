@@ -27,248 +27,252 @@
 
   </div>
   <!-- Steeper -->
+
   <div class="row mt-3">
-    <div class="col-12">
-      <kendo-stepper [steps]="steps" stepType="full" [(currentStep)]="currentStep"
-        (currentStepChange)="onStepChange($event)">
-        <ng-template kendoStepperIndicatorTemplate let-step>
-          <span class="emoji">{{ step.emoji }}</span>
-        </ng-template>
-      </kendo-stepper>
+    <div class="col-9 mx-auto">
+
+      <p-stepper [(value)]="currentStep" (valueChange)="onStepChange($event ?? 0)" [linear]="false">
+
+        <p-step-list>
+
+          <p-step *ngFor="let step of steps; let i = index" [value]="i">
+
+            <ng-template #content>
+              <span class="emoji">
+                {{ step.emoji }}
+              </span>
+            </ng-template>
+
+          </p-step>
+
+        </p-step-list>
+
+      </p-stepper>
+
     </div>
   </div>
+
 
   <!-- Instrucciones -->
   <div class="row mt-3 d-flex justify-content-center" style="margin-left: 3.4%;">
     <!-- Creacion -->
-    <div class="col-md-2 col-lg-3 mt-2 mb-2 d-flex flex-column align-items-center justify-content-center text-center">
-      @if (!opened) {
-      <ng-template #tooltipProyecto1>
-        <div class="tooltip-justificado">
-          Primero, captura los datos básicos de tu proyecto de inversión. Por seguridad, NO CAPTURES en ningún campo
-          datos personales como tu nombre, domicilio, teléfono o correo electrónico.
-        </div>
-      </ng-template>
-      <div kendoTooltip [tooltipTemplate]="tooltipProyecto1" filter=".info-icon8" position="right" [showAfter]="0">
-        <kendo-label text="1. Crea tu proyecto"></kendo-label>
-        <span class="info-icon8" style="cursor: pointer; display: inline-flex;">
-          <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-        </span>
 
+    <!-- Instrucciones -->
+
+
+    <!-- Creación -->
+    <div class="col-md-2 col-lg-3 mt-2 mb-2 d-flex flex-column align-items-center justify-content-center text-center">
+
+      @if (!opened) {
+
+      <div class="d-flex align-items-center justify-content-center gap-1">
+        <label>1. Crea tu proyecto</label>
+
+        <i class="pi pi-info-circle" appendTo="body"
+          pTooltip="Primero, captura los datos básicos de tu proyecto de inversión. Por seguridad, NO CAPTURES en ningún campo datos personales como tu nombre, domicilio, teléfono o correo electrónico."
+          tooltipPosition="top" style="font-size: 20px; cursor: pointer;">
+        </i>
       </div>
-      <button kendoButton size="large" (click)="open()" [disabled]="cantidadProyMax || flag_acept" themeColor="success"
-        class="mt-2 btn-grande">Crea</button>
+
+      <p-button label="Crea" severity="success" size="small" class="mt-2" (onClick)="open()"
+        [disabled]="cantidadProyMax || flag_acept">
+      </p-button>
       }
 
-      @if (dataSaved) {
-      } @if (opened) {
+      <!-- Ventana de creación -->
+      <p-dialog header="Crea tu proyecto 🚀" [(visible)]="opened" [modal]="false" [draggable]="true" [resizable]="true"
+        maximizable="true" appendTo="body" [baseZIndex]="20000" [style]="{ width: '550px', maxWidth: '95vw' }"
+        [breakpoints]="{ '575px': '95vw' }" (onHide)="close()">
 
-      <kendo-window title="Crea tu proyecto 🚀" (close)="close()" [minWidth]="250" [width]="450" [top]="top"
-        [left]="left">
-        @if (mensajeError ) {
-        <div class="toast-error" [ngClass]="{ 'slide-in': mostrar, 'slide-out': !mostrar }">
+        @if (mensajeError) {
+        <div class="toast-error" [ngClass]="{
+            'slide-in': mostrar,
+            'slide-out': !mostrar
+          }">
           <span>{{ mensajeError }}</span>
         </div>
         }
-        <div class="col-12 col-lg-12 mt-2 mb-2 align-items-start justify-content-start text-start">
-          <form class="k-form" [formGroup]="form">
+
+        <div class="col-12 mt-2 mb-2">
+
+          <form [formGroup]="form" (ngSubmit)="submit()">
 
             <fieldset>
 
               <!-- Nombre -->
-              <ng-template #tooltipNombreProyecto>
-                <div class="tooltip-justificado">
-                  <p> Ejemplo 1: Pavimentación de la Calle Oro en la Colonia Las Minas, en Celaya</p>
-                  <p> Ejemplo 2: Camino Los Huizaches - El Encinal en Dolores Hidalgo</p>
-                  <p> Ejemplo 3: Construcción de Plaza Pública en la Localidad Peña Grande, en Salamanca</p>
-                  <p> Ejemplo 4: Mobiliario para la Escuela Primaria 5 de Mayo, Colonia Los Altos, en León</p>
-                  <p> Ejemplo 5: Apoyo de Transporte para Estudiantes de Primaria, Secundaria y Preparatoria </p>
-                </div>
-              </ng-template>
-              <div kendoTooltip [tooltipTemplate]="tooltipNombreProyecto" filter=".info-icon7" position="right"
-                [showAfter]="0">
-                <div class="div">
-                  <span>Escribe un nombre corto para tu proyecto incluyendo su ubicación.</span>
-                  <span class="info-icon7" style="cursor: pointer; display: inline-flex;">
-                    <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                  </span>
+              <div class="mb-3">
+
+                <div class="mb-2">
+                  <label>
+                    Escribe un nombre corto para tu proyecto incluyendo su ubicación.
+                  </label>
                 </div>
 
+                <textarea pTextarea formControlName="nombre" placeholder="Nombre del Proyecto"
+                  [maxlength]="maxlengthNom" [minlength]="minlengthNom" [autoResize]="true" rows="3" class="w-100"
+                  (input)="onValueChangeNombre($any($event.target).value)" [ngClass]="{
+                  'ng-valid': form.get('nombre')?.valid &&
+                              form.get('nombre')?.dirty
+                }">
+              </textarea>
 
-                <kendo-formfield showHints="initial">
-                  <!-- <kendo-textbox placeholder="Nombre del Proyecto" formControlName="nombre" showErrorIcon="initial"
-                  showSuccessIcon="initial" [clearButton]="true"></kendo-textbox> -->
-                  <kendo-textarea placeholder="Nombre del Proyecto" formControlName="nombre" showErrorIcon="initial"
-                    showSuccessIcon="initial" resizable="both" [maxlength]="maxlengthNom" minlength="10"
-                    (valueChange)="onValueChangeNombre($event)" [ngClass]="{
-                                  'k-valid': form.get('nombre')?.valid && form.get('nombre')?.dirty
-                                }">
-                    <kendo-textarea-suffix class="custom-styling">
-                      <span class="counter">{{ counterNom }}</span>
-                      <button kendoButton look="clear" (click)="limpiarNombre()">
-                        <kendo-svgicon [icon]="icons.trashIcon" style="color: rgb(230, 26, 11);"></kendo-svgicon>
-                      </button>
-                    </kendo-textarea-suffix>
-                  </kendo-textarea>
-                  <kendo-formhint> </kendo-formhint>
-                  @if (form.get('nombre')?.valid && form.get('nombre')?.dirty) {
-                  <div class="form-success">
-                    ✔ Campo válido
-                  </div>
-                  }
-                  @else{
-                  <kendo-formerror>Mínimo 10 caracteres</kendo-formerror>
-                  }
-                </kendo-formfield>
+                <div class="d-flex justify-content-between align-items-center mt-1">
+
+                  <span class="counter">{{ counterNom }}</span>
+
+                  <p-button icon="pi pi-trash" severity="danger" [text]="true" [rounded]="true" type="button"
+                    (onClick)="limpiarNombre()">
+                  </p-button>
+
+                </div>
+
+                @if (form.get('nombre')?.valid &&
+                form.get('nombre')?.dirty) {
+                <div class="form-success">
+                  ✔ Campo válido
+                </div>
+                }
+                @else {
+                <small class="p-error">Mínimo 10 caracteres</small>
+                }
+
               </div>
-              <br>
-              <!-- Descripcion -->
-              <ng-template #tooltipDescripcion>
-                <div class="tooltip-justificado">
-                  <p>Ejemplo 1: Construcción de calle y banquetas con concreto, en un tramo de 400 metros,
-                    de la calle Plata a la calle Cobre, para beneficio de 150 habitantes.</p>
-                  <p>Ejemplo 2: Pavimentación del camino que va de la localidad Los Huizaches hacia la localidad El
-                    Encinal, con dos carriles de circulación a base de empedrado y huellas de concreto, en una longitud
-                    de
-                    1.5 km, beneficiando a las personas que usan el camino (350 personas aprox.).</p>
-                  <p> Ejemplo 3: Construcción de quiosco, andadores, áreas verdes y cerca perimetral, e instalación de
-                    alumbrado y mobiliario (bancas, basureros), en un área de 1,200 metros cuadrados, para beneficio de
-                    las 1,200 personas que habitan en la localidad.</p>
-                  <p>Ejemplo 4: Sustitución de 10 pizarrones, 10 escritorios para docentes, 10 sillas para docentes y
-                    300 mesa bancos para estudiantes, beneficiando a 310 personas.</p>
-                  <p>Ejemplo 5: Apoyo económico de hasta $1,500 por semestre a 50,000 estudiantes de escuelas
-                    públicas, canjeable en rutas de transporte público autorizadas mediante el uso de una tarjeta.</p>
-                </div>
-              </ng-template>
-              <div kendoTooltip [tooltipTemplate]="tooltipDescripcion" filter=".info-icon6" position="right"
-                [showAfter]="0">
-                <div class="div">
-                  <span>Explica brevemente qué vas a hacer en tu proyecto, e indica cuántas personas serán beneficiadas
-                    al realizarlo.</span>
-                  <span class="info-icon6" style="cursor: pointer; display: inline-flex;">
-                    <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                  </span>
-                </div>
-                <kendo-formfield showHints="initial">
-                  <kendo-textarea placeholder="Descripción del proyecto" formControlName="descripcion"
-                    showErrorIcon="initial" showSuccessIcon="initial" resizable="both" [maxlength]="maxlength"
-                    minlength="10" (valueChange)="onValueChangeDesc($event)" [ngClass]="{
-                                  'k-valid': form.get('descripcion')?.valid && form.get('descripcion')?.dirty
-                                }">
-                    <kendo-textarea-suffix class="custom-styling">
-                      <span class="counter">{{ counter }}</span>
-                      <button kendoButton look="clear" (click)="limpiarDescripcion()">
-                        <kendo-svgicon [icon]="icons.trashIcon" style="color: rgb(230, 26, 11);"></kendo-svgicon>
-                      </button>
-                    </kendo-textarea-suffix>
-                  </kendo-textarea>
-                  <kendo-formhint></kendo-formhint>
-                  @if (form.get('descripcion')?.valid && form.get('descripcion')?.dirty) {
-                  <div class="form-success">
-                    ✔ Campo válido
-                  </div>
-                  }
-                  @else{
-                  <kendo-formerror>Mínimo 10 caracteres</kendo-formerror>
 
-                  }
-                </kendo-formfield>
+              <!-- Descripción -->
+              <div class="mb-3">
+
+                <div class="mb-2">
+                  <label>
+                    Explica brevemente qué vas a hacer en tu proyecto,
+                    e indica cuántas personas serán beneficiadas al realizarlo.
+                  </label>
+                </div>
+
+                <textarea pTextarea formControlName="descripcion" placeholder="Descripción del proyecto"
+                  [maxlength]="maxlength" [minlength]="minlengthDesc" [autoResize]="true" rows="4" class="w-100"
+                  (input)="onValueChangeDesc($any($event.target).value)" [ngClass]="{
+                  'ng-valid': form.get('descripcion')?.valid &&
+                              form.get('descripcion')?.dirty
+                }">
+              </textarea>
+
+                <div class="d-flex justify-content-between align-items-center mt-1">
+
+                  <span class="counter">{{ counter }}</span>
+
+                  <p-button icon="pi pi-trash" severity="danger" [text]="true" [rounded]="true" type="button"
+                    (onClick)="limpiarDescripcion()">
+                  </p-button>
+
+                </div>
+
+                @if (form.get('descripcion')?.valid &&
+                form.get('descripcion')?.dirty) {
+                <div class="form-success">
+                  ✔ Campo válido
+                </div>
+                }
+                @else {
+                <small class="p-error">Mínimo 10 caracteres</small>
+                }
+
               </div>
-              <br>
+
               <!-- Monto -->
-              <ng-template #tooltipMonto>
-                <div class="tooltip-justificado">
-                  <p> Captura un importe mayor o igual a $50,000.00</p>
+              <div class="mb-3">
+
+                <div class="mb-2">
+                  <label>
+                    ¿Cuánto dinero necesitarás en total para realizar tu proyecto?
+                  </label>
+
+                  <i class="pi pi-info-circle ms-1" pTooltip="Captura un importe mayor o igual a $50,000.00"
+                    tooltipPosition="right" style="cursor:pointer">
+                  </i>
                 </div>
-              </ng-template>
-              <div kendoTooltip [tooltipTemplate]="tooltipMonto" filter=".info-icon5" position="right" [showAfter]="0">
-                <div class="div">
-                  <span>¿Cuánto dinero necesitarás en total para realizar tu proyecto?</span>
-                  <span class="info-icon5" style="cursor: pointer; display: inline-flex;">
-                    <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                  </span>
+
+                <p-inputGroup>
+
+                  <p-inputGroupAddon>$</p-inputGroupAddon>
+
+                  <p-inputNumber formControlName="monto" [useGrouping]="true" [minFractionDigits]="0"
+                    [maxFractionDigits]="0" [showButtons]="false" inputStyleClass="w-100" (onInput)="onInput($event)">
+                  </p-inputNumber>
+
+                  <p-button icon="pi pi-trash" severity="danger" [text]="true" type="button"
+                    (onClick)="limpiarMascaraMonto()">
+                  </p-button>
+
+                </p-inputGroup>
+
+                @if (resultadoFinal) {
+                <div class="mt-2">
+                  <p class="mb-0">
+                    <strong>Cantidad:</strong> {{ resultadoFinal }}
+                  </p>
                 </div>
-                <kendo-formfield showHints="initial">
-                  <!-- <kendo-maskedtextbox name="masked" [maskOnFocus]="true" [mask]="mask_monto" (input)="onInput($event)"
-                    [size]="'small'" [maskValidation]="false" formControlName="monto" [ngClass]="{
-                                  'k-valid': form.get('monto')?.valid && form.get('monto')?.dirty
-                                }">
-                    <ng-template kendoPrefixTemplate>
-                      <kendo-svgicon [icon]="icons.dollarIcon"></kendo-svgicon>
-                    </ng-template>
-                    <ng-template kendoSuffixTemplate>
-                      <button kendoButton look="clear" (click)="limpiarMascaraMonto()">
-                        <kendo-svgicon [icon]="icons.trashIcon" style="color: rgb(230, 26, 11);"></kendo-svgicon>
-                      </button>
-                    </ng-template>
-                  </kendo-maskedtextbox> -->
-                  <kendo-numerictextbox formControlName="monto" [format]="'#,##0'" [decimals]="0" [spinners]="false"
-                    [size]="'small'" (input)="onInput($event)" [ngClass]="{
-    'k-valid': form.get('monto')?.valid && form.get('monto')?.dirty
-  }">
+                }
 
-                    <ng-template kendoPrefixTemplate>
-                      <kendo-svgicon [icon]="icons.dollarIcon"></kendo-svgicon>
-                    </ng-template>
-                     <ng-template kendoSuffixTemplate>
-                      <button kendoButton look="clear" (click)="limpiarMascaraMonto()">
-                        <kendo-svgicon [icon]="icons.trashIcon" style="color: rgb(230, 26, 11);"></kendo-svgicon>
-                      </button>
-                    </ng-template>
+                @if (form.get('monto')?.valid &&
+                form.get('monto')?.dirty) {
+                <div class="form-success">
+                  ✔ Campo válido
+                </div>
+                }
+                @else {
+                <small class="p-error">
+                  La cantidad no es válida
+                </small>
+                }
 
-                  </kendo-numerictextbox>
-                  <kendo-formhint></kendo-formhint>
-                  @if (resultadoFinal) {
-                  <div class="row mt-1">
-
-                    <div class="col-12">
-                      <p class="mb-0">
-                        <strong>Cantidad:</strong> {{ resultadoFinal }}
-                      </p>
-                    </div>
-                  </div>
-                  }
-                  @if (form.get('monto')?.valid && form.get('monto')?.dirty) {
-                  <div class="form-success">
-                    ✔ Campo válido
-                  </div>
-                  }
-                  @else{
-                  <kendo-formerror>La cantidad no es válida</kendo-formerror>
-
-                  }
-                </kendo-formfield>
               </div>
+
               <!-- Continuidad -->
-              <div class="row mb-1 mt-3">
+              <div class="row mb-2 mt-3">
 
+                <span>
+                  ¿Tu proyecto ha tenido otras etapas ya realizadas a la fecha?
+                  Por ejemplo: la pavimentación de otro tramo de la misma calle,
+                  la construcción de drenaje en otra zona de la misma colonia,
+                  el equipamiento de algunos salones de la misma escuela.
+                  Si es así, selecciona la casilla de abajo.
+                </span>
 
-                <span>¿Tu proyecto ha tenido otras etapas ya realizadas a la fecha? Por ejemplo: la pavimentación de
-                  otro tramo de la misma calle, la construcción de drenaje en otra zona de la misma colonia, el
-                  equipamiento de algunos salones de la misma escuela. Si es así, selecciona la casilla de abajo.</span>
               </div>
-              <div class="row mb-1 mt-2 justify-content-center">
-                <kendo-formfield showHints="initial">
-                  <div class="d-flex justify-content-center align-items-center">
-                    <input kendoCheckBox type="checkbox" formControlName="continuidad" size="large" rounded="large"
-                      #checkbox>
 
-                    <kendo-label [for]="checkbox" class="k-checkbox-label" [text]="textoContinuidad"></kendo-label>
-                  </div>
-                </kendo-formfield>
+              <div class="d-flex justify-content-center align-items-center gap-2 mt-2">
+
+                <p-checkbox formControlName="continuidad" [binary]="true" inputId="continuidad">
+                </p-checkbox>
+
+                <label for="continuidad">
+                  {{ textoContinuidad }}
+                </label>
+
               </div>
+
             </fieldset>
-            <div class="k-actions k-actions-center">
-              <button kendoButton type="button" (click)="close()">Cancelar</button>
-              <button kendoButton themeColor="primary" type="submit" (click)="submit()">
-                Crear
-              </button>
+
+            <!-- Acciones -->
+            <div class="d-flex justify-content-center gap-2 mt-4">
+
+              <p-button label="Cancelar" severity="secondary" [outlined]="true" type="button" (onClick)="close()">
+              </p-button>
+
+              <p-button label="Crear" severity="primary" type="submit">
+              </p-button>
+
             </div>
+
           </form>
+
         </div>
-      </kendo-window>
-      }
+
+      </p-dialog>
+
     </div>
+
+
     <!-- Simula -->
     <div class="col-md-3 col-lg-3 mt-2 mb-2 text-center">
       <ng-template #tooltipProyecto2>
@@ -276,17 +280,18 @@
           Después de crear tu proyecto, selecciónalo aquí y completa la simulación capturando todas las variables.
         </div>
       </ng-template>
-      <div kendoTooltip [tooltipTemplate]="tooltipProyecto2" filter=".info-icon4" position="right" [showAfter]="0">
-        <kendo-label [for]="sizes" text="2. Simula tu proyecto"></kendo-label>
-        <span class="info-icon4" style="cursor: pointer; display: inline-flex;">
-          <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-        </span>
 
-        <kendo-combobox class="mt-2 combo_proyecto " #sizes [data]="listItems" valueField="clave"
-          [valuePrimitive]="false" textField="nombre" [(value)]="itemSeleccionado" [disabled]="flag_acept_lista"
-          (valueChange)="onProyChange($event)" [clearButton]="false" placeholder="Proyecto"
-          [popupSettings]="{ appendTo: 'component' }"></kendo-combobox>
+      <div>
+        <label for="sizes">2. Simula tu proyecto</label>
 
+        <i class="pi pi-info-circle" pTooltip="Selecciona el proyecto que deseas simular." tooltipPosition="right"
+          [showDelay]="0" appendTo="body" style="cursor: pointer; display: inline-flex; margin-left: 6px;">
+        </i>
+
+        <p-select inputId="sizes" class="mt-2 combo_proyecto w-100" [options]="listItems" optionLabel="nombre"
+          [(ngModel)]="itemSeleccionado" [disabled]="flag_acept_lista" (onChange)="onProyChange($event.value)"
+          [showClear]="false" placeholder="Proyecto" appendTo="body" size="small">
+        </p-select>
       </div>
 
     </div>
@@ -298,157 +303,111 @@
           Crea y completa la simulación de al menos tres y hasta cinco proyectos, y compara aquí los resultados.
         </div>
       </ng-template>
-      <div kendoTooltip [tooltipTemplate]="tooltipProyecto3" filter=".info-icon3" position="right" [showAfter]="0">
-        <kendo-label [for]="sizes" text="3. Compara entre proyectos"></kendo-label>
-        <span class="info-icon3" style="cursor: pointer; display: inline-flex;">
-          <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-        </span>
 
+      <div class="d-flex align-items-center gap-2">
+        <label for="sizes">3. Compara entre proyectos</label>
+
+        <i class="pi pi-info-circle" pTooltip="Compara los resultados de tus proyectos para analizar sus diferencias."
+          tooltipPosition="right" [showDelay]="0" appendTo="body" style="cursor: pointer; display: inline-flex;">
+        </i>
       </div>
+
       <!-- @if(listItems.length > 2){ -->
-      <button kendoButton (click)="open2()" [disabled]="cantidadBol" themeColor="tertiary"
-        class="mt-2 btn-grande">Compara</button>
+      <p-button (click)="open2()" [disabled]="cantidadBol" severity="help" class="mt-2 btn-grande">Compara</p-button>
       <!-- } -->
       } @if (dataSaved2) {
       } @if (opened2) {
-      <kendo-window title="Comparador" (close)="close2()" [minWidth]="450" [width]="750" [top]="top2" [left]="left2">
-        <div class="container mt-4 window-content">
 
+      <p-dialog header="Comparador" [(visible)]="mostrarComparador" [modal]="false" [draggable]="true"
+        [resizable]="true" [style]="{ width: '750px' }">
+
+        <div class="container mt-4 window-content">
 
           <table class="table text-center table-primary table-hover">
 
             <thead>
               <tr>
                 <th class="align-middle text-center" style="background-color: #b3bfc7 !important; color: rgb(0, 0, 0);">
-                  <p class="mediana  mb-0"># Variable</p>
+
+                  <p class="mediana mb-0"># Variable</p>
                 </th>
+
                 @for (sim of Getsimulaciones; track sim.clave; let i = $index) {
-
-
                 <th style="background-color: #b3bfc7 !important; color: white;">
+
                   <div class="row d-flex justify-content-center">
                     <div class="col-12 d-flex flex-column align-items-center justify-content-center">
-                      <!-- {{sim.nombre}} -->
+
                       <span class="text-muted d-block texto-truncado fs-6" [title]="sim.nombre">
                         {{ sim.nombre }}
                       </span>
-                    </div>
 
+                    </div>
                   </div>
+
                   <div class="row d-flex justify-content-center">
                     <div class="col-12 d-flex flex-column align-items-center justify-content-center">
+
                       <div class="gauge-container-comparador">
-                        <kendo-circulargauge [value]="sim.total"
-                          [scale]="{min: 0, max: 100, rangePlaceholderColor: '#a6a6a6' ,rangeSize: 10,}"
-                          [colors]="getGaugeColorsComparador(sim.total)" style="width:100%; height:100%;">
-                          <ng-template kendoCircularGaugeCenterTemplate let-value="value">
+
+                        <div class="gauge-comparador" [style.background]="
+                        'conic-gradient(#2196F3 ' + sim.total + '%, #a6a6a6 ' + sim.total + '%)'
+                      ">
+
+                          <div class="gauge-centro-comparador">
                             @if (sim.dictaminacion) {
                             <span class="dictaminacion">
                               {{ sim.dictaminacion }}
                             </span>
                             }
-                          </ng-template>
-                        </kendo-circulargauge>
-                      </div>
-                    </div>
+                          </div>
 
+                        </div>
+
+                      </div>
+
+                    </div>
                   </div>
 
                 </th>
-
                 }
-
               </tr>
             </thead>
 
             <tbody>
               @for (i of variables; track $index; let rowIndex = $index) {
-              <ng-container>
 
-                <!-- FILA DE VARIABLE -->
-                <!-- <tr [ngClass]="{
-                    'grupo1': i >= 1.1 && i <= 1.7,
-                    'linea7':i ==1.7,
-                    'grupo2': i >= 2.1 && i <= 2.5,
-                    'linea12':i == 2.5,
-                    'grupo3': i >= 3.1 && i <= 3.3
-                  }"> -->
-                <tr [ngClass]="{
-                    'linea7':i ==1.7,
-                    'linea12':i == 2.5,
-                    'ultima-fila': $last
-                  }">
+              <tr [ngClass]="{
+              'linea7': i == 1.7,
+              'linea12': i == 2.5,
+              'ultima-fila': $last
+            }">
 
-                  <td class="mediana" [ngClass]="{
-                    'mi-celda-valor-pub':i >= 1.1 && i <= 1.7,
-                    'mi-celda-impacto-social':i >= 2.1 && i <= 2.5,
-                    'mi-celda-impacto-economico':i >= 3.1 && i <= 3.3,
-                  }">{{ i }} </td>
-                  @for (sim of Getsimulaciones; track $index; let colIndex = $index) {
-                  <td>
-                    <div class="color-circle" [style.background]="sim.resultados['color'+ (rowIndex+1)] ?? '#cccccc'">
-                    </div>
+                <td class="mediana" [ngClass]="{
+                'mi-celda-valor-pub': i >= 1.1 && i <= 1.7,
+                'mi-celda-impacto-social': i >= 2.1 && i <= 2.5,
+                'mi-celda-impacto-economico': i >= 3.1 && i <= 3.3
+              }">
+                  {{ i }}
+                </td>
 
-                  </td>
-                  }
+                @for (sim of Getsimulaciones; track $index; let colIndex = $index) {
+                <td>
+                  <div class="color-circle" [style.background]="sim.resultados['color' + (rowIndex + 1)] ?? '#cccccc'">
+                  </div>
+                </td>
+                }
 
-                </tr>
-
-                <!-- TOTAL VALOR PUBLICO -->
-                <!-- <tr *ngIf="i === 7" class="grupo1">
-                  <td><b>Valor Público</b></td>
-                  <td *ngFor="let sim of Getsimulaciones">
-                    <b>{{ sim.racionalidad || 0 | number:'1.2-2' }}</b>
-                  </td>
-                </tr> -->
-
-                <!-- TOTAL SOCIAL -->
-                <!-- <tr *ngIf="i === 12" class="grupo2">
-                  <td><b>Social</b></td>
-                  <td *ngFor="let sim of Getsimulaciones">
-                    <b>{{ sim.social || 0 | number:'1.2-2' }}</b>
-                  </td>
-                </tr> -->
-
-                <!-- TOTAL ECONOMICO -->
-                <!-- <tr *ngIf="i === 15" class="grupo3">
-                  <td><b>Económico</b></td>
-                  <td *ngFor="let sim of Getsimulaciones">
-                    <b>{{ sim.economico || 0 | number:'1.2-2' }}</b>
-                  </td>
-                </tr> -->
-
-              </ng-container>
+              </tr>
               }
-
-              <!-- TOTAL GENERAL -->
-              <!-- <tr class="table-secondary">
-                <td><b>Total</b></td>
-                <td *ngFor="let sim of Getsimulaciones">
-                  <b>{{ sim.total || 0 | number:'1.2-2' }}</b>
-                </td>
-              </tr> -->
-
-              <!-- DICTAMINACION -->
-              <!-- <tr class="table-info">
-                <td><b>Dictaminación</b></td>
-                <td *ngFor="let sim of Getsimulaciones">
-                  <app-face (moodChange)="recibirEstado($event)"></app-face>
-                </td>
-              </tr> -->
-
             </tbody>
+
           </table>
 
-
         </div>
-        <!-- <div class="k-actions k-actions-end">
-            <button kendoButton type="button" (click)="close2()">Cancelar</button>
-            <button kendoButton themeColor="primary" type="button" (click)="comparar()">
-              Comparar
-            </button>
-          </div> -->
-      </kendo-window>
+
+      </p-dialog>
+
       }
     </div>
     <!-- Termina Simulacion -->
@@ -459,86 +418,104 @@
           sus resultados.
         </div>
       </ng-template>
-      <div kendoTooltip [tooltipTemplate]="tooltipProyecto4" filter=".info-icon2" position="top" [showAfter]="0">
-        <kendo-label [for]="sizes" text="Termina tu simulación"></kendo-label>
-        <span class="info-icon2" style="cursor: pointer; display: inline-flex;">
-          <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-        </span>
+
+      <div class="d-flex align-items-center gap-2">
+        <label for="sizes">Termina tu simulación</label>
+
+        <i class="pi pi-info-circle" pTooltip="Finaliza el proceso de simulación." tooltipPosition="top" [showDelay]="0"
+          appendTo="body" style="cursor: pointer; display: inline-flex;">
+        </i>
       </div>
-      <button kendoButton class="mt-2 btn-grande" type="button" themeColor="error" size="large"
-        [disabled]="flag_acept_terminar" (click)="limpia_simulacion_confirm()">Termina
-      </button>
+
+      <p-button class="mt-2" severity="danger" size="small" [disabled]="flag_acept_terminar"
+        (click)="limpia_simulacion_confirm()">Termina
+      </p-button>
     </div>
 
   </div>
   <!-- Datos Generales -->
   <div class="row barraGenerales d-flex justify-content-center">
-    <div class="col-md-12 col-lg-11 col-sm-12 col-12 mt-3 ">
-      <kendo-card width="100%" orientation="vertical" style="background-color:transparent;">
-        <kendo-card-header class="datos-generales">
+    <div class="col-md-12 col-lg-11 col-sm-12 col-12 mt-3">
+
+      <div class="card w-100 datos-generales">
+        <div class="card-body">
           <div class="row ms-2">
-            <div class="col-lg-8 col-md-8 col-sm-6 border-end border-dark d-flex flex-column ">
+
+            <!-- Información del proyecto -->
+            <div class="col-lg-8 col-md-8 col-sm-6 datos-proyecto d-flex flex-column">
+
               @if (itemSeleccionado) {
-              <div class="texto-grande"><strong style="color: black;">Nombre del proyecto: </strong>{{
-                itemSeleccionado.nombre }}
-              </div>
-              <div class="texto-grande"><strong style="color: black;">Descripción del proyecto: </strong>{{
-                itemSeleccionado.descripcion }}
-              </div>
-              <div class="texto-grande"><strong style="color: black;">Presupuesto total del proyecto: </strong> {{
-                itemSeleccionado.monto_f }}</div>
 
-              @if (itemSeleccionado.continuidad){
-              <div class="texto-grande"><strong style="color: black;">Proyecto nuevo o de continuidad: </strong> 🔄
-                Continuidad
+              <div class="texto-grande">
+                <strong>Nombre del proyecto: </strong>
+                {{ itemSeleccionado.nombre }}
+              </div>
+
+              <div class="texto-grande">
+                <strong>Descripción del proyecto: </strong>
+                {{ itemSeleccionado.descripcion }}
+              </div>
+
+              <div class="texto-grande">
+                <strong>Presupuesto total del proyecto: </strong>
+                {{ itemSeleccionado.monto_f }}
+              </div>
+
+              @if (itemSeleccionado.continuidad) {
+              <div class="texto-grande">
+                <strong>Proyecto nuevo o de continuidad: </strong>
+                🔄 Continuidad
+              </div>
+              } @else {
+              <div class="texto-grande">
+                <strong>Proyecto nuevo o de continuidad: </strong>
+                🆕 Nuevo
               </div>
               }
-              @else{
-              <div class="texto-grande"> <strong>Proyecto nuevo o de continuidad: </strong>🆕 Nuevo </div>
               }
 
-              }
             </div>
-            @if (itemSeleccionado){
 
-            <div class="col-lg-2 col-md-2 col-sm-3 d-flex align-items-start justify-content-center align-items-center ">
+            @if (itemSeleccionado) {
+
+            <!-- Texto de dictaminación -->
+            <div class="col-lg-2 col-md-2 col-sm-3 d-flex align-items-center justify-content-center">
+
               @if (dictaminacion) {
-              <div class="fw-bold texto-grande"><strong style="color: rgb(245, 2, 2);"></strong> La probabilidad de
-                que tu
-                proyecto pueda obtener recursos del presupuesto público es:
+              <div class="fw-bold texto-grande">
+                La probabilidad de que tu proyecto pueda obtener recursos del presupuesto público es:
+              </div>
+              } @else {
+              <div class="fw-bold texto-grande texto-pendiente">
+                Para ver el resultado primero simula un proyecto.
               </div>
               }
-              @else{
-              <div class="fw-bold text-danger texto-grande"><strong style="color: rgb(0, 0, 0);"></strong>Para ver el
-                resultado primero simula un proyecto.
-              </div>
-              }
+
             </div>
-            <div class="col-lg-2 col-md-2 col-sm-3 d-flex align-items-start justify-content-center align-items-center ">
+
+            <!-- Gauge -->
+            <div class="col-lg-2 col-md-2 col-sm-3 d-flex align-items-center justify-content-center">
+
               <div class="gauge-container">
 
-                <kendo-circulargauge [value]="CalProm  || 0 "
-                  [scale]="{ max: 100, rangePlaceholderColor: '#a6a6a6' ,rangeSize: 10,}" [colors]="getGaugeColors()"
-                  style="width:100%; height:100%;">
-                  <ng-template kendoCircularGaugeCenterTemplate let-value="value">
-                    @if (dictaminacion) {
-                    <span class="font_dict">
-                      {{ dictaminacion }}
-                    </span>
-                    }
-                    <!-- <span style="color: black;">
-                      {{ CalProm || 0 |number:'1.2-2'}} % &nbsp;
-                    </span> -->
-                  </ng-template>
-                </kendo-circulargauge>
+                <p-chart type="doughnut" [data]="gaugeData" [options]="gaugeOptions" styleClass="gauge-chart"
+                  [style]="{ width: '110px', height: '110px' }">
+                </p-chart>
+
+                @if (dictaminacion) {
+                <span class="font_dict">
+                  {{ dictaminacion }}
+                </span>
+                }
+
               </div>
 
             </div>
             }
 
           </div>
-        </kendo-card-header>
-      </kendo-card>
+        </div>
+      </div>
     </div>
   </div>
   <!-- Simulador -->
@@ -549,31 +526,30 @@
           Debes
         </div>
       </ng-template>
-      <div kendoTooltip [tooltipTemplate]="tooltipProyecto5" filter=".info-icon" position="right" [showAfter]="0">
-        <kendo-label text="2. Simulador"></kendo-label>&nbsp;
-        <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-          <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-        </span> -->
-        &nbsp;
-        <h1 class="d-inline-block">
-          <!-- Simulaciones (dinámico rojo / verde) -->
+
+      <div class="d-flex align-items-center gap-2">
+
+        <label>2. Simulador</label>
+
+        <h1 class="d-inline-block mb-0">
+
           <span [class.simulaciones_verde]="cantidad_simulacion >= 3"
             [class.simulaciones_rojo]="cantidad_simulacion < 3">
 
             {{ cantidad_simulacion }}
-            {{ cantidad_simulacion === 1 ? 'simulación ' : 'simulaciones' }}
+            {{ cantidad_simulacion === 1 ? 'simulación' : 'simulaciones' }}
 
           </span>
 
-          <!-- Proyectos (siempre negro) -->
-          <span class="proyectos_texto">&nbsp;
-            / &nbsp;{{ cantidad_proy }}
+          <span class="proyectos_texto">
+            &nbsp;/&nbsp;{{ cantidad_proy }}
             {{ cantidad_proy === 1 ? 'proyecto' : 'proyectos' }}
           </span>
 
         </h1>
-        &nbsp;
+
       </div>
+
     </div>
   </div>
   @if (flag_acept) {
@@ -618,18 +594,9 @@
                                 según la naturaleza y propósito de sus entregables
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate" filter=".info-icon" [showAfter]="0">
-                              <kendo-label class="label-justificado">El primer criterio es <b>¿qué porcentaje del dinero
-                                  de
-                                  tu proyecto se usará en gastos necesarios para administrarlo?</b> Por ejemplo:
-                                contratación
-                                de personal y pago de servicios, compra de materiales de oficina, pago de gasolina y
-                                viáticos, etc.
-                              </kendo-label>
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
+
+
+
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1  mt-2  justify-content-center">
                                 <span>
@@ -708,18 +675,7 @@
                               </div>
                             </ng-template>
 
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate2" filter=".info-icon">
-                              <kendo-label class="label-justificado">Los proyectos necesitan estar preparados para que
-                                puedan realizarse adecuadamente. Las obras deben tener los estudios técnicos, permisos y
-                                terrenos donde se va a construir, y otros proyectos deben tener documentados sus
-                                requisitos y procedimientos de acceso u operación. <b>¿Tu proyecto tiene lo necesario
-                                  para
-                                  poder iniciar?</b>
-                              </kendo-label>
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
+
                             <div class="row mt-2 mb-2 justify-content-center ">
                               <!-- <div class="col-1 mt-2 ">
                                 <kendo-badge-container>
@@ -798,18 +754,7 @@
                                 (cumplimiento de metas) del proyecto
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate3" filter=".info-icon">
-                              <kendo-label class="label-justificado">
-                                En los proyectos de inversión, un resultado ideal implica cumplir las metas (por
-                                ejemplo, pavimentar los 100 metros de calle que se planearon) y hacerlo dentro del
-                                tiempo y presupuesto previstos.<b> Teniendo en cuenta las etapas ya realizadas de tu
-                                  proyecto ¿cómo fueron sus resultados?</b>
-                              </kendo-label>
 
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <span>
@@ -887,19 +832,7 @@
 
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate4" filter=".info-icon">
-                              <kendo-label class="label-justificado">Los proyectos de inversión se pagan con dinero
-                                público que se obtiene de diferentes fuentes. Por Ley una parte del dinero sólo puede
-                                usarse para obras en zonas con pobreza, alimentación de personas vulnerables, obras y
-                                equipamiento de escuelas, capacitación y equipamiento de policías, y obras de calles,
-                                carreteras, agua potable y drenaje. A este dinero se le conoce como “etiquetado”.<b>
-                                  ¿Qué
-                                  porcentaje de tu proyecto podría pagarse con este dinero?</b>
-                              </kendo-label>
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
+
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <kendo-badge-container>
@@ -973,17 +906,6 @@
                                 Proporción del presupuesto en inversión pública productiva
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate5" filter=".info-icon">
-                              <kendo-label class="label-justificado">La inversión productiva es la que se destina a
-                                obras públicas, a mobiliario y equipo para prestar servicios a la comunidad, y a
-                                terrenos o edificios para construir obras en ellos.
-                                <b>¿Cuánto del dinero de tu proyecto destinarás a este tipo de inversión?</b>
-
-                              </kendo-label>
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <span>
@@ -1058,21 +980,6 @@
                                 la problemática o necesidad que se pretende solucionar ("población objetivo"), pero eso
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate6" filter=".info-icon">
-                              <kendo-label class="label-justificado">En los proyectos de inversión, lo ideal sería
-                                atender a todas las personas afectadas por un problema o necesidad (población objetivo),
-                                pero a veces la cantidad de personas beneficiadas es menor, ya sea por la falta de
-                                dinero para atender a todas las personas al mismo tiempo, o porque el problema o
-                                necesidad es difícil de resolver. Piensa en cuál sería la población objetivo de tu
-                                proyecto (por ejemplo: todas las personas de la colonia Las Minas que viven en calles de
-                                tierra), y luego compárala con las personas que serán beneficiadas al realizarlo (por
-                                ejemplo: personas que viven en la calle que será pavimentada) <b>¿Qué porcentaje de la
-                                  población objetivo lograrás atender con tu proyecto?</b>
-                              </kendo-label>
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <kendo-badge-container>
@@ -1146,15 +1053,7 @@
                                 Proporción de importe cocurrente respecto al importe estatal
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate7" filter=".info-icon">
-                              <kendo-label class="label-justificado"><b>¿El gobierno federal, el gobierno de tu
-                                  municipio, o las personas que se beneficiarán con el proyecto, aportarán una parte del
-                                  dinero que se necesita para realizarlo? ¿Cuánto?</b>
-                              </kendo-label>
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
+
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <span>
@@ -1256,18 +1155,6 @@
                               </div>
                             </ng-template>
 
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate8" filter=".info-icon">
-                              <kendo-label class="label-justificado">Cuando las mujeres no tienen acceso a las mismas
-                                oportunidades que los hombres, los proyectos de inversión pueden ayudar a reducir estas
-                                desigualdades. <b>¿Tu proyecto incluye acciones concretas para mejorar las oportunidades
-                                  de las mujeres en la educación, en la cultura, en la salud, para el deporte, en el
-                                  medio rural, en el trabajo, o en el trato que reciben?</b>
-                              </kendo-label>
-
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <kendo-badge-container>
@@ -1454,16 +1341,7 @@
                                 personas
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate10" filter=".info-icon">
-                              <kendo-label class="label-justificado">Los apoyos económicos (dinero) o en especie
-                                (materiales, despensas) pueden ayudar a mejorar las condiciones de vida de la población
-                                vulnerable. <b>¿Tu proyecto estregará este tipo de apoyos?</b>
-                              </kendo-label>
 
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                              <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                            </span> -->
-                            </div>
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <kendo-badge-container>
@@ -1535,18 +1413,6 @@
                                 diferencia entre su valor a escala estatal y su valor a escala nacional
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate11" filter=".info-icon">
-                              <kendo-label class="label-justificado">Los Objetivos de Desarrollo Sostenible (ODS) son un
-                                compromiso mundial para eliminar la pobreza y las desigualdades, crear sociedades
-                                pacíficas, proteger los derechos humanos, cuidar el planeta y sus recursos, y lograr el
-                                crecimiento sostenido de la economía. Sus indicadores permiten identificar las áreas
-                                donde es necesaria más inversión para lograr los objetivos. <b>Selecciona la opción que
-                                  corresponda según las acciones principales de tu proyecto.</b>
-                              </kendo-label>
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <kendo-badge-container>
@@ -1619,17 +1485,7 @@
                                 alimentación
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate12" filter=".info-icon">
-                              <kendo-label class="label-justificado">En México la pobreza se mide tomando en cuenta las
-                                carencias económicas y de derechos sociales que enfrentan las personas. Sus indicadores
-                                permiten identificar los proyectos que más ayudan a mejorar la calidad de vida de las
-                                personas en pobreza. <b>Selecciona la opción que corresponda según las acciones
-                                  principales de tu proyecto.</b>
-                              </kendo-label>
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
+
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <kendo-badge-container>
@@ -1724,26 +1580,6 @@
                                 Numero de empleos temporales generados
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate13" filter=".info-icon">
-                              <kendo-label class="label-justificado">Al realizar un proyecto pueden crearse empleos de
-                                corta duración como estos:
-                                <ol type="a" style="margin-bottom: 10px;">
-                                  <li>
-                                    Personas contratadas mientras se realizan las obras
-                                  </li>
-                                  <li>
-                                    Pago de jornales a la ciudadanía que participa en los proyectos (por ejemplo,
-                                    plantando árboles para reforestar, cercando terrenos agrícolas o ganaderos,
-                                    limpiando y pintando escuelas, etc.)
-                                  </li>
-                                </ol>
-                                <b>¿Cuántos empleos temporales ayudará a crear tu proyecto?</b>
-                              </kendo-label>
-
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <span>
@@ -1819,17 +1655,6 @@
 
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate15" filter=".info-icon">
-                              <kendo-label class="label-justificado">Algunos proyectos tienen el objetivo de crear
-                                fuentes de trabajo permanentes, por ejemplo, apoyando a las empresas para construir
-                                nuevas instalaciones o para ampliar las que ya tienen, o capacitando a las personas que
-                                buscan empleo para que sea más probable que las contraten.<b> ¿Cuántos empleos
-                                  permanentes ayudará a crear tu proyecto?</b>
-                              </kendo-label>
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <kendo-badge-container>
@@ -1900,41 +1725,7 @@
 
                               </div>
                             </ng-template>
-                            <div kendoTooltip [tooltipTemplate]="tooltipTemplate14" filter=".info-icon">
-                              <kendo-label class="label-justificado">Las actividades económicas son importantes para el
-                                desarrollo de nuestro estado por el dinero que generan y la cantidad de personas que
-                                emplean.<b> ¿Tu proyecto ayudará a fortalecer alguna de las siguientes actividades?</b>
-                                <ol type="a">
-                                  <li>
-                                    Agricultura, ganadería, aprovechamiento forestal y pesca
-                                  </li>
-                                  <li>
-                                    Servicios de salud y de asistencia social
-                                  </li>
-                                  <li>
-                                    Servicios educativos y de capacitación
-                                  </li>
-                                  <li>
-                                    Construcción
-                                  </li>
-                                  <li>
-                                    Hotelería, alojamiento y preparación de alimentos y bebidas
-                                  </li>
-                                  <li>
-                                    Transporte de personas y de carga
-                                  </li>
-                                  <li>
-                                    Compra y venta de bienes, materias primas y consumibles
-                                  </li>
-                                  <li>
-                                    Fabricación o ensamble de productos
-                                  </li>
-                                </ol>
-                              </kendo-label>
-                              <!-- <span class="info-icon" style="cursor: pointer; display: inline-flex;">
-                                <kendo-svg-icon [icon]="icons.infoSolidIcon"></kendo-svg-icon>
-                              </span> -->
-                            </div>
+
                             <div class="row mt-2 mb-2 justify-content-center">
                               <!-- <div class="col-1 mt-2">
                                 <kendo-badge-container>
@@ -2040,20 +1831,25 @@
 </div>
 <!-- Dialogo de confirmacion "Termina" -->
 @if(mostrarConfirmacion){
-<kendo-dialog (close)="cerrarDialogo()">
-  <kendo-dialog-titlebar>
-    Confirmación
-  </kendo-dialog-titlebar>
+<p-dialog header="Confirmación" [(visible)]="mostrarConfirmacion" [modal]="false" [closable]="true" [draggable]="false"
+  [resizable]="false" [style]="{ width: '450px' }" (onHide)="cerrarDialogo()">
 
   <p>¿Estás seguro de que deseas terminar?</p>
+
   <p class="text-danger">
     ⚠️ Esta acción eliminará toda la simulación y no se puede deshacer.
   </p>
 
-  <kendo-dialog-actions>
-    <button kendoButton (click)="cerrarDialogo()">Cancelar</button>
-    <button kendoButton themeColor="error" (click)="confirmarAccion()">Sí, terminar</button>
-  </kendo-dialog-actions>
-</kendo-dialog>
+  <ng-template pTemplate="footer">
+
+    <button pButton type="button" label="Cancelar" severity="secondary" [outlined]="true" (click)="cerrarDialogo()">
+    </button>
+
+    <button pButton type="button" label="Sí, terminar" severity="danger" (click)="confirmarAccion()">
+    </button>
+
+  </ng-template>
+
+</p-dialog>
 
 }

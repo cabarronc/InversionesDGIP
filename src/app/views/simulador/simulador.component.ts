@@ -16,7 +16,7 @@ import { FormsModule } from '@angular/forms';
 import { CheckBoxModule } from '@progress/kendo-angular-inputs';
 import { KENDO_ICONS } from "@progress/kendo-angular-icons";
 import { paperclipIcon, infoSolidIcon, imageIcon, accessibilityIcon, dollarIcon, buildingsOutlineIcon, trashIcon, mapMarkerIcon } from "@progress/kendo-svg-icons";
-import { TooltipModule } from '@progress/kendo-angular-tooltip';
+import { TooltipModule } from 'primeng/tooltip';
 import { DecimalPipe } from '@angular/common';
 import { PocketbaseService } from '../../services/pocketbase.service';
 import { NotificationService } from '@progress/kendo-angular-notification';
@@ -51,15 +51,30 @@ export function noCeroValidator(control: AbstractControl): ValidationErrors | nu
   return null;
 }
 
+import { StepperModule } from 'primeng/stepper';
+import { DialogModule } from 'primeng/dialog';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
+import { TextareaModule } from 'primeng/textarea';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { InputGroupModule } from 'primeng/inputgroup';
+import { CheckboxModule } from 'primeng/checkbox';
+import { SelectModule } from 'primeng/select';
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+import { ChartModule, UIChart } from 'primeng/chart';
+
 @Component({
     selector: 'app-simulador',
-    imports: [KENDO_ICONS, TooltipModule, ReactiveFormsModule, KENDO_DROPDOWNS, KENDO_SLIDER, KENDO_GAUGES, KENDO_LABELS, KENDO_LAYOUT, CheckBoxModule,
+    imports: [StepperModule, DialogModule,ButtonModule,InputTextModule,TextareaModule,InputNumberModule,InputGroupModule,SelectModule,CheckboxModule,InputGroupAddonModule,TooltipModule,ChartModule,KENDO_ICONS, ReactiveFormsModule, KENDO_DROPDOWNS, KENDO_SLIDER, KENDO_GAUGES, KENDO_LABELS, KENDO_LAYOUT, CheckBoxModule,
         KENDO_BUTTONS, KENDO_PROGRESSBARS, KENDO_INPUTS, KENDO_INDICATORS, FormsModule, DecimalPipe, CommonModule, KENDO_DIALOGS, NotificationModule, AutoCompleteModule, DisclaimerComponent],
     templateUrl: './simulador.component.html',
     styleUrl: './simulador.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SimuladorComponent implements OnInit {
+  minlengthNom = 10;
+  minlengthDesc =15
+  mostrarComparador = false;
   estadoActual: 'happy' | 'neutral' | 'sad' = 'neutral';
   // public mask_monto = "000,000,000";
   recibirEstado(mood: string) {
@@ -72,6 +87,7 @@ export class SimuladorComponent implements OnInit {
     throw new Error('Method not implemented.');
   }
   mostrarConfirmacion = false;
+  
   dictaminacion = ''
   mensajeError = '';
   mensajeConfirmacionterminacion = '';
@@ -992,6 +1008,7 @@ export class SimuladorComponent implements OnInit {
   //desplegar los proyectos de inversion
   LoadProy() {
     this.listItems = this.storageService.getLocal<any[]>('proyectos') || [];
+    console.log('Proyectos cargados en listItems:', this.listItems);
     this.listSim = this.storageService.getLocal<any[]>('simulaciones') || [];
     this.cantidad_proy = this.listItems.length
     this.cantidad_simulacion = this.listSim.length
@@ -1027,90 +1044,169 @@ export class SimuladorComponent implements OnInit {
   }
 
   //Logica de los estados del steper
-  onStepChange(stepIndex: number) {
-    const cantidad_proyectos = this.storageService.getLocal<any[]>('proyectos')?.length ?? 0;
-    const cantidad_simulaciones = this.storageService.getLocal<any[]>('simulaciones')?.length ?? 0;
-    if (stepIndex === 0) {
-      setTimeout(() => {
-        this.currentStep = this.previousStep + 1;
-      });
-      return;
-    }
-    if (stepIndex === 0 && cantidad_proyectos === 0) {
-      setTimeout(() => {
-        this.currentStep = this.previousStep;
-
-      });
-      return;
-    }
-    //Simula
-    if (stepIndex === 1 && cantidad_proyectos === 0) {
-      setTimeout(() => {
-        this.currentStep = this.previousStep;
-      });
-      this.notificationService.show({
-        content: "Debes crear primero tu proyecto",
-        hideAfter: 2500,
-        animation: { type: "slide", duration: 2500 },
-        type: { style: "warning", icon: true },
-        position: { horizontal: "center", vertical: "bottom" },
-      });
-      return;
-    }
-    if (stepIndex === 1 && cantidad_proyectos < 3) {
-      setTimeout(() => {
-        this.currentStep = this.previousStep + 1;
-      });
-
-      return;
-    }
-    if (stepIndex === 1 && cantidad_proyectos >= 3) {
-      setTimeout(() => {
-        this.currentStep = this.previousStep + 2;
-      });
-      return;
-    }
-    //Compara
-    if (stepIndex === 2 && cantidad_proyectos >= 1) {
-      setTimeout(() => {
-        this.currentStep = this.previousStep + 1;
-      });
-      this.notificationService.show({
-        content: "Debes crear y simular al menos tres proyectos",
-        // appendTo: this.viewContainerRef,
-        hideAfter: 2500,
-        animation: { type: "slide", duration: 2500 },
-        type: { style: "warning", icon: true },
-        position: { horizontal: "center", vertical: "bottom" },
-      });
-      return;
-    }
 
 
-    if (stepIndex === 2 && cantidad_proyectos < 3) {
-      setTimeout(() => {
-        this.currentStep = this.previousStep;
-      });
 
-      return;
-    }
-    else if (stepIndex === 3) {
+// Lógica de los estados del Stepper
+onStepChange(stepIndex: number): void {
+  const cantidad_proyectos =
+    this.storageService.getLocal<any[]>('proyectos')?.length ?? 0;
 
-      // this.formSimulacion.reset()
-      // for (let i = 1; i <= 15; i++) {
-      //   this[`Pon${i}` as keyof this] = null as any;
-      // }
-      this.LoadProy()
-      this.MethodTotal()
-      this.cantidadBol = false
-      stepIndex = 3;
-      this.itemSeleccionado = null
+  const cantidad_simulaciones =
+    this.storageService.getLocal<any[]>('simulaciones')?.length ?? 0;
 
-    }
-
-    this.previousStep = stepIndex;
-    this.currentStep = stepIndex;
+  // Paso 0: Proyectos
+  if (stepIndex === 0) {
+    this.previousStep = 0;
+    this.currentStep = 0;
+    return;
   }
+
+  // Paso 1: Simulación
+  if (stepIndex === 1) {
+
+    if (cantidad_proyectos === 0) {
+      this.currentStep = this.previousStep;
+
+      this.notificationService.show({
+        content: 'Debes crear primero tu proyecto',
+        hideAfter: 2500,
+        animation: { type: 'slide', duration: 2500 },
+        type: { style: 'warning', icon: true },
+        position: { horizontal: 'center', vertical: 'bottom' },
+      });
+
+      return;
+    }
+
+    this.currentStep = cantidad_proyectos < 3
+      ? this.previousStep + 1
+      : this.previousStep + 2;
+
+    this.previousStep = this.currentStep;
+    return;
+  }
+
+  // Paso 2: Comparación
+  if (stepIndex === 2) {
+
+    if (cantidad_proyectos >= 1 && cantidad_proyectos < 3) {
+      this.currentStep = this.previousStep;
+      return;
+    }
+
+    if (cantidad_proyectos >= 3) {
+      this.notificationService.show({
+        content: 'Debes crear y simular al menos tres proyectos',
+        hideAfter: 2500,
+        animation: { type: 'slide', duration: 2500 },
+        type: { style: 'warning', icon: true },
+        position: { horizontal: 'center', vertical: 'bottom' },
+      });
+
+      this.currentStep = this.previousStep + 1;
+      return;
+    }
+  }
+
+  // Paso 3: Resultado
+  if (stepIndex === 3) {
+    this.LoadProy();
+    this.MethodTotal();
+    this.cantidadBol = false;
+    this.itemSeleccionado = null;
+  }
+
+  this.previousStep = stepIndex;
+  this.currentStep = stepIndex;
+}
+
+
+
+  // onStepChange(stepIndex: number) {
+  //   const cantidad_proyectos = this.storageService.getLocal<any[]>('proyectos')?.length ?? 0;
+  //   const cantidad_simulaciones = this.storageService.getLocal<any[]>('simulaciones')?.length ?? 0;
+  //   if (stepIndex === 0) {
+  //     setTimeout(() => {
+  //       this.currentStep = this.previousStep + 1;
+  //     });
+  //     return;
+  //   }
+  //   if (stepIndex === 0 && cantidad_proyectos === 0) {
+  //     setTimeout(() => {
+  //       this.currentStep = this.previousStep;
+
+  //     });
+  //     return;
+  //   }
+  //   //Simula
+  //   if (stepIndex === 1 && cantidad_proyectos === 0) {
+  //     setTimeout(() => {
+  //       this.currentStep = this.previousStep;
+  //     });
+  //     this.notificationService.show({
+  //       content: "Debes crear primero tu proyecto",
+  //       hideAfter: 2500,
+  //       animation: { type: "slide", duration: 2500 },
+  //       type: { style: "warning", icon: true },
+  //       position: { horizontal: "center", vertical: "bottom" },
+  //     });
+  //     return;
+  //   }
+  //   if (stepIndex === 1 && cantidad_proyectos < 3) {
+  //     setTimeout(() => {
+  //       this.currentStep = this.previousStep + 1;
+  //     });
+
+  //     return;
+  //   }
+  //   if (stepIndex === 1 && cantidad_proyectos >= 3) {
+  //     setTimeout(() => {
+  //       this.currentStep = this.previousStep + 2;
+  //     });
+  //     return;
+  //   }
+  //   //Compara
+  //   if (stepIndex === 2 && cantidad_proyectos >= 1) {
+  //     setTimeout(() => {
+  //       this.currentStep = this.previousStep + 1;
+  //     });
+  //     this.notificationService.show({
+  //       content: "Debes crear y simular al menos tres proyectos",
+  //       // appendTo: this.viewContainerRef,
+  //       hideAfter: 2500,
+  //       animation: { type: "slide", duration: 2500 },
+  //       type: { style: "warning", icon: true },
+  //       position: { horizontal: "center", vertical: "bottom" },
+  //     });
+  //     return;
+  //   }
+
+
+  //   if (stepIndex === 2 && cantidad_proyectos < 3) {
+  //     setTimeout(() => {
+  //       this.currentStep = this.previousStep;
+  //     });
+
+  //     return;
+  //   }
+  //   else if (stepIndex === 3) {
+
+  //     // this.formSimulacion.reset()
+  //     // for (let i = 1; i <= 15; i++) {
+  //     //   this[`Pon${i}` as keyof this] = null as any;
+  //     // }
+  //     this.LoadProy()
+  //     this.MethodTotal()
+  //     this.cantidadBol = false
+  //     stepIndex = 3;
+  //     this.itemSeleccionado = null
+
+  //   }
+
+  //   this.previousStep = stepIndex;
+  //   this.currentStep = stepIndex;
+  // }
 
   public close(): void {
     this.opened = false;
@@ -1184,7 +1280,7 @@ export class SimuladorComponent implements OnInit {
 
   }
   public close2(): void {
-    this.opened2 = false;
+    this.mostrarComparador = false;
     window.scrollTo({
       top: 0,
       behavior: 'smooth'
@@ -1192,7 +1288,8 @@ export class SimuladorComponent implements OnInit {
   }
 
   public open2(): void {
-    this.opened2 = true;
+    this.mostrarComparador = true;
+    
   }
 
   public comparar(): void {
@@ -1431,6 +1528,8 @@ export class SimuladorComponent implements OnInit {
 
   }
   onProyChange(item: any) {
+      console.log('Proyecto seleccionado:', item);
+    console.log('itemSeleccionado:', this.itemSeleccionado);
     this.itemSeleccionado = item;
     this.validarContinuidad()
     this.dictaminacion = ''
@@ -2021,27 +2120,34 @@ export class SimuladorComponent implements OnInit {
     return '#0d6efd';
   }
   getGaugeColors() {
-    const value = this.CalProm ?? 0;
-
-    return [
-      {
-        from: 0,
-        to: value,
-        color: this.getColorByValue(value),
-      }
-    ];
+    return this.getColorByValue(this.CalProm ?? 0);
   }
+
   getGaugeColorsComparador(value: number) {
-    const val = value ?? 0;
-
-    return [
-      {
-        from: 0,
-        to: val,
-        color: this.getColorByValue(val),
-      }
-    ];
+    return this.getColorByValue(value ?? 0);
   }
+  // getGaugeColors() {
+  //   const value = this.CalProm ?? 0;
+
+  //   return [
+  //     {
+  //       from: 0,
+  //       to: value,
+  //       color: this.getColorByValue(value),
+  //     }
+  //   ];
+  // }
+  // getGaugeColorsComparador(value: number) {
+  //   const val = value ?? 0;
+
+  //   return [
+  //     {
+  //       from: 0,
+  //       to: val,
+  //       color: this.getColorByValue(val),
+  //     }
+  //   ];
+  // }
   // private updateAppearance(
   //   background: string
   // ): void {
@@ -2058,8 +2164,8 @@ export class SimuladorComponent implements OnInit {
   //   this.progressStyles3['background'] = background
   // }
   onInput(event: any) {
-    let valor = event.target.value.replace(/[^0-9]/g, ''); // 🔵 Permitir números y punto decimal
-    console.log(valor)
+    let valor = String(event.value ?? '').replace(/[^0-9]/g, '');
+    console.log("Monto",valor)
     if (!valor || isNaN(parseFloat(valor))) {
       this.resultadoFinal = '';
       return;
@@ -2100,5 +2206,38 @@ export class SimuladorComponent implements OnInit {
   onCookiesRejected() { }
 
   openCookieSettings() { }
+
+
+
+get gaugeData(): any {
+  const valor = Math.min(100, Math.max(0, this.CalProm ?? 0));
+
+  return {
+    datasets: [
+      {
+        data: [valor, 100 - valor],
+        backgroundColor: [
+          this.getColorByValue(valor),
+          '#a6a6a6'
+        ],
+        borderWidth: 0
+      }
+    ]
+  };
+}
+gaugeOptions: any = {
+  cutout: '75%',
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      display: false
+    },
+    tooltip: {
+      enabled: false
+    }
+  }
+};
+
 
 }
